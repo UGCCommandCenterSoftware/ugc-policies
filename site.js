@@ -1,0 +1,49 @@
+// UGC Command Center Software - shared site script (homepage and guide pages)
+// Copyright (c) 2026 Ben Royal. All rights reserved.
+//
+// >>> PASTE YOUR ETSY LISTING LINK BETWEEN THE QUOTES BELOW once it is live. <<<
+// Every "Order on Etsy" button on the site (and in the Microsoft popup) uses this one link.
+var ETSY_URL = "https://www.etsy.com";
+
+(function () {
+  function ready(fn) {
+    if (document.readyState !== "loading") fn();
+    else document.addEventListener("DOMContentLoaded", fn);
+  }
+
+  ready(function () {
+    var etsyLinks = document.querySelectorAll("a.js-etsy");
+    for (var i = 0; i < etsyLinks.length; i++) etsyLinks[i].href = ETSY_URL;
+
+    var dlg = null;
+    function buildDialog() {
+      dlg = document.createElement("dialog");
+      dlg.className = "ms-modal";
+      dlg.setAttribute("aria-labelledby", "ms-modal-title");
+      dlg.innerHTML =
+        '<h2 id="ms-modal-title">Coming Soon to Microsoft Store</h2>' +
+        "<p>The UGC Command Center is still pending approval on the Microsoft Store. It's coming soon! " +
+        "You can order it right now on Etsy and get started today.</p>" +
+        '<div class="ms-modal-actions">' +
+        '<a class="btn btn-etsy js-etsy" target="_blank" rel="noopener">Order on Etsy Now</a>' +
+        '<button type="button" class="btn btn-close">Close</button>' +
+        "</div>";
+      dlg.querySelector("a.js-etsy").href = ETSY_URL;
+      dlg.querySelector(".btn-close").addEventListener("click", function () { dlg.close(); });
+      // Clicking the dark area outside the box also closes it.
+      dlg.addEventListener("click", function (e) { if (e.target === dlg) dlg.close(); });
+      document.body.appendChild(dlg);
+    }
+
+    function openDialog() {
+      if (!dlg) buildDialog();
+      if (typeof dlg.showModal === "function") dlg.showModal();
+      else window.alert("Coming Soon to Microsoft Store\n\nThe UGC Command Center is still pending approval on the Microsoft Store. It's coming soon! You can order it right now on Etsy and get started today.");
+    }
+
+    var msButtons = document.querySelectorAll(".js-ms-store");
+    for (var j = 0; j < msButtons.length; j++) {
+      msButtons[j].addEventListener("click", function (e) { e.preventDefault(); openDialog(); });
+    }
+  });
+})();
