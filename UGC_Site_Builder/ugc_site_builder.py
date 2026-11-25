@@ -23,7 +23,7 @@ from xml.sax.saxutils import escape as xml_escape
 
 # ============================== SETTINGS ==============================
 BASE_URL     = "https://ugccommandcentersoftware.com"   # your website, no slash at the end
-GUIDES_DIR   = "guides"                                  # folder name on your website
+GUIDES_DIR   = "UGC_Site_Builder/guides"                 # where the guides live on your website (matches this GitHub repo)
 STORE_URL    = ""   # PASTE your Microsoft Store link here once your app is live, then rebuild
 POLICY_BASE  = ""   # PASTE your GitHub Pages address, for example https://yourname.github.io/ugc-policies
 SUPPORT_EMAIL = "support@ugccommandcentersoftware.com"
