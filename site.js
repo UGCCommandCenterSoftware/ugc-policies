@@ -3,7 +3,7 @@
 //
 // >>> PASTE YOUR ETSY LISTING LINK BETWEEN THE QUOTES BELOW once it is live. <<<
 // Every "Order on Etsy" button on the site (and in the Microsoft popup) uses this one link.
-var ETSY_URL = "https://www.etsy.com";
+var ETSY_URL = "https://benroyalsoftware.etsy.com";
 
 (function () {
   function ready(fn) {
