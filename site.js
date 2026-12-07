@@ -45,5 +45,34 @@ var ETSY_URL = "https://benroyalsoftware.etsy.com";
     for (var j = 0; j < msButtons.length; j++) {
       msButtons[j].addEventListener("click", function (e) { e.preventDefault(); openDialog(); });
     }
+
+    var recDlg = null;
+    function buildRecoveryDialog() {
+      recDlg = document.createElement("dialog");
+      recDlg.className = "ms-modal";
+      recDlg.setAttribute("aria-labelledby", "rec-modal-title");
+      recDlg.innerHTML =
+        '<h2 id="rec-modal-title">License Key Recovery &amp; PC Transfer</h2>' +
+        "<p><strong>Lost Key:</strong> Email <code>support@ugccommandcentersoftware.com</code> with your Etsy Order Number and the email address you used to claim your key, and we will re-send your existing license key.</p>" +
+        '<p style="margin-top:12px"><strong>Moving to a New Computer:</strong> Because each KeyAuth license is locked to one Windows PC (HWID), email <code>support@ugccommandcentersoftware.com</code> with your Etsy Order Number to request a free hardware (HWID) reset so you can activate on your replacement PC.</p>' +
+        '<div class="ms-modal-actions">' +
+        '<a class="btn btn-etsy" href="mailto:support@ugccommandcentersoftware.com?subject=License%20Key%20Recovery%20%2F%20New%20PC%20Reset%20Request">Email Support</a>' +
+        '<button type="button" class="btn btn-close">Close</button>' +
+        "</div>";
+      recDlg.querySelector(".btn-close").addEventListener("click", function () { recDlg.close(); });
+      recDlg.addEventListener("click", function (e) { if (e.target === recDlg) recDlg.close(); });
+      document.body.appendChild(recDlg);
+    }
+
+    function openRecoveryDialog() {
+      if (!recDlg) buildRecoveryDialog();
+      if (typeof recDlg.showModal === "function") recDlg.showModal();
+      else window.location.href = "mailto:support@ugccommandcentersoftware.com?subject=License%20Key%20Recovery%20%2F%20New%20PC%20Reset%20Request";
+    }
+
+    var recLinks = document.querySelectorAll(".js-license-recovery");
+    for (var k = 0; k < recLinks.length; k++) {
+      recLinks[k].addEventListener("click", function (e) { e.preventDefault(); openRecoveryDialog(); });
+    }
   });
 })();
