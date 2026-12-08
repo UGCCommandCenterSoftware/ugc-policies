@@ -46,6 +46,7 @@ var ETSY_URL = "https://benroyalsoftware.etsy.com";
       msButtons[j].addEventListener("click", function (e) { e.preventDefault(); openDialog(); });
     }
 
+    var RECOVERY_FORM_URL = "https://docs.google.com/forms/d/e/1FAIpQLScMZ_EkTToVUp3E1d755nkZRnu2rKm-QLDfes18FAcq-Sqmow/viewform";
     var recDlg = null;
     function buildRecoveryDialog() {
       recDlg = document.createElement("dialog");
@@ -53,12 +54,13 @@ var ETSY_URL = "https://benroyalsoftware.etsy.com";
       recDlg.setAttribute("aria-labelledby", "rec-modal-title");
       recDlg.innerHTML =
         '<h2 id="rec-modal-title">License Key Recovery &amp; PC Transfer</h2>' +
-        "<p><strong>Lost Key:</strong> Email <code>support@ugccommandcentersoftware.com</code> with your Etsy Order Number and the email address you used to claim your key, and we will re-send your existing license key.</p>" +
-        '<p style="margin-top:12px"><strong>Moving to a New Computer:</strong> Because each KeyAuth license is locked to one Windows PC (HWID), email <code>support@ugccommandcentersoftware.com</code> with your Etsy Order Number to request a free hardware (HWID) reset so you can activate on your replacement PC.</p>' +
+        "<p><strong>Lost Key:</strong> Enter your Etsy Order Number and the email address you used to claim your key in our automated form, and your existing license key will be re-sent to your inbox.</p>" +
+        '<p style="margin-top:12px"><strong>Moving to a New Computer:</strong> Because each KeyAuth license is locked to one Windows PC (HWID), use the form to request a free hardware (HWID) reset so you can activate on your replacement PC.</p>' +
         '<div class="ms-modal-actions">' +
-        '<a class="btn btn-etsy" href="mailto:support@ugccommandcentersoftware.com?subject=License%20Key%20Recovery%20%2F%20New%20PC%20Reset%20Request">Email Support</a>' +
+        '<a class="btn btn-etsy" href="' + RECOVERY_FORM_URL + '" target="_blank" rel="noopener">Open License Recovery &amp; PC Transfer Form</a>' +
         '<button type="button" class="btn btn-close">Close</button>' +
-        "</div>";
+        "</div>" +
+        '<p style="margin-top:14px;font-size:14px;color:#64748b">Need extra help? Email <a href="mailto:support@ugccommandcentersoftware.com?subject=License%20Key%20Recovery%20%2F%20New%20PC%20Reset%20Request">support@ugccommandcentersoftware.com</a> with your Etsy Order Number.</p>';
       recDlg.querySelector(".btn-close").addEventListener("click", function () { recDlg.close(); });
       recDlg.addEventListener("click", function (e) { if (e.target === recDlg) recDlg.close(); });
       document.body.appendChild(recDlg);
@@ -67,7 +69,7 @@ var ETSY_URL = "https://benroyalsoftware.etsy.com";
     function openRecoveryDialog() {
       if (!recDlg) buildRecoveryDialog();
       if (typeof recDlg.showModal === "function") recDlg.showModal();
-      else window.location.href = "mailto:support@ugccommandcentersoftware.com?subject=License%20Key%20Recovery%20%2F%20New%20PC%20Reset%20Request";
+      else window.open(RECOVERY_FORM_URL, "_blank", "noopener");
     }
 
     var recLinks = document.querySelectorAll(".js-license-recovery");
