@@ -1,0 +1,5 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://ugccommandcentersoftware.com/sitemap.xml
+Sitemap: https://ugccommandcentersoftware.com/UGC_Site_Builder/guides/sitemap.xml
