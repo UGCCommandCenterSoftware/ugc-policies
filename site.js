@@ -54,10 +54,10 @@ var ETSY_URL = "https://benroyalsoftware.etsy.com";
       recDlg.setAttribute("aria-labelledby", "rec-modal-title");
       recDlg.innerHTML =
         '<h2 id="rec-modal-title">License Key Recovery &amp; PC Transfer</h2>' +
-        "<p><strong>Lost Key:</strong> Enter your Etsy Order Number and the email address you used to claim your key in our automated form, and your existing license key will be re-sent to your inbox.</p>" +
-        '<p style="margin-top:12px"><strong>Moving to a New Computer:</strong> Because each KeyAuth license is locked to one Windows PC (HWID), use the form to request a free hardware (HWID) reset so you can activate on your replacement PC.</p>' +
+        "<p><strong>Lost Key:</strong> Enter the email address you used to claim your key and your Etsy Order Number in our automated form. Once verified, your existing license key is re-sent automatically within seconds.</p>" +
+        '<p style="margin-top:12px"><strong>Moving to a New Computer:</strong> Because each KeyAuth license is locked to one Windows PC (HWID), select the New PC (HWID) Reset option in the form—your purchase is verified and routed straight to support for a free hardware reset so you can activate on your replacement PC.</p>' +
         '<div class="ms-modal-actions">' +
-        '<a class="btn btn-etsy" href="' + RECOVERY_FORM_URL + '" target="_blank" rel="noopener">Open License Recovery &amp; PC Transfer Form</a>' +
+        '<a class="btn btn-etsy" href="' + RECOVERY_FORM_URL + '" target="_blank" rel="noopener noreferrer">Open License Recovery &amp; PC Transfer Form</a>' +
         '<button type="button" class="btn btn-close">Close</button>' +
         "</div>" +
         '<p style="margin-top:14px;font-size:14px;color:#64748b">Need extra help? Email <a href="mailto:support@ugccommandcentersoftware.com?subject=License%20Key%20Recovery%20%2F%20New%20PC%20Reset%20Request">support@ugccommandcentersoftware.com</a> with your Etsy Order Number.</p>';
