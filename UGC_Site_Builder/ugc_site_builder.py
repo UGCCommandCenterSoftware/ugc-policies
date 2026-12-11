@@ -293,11 +293,25 @@ ARTICLES = [
 <p>Join a couple of UGC platforms and apply to briefs that match your samples. Pitch a few brands directly too.</p>
 <h2>7. Keep your work organized</h2>
 <p>Keep your videos in one folder and write down where you applied. A tool such as <a href="{cta}">UGC Command Center Software</a> can help with the paperwork side by saving your pitch and tracking what you sent.</p>
-<h2>What to expect</h2>
-<p>It takes time to build samples and hear back from brands. Results vary from person to person, and nobody can promise you income or deals. Read each brief's usage terms, and talk to a tax professional about how to report what you earn.</p>
+  <h2>What to expect</h2>
+  <p>It takes time to build samples and hear back from brands. Results vary from person to person, and nobody can promise you income or deals. Read each brief's usage terms, and talk to a tax professional about how to report what you earn.</p>
 """,
  },
 ]
+
+# Load any AI-generated unique guides stored in generated_articles.json
+_GEN_PATH = os.path.join(os.path.dirname(os.path.abspath(__file__)), "generated_articles.json")
+if os.path.exists(_GEN_PATH):
+    try:
+        with open(_GEN_PATH, encoding="utf-8") as _gf:
+            _extra = json.load(_gf)
+        _seen_slugs = {a["slug"] for a in ARTICLES}
+        for _item in _extra:
+            if isinstance(_item, dict) and _item.get("slug") and _item["slug"] not in _seen_slugs:
+                ARTICLES.append(_item)
+                _seen_slugs.add(_item["slug"])
+    except Exception as _e:
+        print(f"[!] Could not load generated_articles.json: {_e}")
 
 # ---------------------------------------------------------------------------
 CSS = """
@@ -324,7 +338,7 @@ def nav_html():
     ])
 
 BUY_BOX = f"""<div class="buy-box"><p><strong>Get {SITE_NAME}</strong></p>
-<div class="buy-buttons"><a class="btn btn-etsy js-etsy" href="https://www.etsy.com" target="_blank" rel="noopener">Order on Etsy</a><button type="button" class="btn btn-ms js-ms-store">Microsoft Store &ndash; Coming Soon</button></div></div>"""
+<div class="buy-buttons"><a class="btn btn-etsy js-etsy" href="https://benroyalsoftware.etsy.com" target="_blank" rel="noopener">Order on Etsy</a><button type="button" class="btn btn-ms js-ms-store">Microsoft Store &ndash; Coming Soon</button></div></div>"""
 
 def page(title, description, canonical, body, extra_head=""):
     return f"""<!DOCTYPE html>
@@ -344,7 +358,7 @@ def page(title, description, canonical, body, extra_head=""):
 <meta property="og:url" content="{canonical}">
 {extra_head}<style>{CSS}</style>
 <link rel="stylesheet" href="{SITE_ROOT}/site.css">
-<script src="{SITE_ROOT}/site.js" defer></script>
+<script src="{SITE_ROOT}/site.js?v=5" defer></script>
 </head>
 <body>
 <header><div class="bar"><a class="brand" href="{SITE_ROOT}/index.html" aria-label="{SITE_NAME} home"><img src="{LOGO_FILE}" alt="{SITE_NAME} logo" width="272" height="85"></a><nav>{nav_html()}</nav></div></header>
