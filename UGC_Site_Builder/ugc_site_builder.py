@@ -368,12 +368,20 @@ def nav_html():
         f'<a href="mailto:{SUPPORT_EMAIL}">Support</a>',
     ])
 
+VIDEO_BOX = f"""<div class="video-box">
+  <p><strong>Watch the {SITE_NAME} Walkthrough</strong></p>
+  <div class="video-wrap"><iframe src="https://www.youtube.com/embed/8f1QHUewA4c" title="{SITE_NAME} Walkthrough" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen loading="lazy"></iframe></div>
+</div>"""
+
+BUY_BOX_NO_VIDEO = f"""<div class="buy-box"><p><strong>Get {SITE_NAME}</strong></p>
+<div class="buy-buttons"><a class="btn btn-etsy js-etsy" href="https://benroyalsoftware.etsy.com" target="_blank" rel="noopener">Order on Etsy</a><button type="button" class="btn btn-ms js-ms-store">Microsoft Store &ndash; Coming Soon</button></div></div>"""
+
 BUY_BOX = f"""<div class="buy-box"><p><strong>Watch the {SITE_NAME} Walkthrough</strong></p>
 <div class="video-wrap"><iframe src="https://www.youtube.com/embed/8f1QHUewA4c" title="{SITE_NAME} Walkthrough" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen loading="lazy"></iframe></div>
 <p><strong>Get {SITE_NAME}</strong></p>
 <div class="buy-buttons"><a class="btn btn-etsy js-etsy" href="https://benroyalsoftware.etsy.com" target="_blank" rel="noopener">Order on Etsy</a><button type="button" class="btn btn-ms js-ms-store">Microsoft Store &ndash; Coming Soon</button></div></div>"""
 
-def page(title, description, canonical, body, extra_head=""):
+def page(title, description, canonical, body, extra_head="", buy_box=BUY_BOX):
     return f"""<!DOCTYPE html>
 <html lang="en">
 <head>
@@ -398,7 +406,7 @@ def page(title, description, canonical, body, extra_head=""):
 <main>
 <p class="back-home"><a href="{SITE_ROOT}/index.html">&larr; Back to Home</a></p>
 {body}
-{BUY_BOX}
+{buy_box}
 <p class="back-home bottom"><a href="{SITE_ROOT}/index.html">&larr; Back to Home</a></p>
 </main>
 <footer>&copy; 2026 {AUTHOR}. All rights reserved.<br>{SITE_NAME} &middot; <a href="mailto:{SUPPORT_EMAIL}">{SUPPORT_EMAIL}</a></footer>
@@ -429,9 +437,11 @@ def index_page(articles):
     cards = "".join(f'<a class="card" href="{a["slug"]}.html"><strong>{html.escape(a["title"])}</strong>{html.escape(a["description"])}</a>' for a in articles)
     body = f"""<h1>Guides for UGC creators</h1>
 <p class="meta">Practical guides on pitching brands, organizing your work and getting alerts.</p>
+{VIDEO_BOX}
+
 {cards}
 <div class="about"><strong>About these guides.</strong> Published by <a href="{CTA_URL}">{SITE_NAME}</a>, a Windows desktop tool for UGC creators. General information only. No outcome, income or deal is guaranteed.</div>"""
-    return page(INDEX_SEO_TITLE, INDEX_SEO_DESCRIPTION, f"{BASE_URL}/{GUIDES_DIR}/index.html", body)
+    return page(INDEX_SEO_TITLE, INDEX_SEO_DESCRIPTION, f"{BASE_URL}/{GUIDES_DIR}/index.html", body, buy_box=BUY_BOX_NO_VIDEO)
 
 def sitemap_xml(articles):
     urls = [(f"{BASE_URL}/{GUIDES_DIR}/index.html", max(a["date"] for a in articles))]
