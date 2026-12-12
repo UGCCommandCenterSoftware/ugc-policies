@@ -368,7 +368,9 @@ def nav_html():
         f'<a href="mailto:{SUPPORT_EMAIL}">Support</a>',
     ])
 
-BUY_BOX = f"""<div class="buy-box"><p><strong>Get {SITE_NAME}</strong></p>
+BUY_BOX = f"""<div class="buy-box"><p><strong>Watch the {SITE_NAME} Walkthrough</strong></p>
+<div class="video-wrap"><iframe src="https://www.youtube.com/embed/8f1QHUewA4c" title="{SITE_NAME} Walkthrough" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen loading="lazy"></iframe></div>
+<p><strong>Get {SITE_NAME}</strong></p>
 <div class="buy-buttons"><a class="btn btn-etsy js-etsy" href="https://benroyalsoftware.etsy.com" target="_blank" rel="noopener">Order on Etsy</a><button type="button" class="btn btn-ms js-ms-store">Microsoft Store &ndash; Coming Soon</button></div></div>"""
 
 def page(title, description, canonical, body, extra_head=""):
@@ -388,7 +390,7 @@ def page(title, description, canonical, body, extra_head=""):
 <meta property="og:type" content="article">
 <meta property="og:url" content="{canonical}">
 {extra_head}<style>{CSS}</style>
-<link rel="stylesheet" href="{SITE_ROOT}/site.css">
+<link rel="stylesheet" href="{SITE_ROOT}/site.css?v=4">
 <script src="{SITE_ROOT}/site.js?v=5" defer></script>
 </head>
 <body>
