@@ -121,7 +121,8 @@ Rules:{angle_note}{prev_note}
 - Honest, grounded advice: NO fake income guarantees, NO "guaranteed $5k/month", NO spammy keyword stuffing. If the topic mentions earnings or rates, explain honestly that rates vary by usage rights, deliverables, and experience.
 - Naturally mention <a href="{{cta}}">UGC Command Center Software</a> once near the end as a Windows 10/11 (64-bit) desktop workflow tool (keeps a directory of creator platforms, copies your saved pitch to the clipboard, organizes videos locally, and sends optional Windows/Telegram/Gmail alerts; sold on Etsy). Never mention bots or auto-applying.
 """
-    url = "https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent"
+    model = os.environ.get("GEMINI_MODEL", "gemini-3.5-flash-lite").strip() or "gemini-3.5-flash-lite"
+    url = f"https://generativelanguage.googleapis.com/v1beta/models/{model}:generateContent"
     payload = {
         "contents": [{"parts": [{"text": prompt}]}],
         "generationConfig": {
@@ -216,7 +217,7 @@ def main():
         cycle += 1
 
     if added == 0:
-        print("[-] No new articles generated. Check the GEMINI_API_KEY secret (it should be one line starting with AIza).")
+        print("[-] No new articles generated. See the Gemini error above (check the GEMINI_API_KEY secret or the model name).")
         sys.exit(1)
 
     save_generated(generated)
