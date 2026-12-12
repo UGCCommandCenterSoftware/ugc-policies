@@ -1,9 +1,7 @@
 name: Auto-Publish Unique UGC Guide
 
 on:
-  schedule:
-    # Runs once per day at 13:00 UTC (8:00 AM EST). Change cron or ARTICLES_PER_RUN if desired.
-    - cron: "0 13 * * *"
+  # Daily schedule paused for now; click "Run workflow" in Actions when ready.
   workflow_dispatch:
 
 permissions: {}
