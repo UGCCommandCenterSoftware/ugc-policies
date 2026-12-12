@@ -325,7 +325,7 @@ ARTICLES = [
   <li><strong>Label it as AI-dubbed.</strong> Tell the brand upfront and follow each platform's AI disclosure rules so there are no surprises during ad review.</li>
 </ol>
 <h2>Pitch both languages without the chaos</h2>
-<p>Offering English and Spanish versions doubles your deliverable options—as long as you keep your videos, pitches, and platform applications organized. <a href="{cta}">UGC Command Center Software</a> (Windows 10/11 64-bit) gives you a bilingual English/Spanish interface, a local video drop folder to keep both language versions ready, and 1-click clipboard pitching across 34 creator platforms—available on Etsy with no monthly fees.</p>
+<p>Offering English and Spanish versions doubles your deliverable options—as long as you keep your videos, pitches, and platform applications organized. <a href="{cta}">UGC Command Center Software</a> (Windows 10/11 64-bit) gives you a bilingual English/Spanish interface, a local video drop folder to keep both language versions ready, and 1-click clipboard pitching across 34 creator platforms—available on Etsy (and coming soon to the Microsoft Store) with no monthly fees.</p>
 """,
  },
 ]
