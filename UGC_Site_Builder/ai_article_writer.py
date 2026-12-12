@@ -121,7 +121,7 @@ Rules:{angle_note}{prev_note}
 - Honest, grounded advice: NO fake income guarantees, NO "guaranteed $5k/month", NO spammy keyword stuffing. If the topic mentions earnings or rates, explain honestly that rates vary by usage rights, deliverables, and experience.
 - Naturally mention <a href="{{cta}}">UGC Command Center Software</a> once near the end as a Windows 10/11 (64-bit) desktop workflow tool (keeps a directory of creator platforms, copies your saved pitch to the clipboard, organizes videos locally, and sends optional Windows/Telegram/Gmail alerts; sold on Etsy). Never mention bots or auto-applying.
 """
-    url = f"https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key={api_key}"
+    url = "https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent"
     payload = {
         "contents": [{"parts": [{"text": prompt}]}],
         "generationConfig": {
@@ -132,7 +132,7 @@ Rules:{angle_note}{prev_note}
     req = urllib.request.Request(
         url,
         data=json.dumps(payload).encode("utf-8"),
-        headers={"Content-Type": "application/json"},
+        headers={"Content-Type": "application/json", "x-goog-api-key": api_key},
         method="POST",
     )
     with urllib.request.urlopen(req, timeout=60) as resp:
@@ -156,7 +156,10 @@ ANGLES = [
 
 
 def main():
-    api_key = os.environ.get("GEMINI_API_KEY", "").strip()
+    raw_key = os.environ.get("GEMINI_API_KEY", "")
+    # Pull out just the key, even if extra text or blank lines were pasted into the secret.
+    match = re.search(r"AIza[0-9A-Za-z_\-]{30,}", raw_key)
+    api_key = match.group(0) if match else "".join(raw_key.split())
     if not api_key:
         print("[-] GEMINI_API_KEY is not set. Add it in GitHub Secrets first.")
         sys.exit(1)
@@ -168,11 +171,13 @@ def main():
     today = datetime.date.today().isoformat()
     added = 0
     cycle = 1
+    failures = 0
+    MAX_FAILURES = 3  # stop early instead of looping forever if the API key or service has a problem
 
-    while added < per_run:
+    while added < per_run and failures < MAX_FAILURES:
         angle = ANGLES[(cycle - 1) % len(ANGLES)]
         for topic in TOPICS:
-            if added >= per_run:
+            if added >= per_run or failures >= MAX_FAILURES:
                 break
             base_slug = slugify(topic)
             slug = base_slug if cycle == 1 else f"{base_slug}-v{cycle}"
@@ -183,8 +188,14 @@ def main():
             print(f"[*] Generating unique guide (cycle {cycle}) for: {topic}")
             try:
                 art = call_gemini(api_key, topic, angle=angle, previous_titles=prev_titles)
+            except urllib.error.HTTPError as e:
+                detail = e.read().decode("utf-8", "replace")[:300]
+                print(f"[!] Gemini API error on '{topic}': HTTP {e.code} {detail}")
+                failures += 1
+                continue
             except (urllib.error.URLError, ValueError, KeyError, json.JSONDecodeError) as e:
                 print(f"[!] Failed on '{topic}': {e}")
+                failures += 1
                 continue
 
             entry = {
@@ -205,8 +216,8 @@ def main():
         cycle += 1
 
     if added == 0:
-        print("[*] No new articles generated (all topics already published or API error).")
-        return
+        print("[-] No new articles generated. Check the GEMINI_API_KEY secret (it should be one line starting with AIza).")
+        sys.exit(1)
 
     save_generated(generated)
     os.chdir(HERE)
