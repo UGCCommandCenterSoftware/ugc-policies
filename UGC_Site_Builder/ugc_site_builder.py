@@ -426,7 +426,14 @@ def article_page(a, all_articles):
                 f'<script type="application/ld+json">{ld}</script>\n')
 
 def index_page(articles):
-    cards = "".join(f'<a class="card" href="{a["slug"]}.html"><strong>{html.escape(a["title"])}</strong>{html.escape(a["description"])}</a>' for a in articles)
+    ordered = list(reversed(articles))
+    ordered.sort(key=lambda a: a["date"], reverse=True)
+    cards = "".join(
+        f'<a class="card" href="{a["slug"]}.html"><strong>{html.escape(a["title"])}</strong>'
+        f'<span class="meta" style="display:block;margin:2px 0 6px">Published {html.escape(a["date"])}</span>'
+        f'{html.escape(a["description"])}</a>'
+        for a in ordered
+    )
     body = f"""<h1>Guides for UGC creators</h1>
 <p class="meta">Practical guides on pitching brands, organizing your work and getting alerts.</p>
 {BUY_BOX}
