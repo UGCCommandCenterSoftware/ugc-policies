@@ -43,8 +43,17 @@ code { background: #f1f5f9; padding: 2px 6px; border-radius: 4px; font-size: 0.9
 .chk-yes { color: #047857; font-weight: 700; }
 .chk-no { color: #94a3b8; }
 .cmp-note { font-size: 13.5px; color: #64748b; margin-top: 8px; }
+.hero-bonus-banner { background: #eff6ff; border: 1px solid #7dd3fc; border-left: 5px solid #0284c7; color: #0f172a; padding: 12px 16px; border-radius: 8px; margin: -12px 0 22px; font-size: 16px; }
+.hero-bonus-banner strong { color: #0369a1; }
+.flow-section { margin: 22px 0 26px; }
+.flow-section h2 { margin-top: 10px; }
+.flow-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; margin-top: 12px; }
+.flow-step { background: #f8fafc; border: 1px solid #cbd5e1; border-top: 3px solid #0ea5e9; border-radius: 8px; padding: 13px 12px; font-size: 14.5px; line-height: 1.4; }
+.flow-num { display: inline-block; width: 24px; height: 24px; line-height: 24px; text-align: center; border-radius: 999px; background: #0b0f19; color: #fff; font-weight: 700; font-size: 13px; margin-bottom: 7px; }
+.flow-step strong { display: block; color: #0369a1; font-size: 15px; margin-bottom: 4px; }
 footer { max-width: 860px; margin: 0 auto; padding: 20px; color: #64748b; font-size: 15px; text-align: center; }
-@media (max-width: 600px) { body { font-size: 17px; } h1 { font-size: 27px; } .bar nav { margin-left: 0; } }
+@media (max-width: 820px) { .flow-grid { grid-template-columns: repeat(2, 1fr); } }
+@media (max-width: 600px) { body { font-size: 17px; } h1 { font-size: 27px; } .bar nav { margin-left: 0; } .flow-grid { grid-template-columns: 1fr; } }
 </style>
 <link rel="stylesheet" href="site.css?v=4">
 <script src="site.js?v=5" defer></script>
@@ -76,6 +85,36 @@ footer { max-width: 860px; margin: 0 auto; padding: 20px; color: #64748b; font-s
     <button type="button" class="btn btn-ms js-ms-store">Microsoft Store &ndash; Coming Soon</button>
   </div>
 </div>
+
+<div class="hero-bonus-banner">
+  <strong>FREE Included Bonus:</strong> Every license of <strong>UGC Command Center Software</strong> includes the offline bilingual <strong>Creator Contract &amp; Invoice Vault</strong> (Contract Builder, Red-Flag Scanner &amp; Invoice Generator &mdash; <strong>$0/month forever</strong> vs. $14&ndash;$29/month tools like DUPAY). <a href="#included-bonus">See Bonus &amp; DUPAY Comparison &darr;</a>
+</div>
+
+<section class="flow-section" aria-labelledby="how-it-works">
+  <h2 id="how-it-works">How It Works: End-to-End UGC Deal Workflow</h2>
+  <div class="flow-grid">
+    <div class="flow-step">
+      <span class="flow-num">1</span>
+      <strong>Spot Alert</strong>
+      Receive Windows desktop, Telegram phone, and 24/7 Gmail alerts the moment new brand opportunities drop.
+    </div>
+    <div class="flow-step">
+      <span class="flow-num">2</span>
+      <strong>1-Click Pitch (15X Faster)</strong>
+      Click any of 34 platforms: Bio + Portfolio auto-copy to clipboard with your local video queued ready to submit.
+    </div>
+    <div class="flow-step">
+      <span class="flow-num">3</span>
+      <strong>Generate Protected Contract</strong>
+      Export <code>platforms.csv</code> into your Bonus Vault to generate a protected contract (or scan brand contracts offline for traps).
+    </div>
+    <div class="flow-step">
+      <span class="flow-num">4</span>
+      <strong>Send Invoice &amp; Get Paid</strong>
+      Copy the deal into the Invoice Generator in 1 click, export a clean PDF invoice, and keep 100% of every payout.
+    </div>
+  </div>
+</section>
 
 <div class="video-box">
   <p><strong>Watch the Software Walkthrough:</strong> See the 34-platform directory, 1-click clipboard pitching, local video organizer, and alerts in action.</p>
@@ -186,12 +225,12 @@ footer { max-width: 860px; margin: 0 auto; padding: 20px; color: #64748b; font-s
   <li>CSV Export + Built-In UGC Pitch</li>
   <li><strong>Fast Google Drive Download:</strong> Your Start Here PDF includes your private Google Drive download link&mdash;no paid cloud account needed.</li>
   <li><strong>15 GB Free Portfolio Storage:</strong> Your videos stay organized locally on your Windows PC, and when sharing links with brands, Google Drive gives you 15 GB free and syncs to your phone (easily holding hundreds of 30&ndash;60 second commercial UGC videos&mdash;and you can create a separate free Google account dedicated solely to your creator business).</li>
-  <li><strong>Included Offline Bonus Suite:</strong> <em>Creator Contract &amp; Invoice Vault</em> + English &amp; Spanish PDF User Guides ($0/month forever &mdash; full details &amp; DUPAY comparison below).</li>
+  <li><strong>Included Offline Bonus Suite:</strong> <em>Creator Contract &amp; Invoice Vault</em> + Combined 2-Page Bilingual PDF User Guide ($0/month forever &mdash; full details &amp; DUPAY comparison below).</li>
   <li>Free Lifetime Updates</li>
 </ul>
 
-<h2>Included Bonus: Creator Contract &amp; Invoice Vault (100% Offline, English &amp; Spanish)</h2>
-<p>Every license of <strong>UGC Command Center Software</strong> also includes a standalone offline bonus toolkit inside the <code>/bonus/</code> folder (<code>Creator_Contract_and_Invoice_Vault.html</code> plus step-by-step English and Spanish PDF User Guides) so you never have to pay an extra $14&ndash;$29/month just to protect your deals, write brand contracts, or send invoices:</p>
+<h2 id="included-bonus">Included Bonus: Creator Contract &amp; Invoice Vault (100% Offline, English &amp; Spanish)</h2>
+<p>Every license of <strong>UGC Command Center Software</strong> also includes a standalone offline bonus toolkit inside the <code>/bonus/</code> folder (<code>Creator_Contract_and_Invoice_Vault.html</code> plus the combined 2-page English &amp; Spanish PDF User Guide) so you never have to pay an extra $14&ndash;$29/month just to protect your deals, write brand contracts, or send invoices:</p>
 <div class="bonus-box">
   <ul>
     <li><strong>Quick Start &amp; 1-Click English / Spanish Toggle (<code>EN | ES</code>):</strong> Opens offline in Microsoft Edge or Chrome with local browser storage (<code>localStorage</code>)&mdash;switch the entire interface, agreements, invoices, and red-flag scanner between English and Spanish in 1 click.</li>
@@ -199,7 +238,7 @@ footer { max-width: 860px; margin: 0 auto; padding: 20px; color: #64748b; font-s
     <li><strong>UGC Contract Builder (5 Toggleable Creator Protection Clauses):</strong> Generates a clean, print/PDF-ready UGC Creator Services Agreement with customizable fields and 1-click toggles for a <strong>30/90-Day Paid Ads Usage Cap</strong>, <strong>AI Voice &amp; Likeness Training Ban</strong>, <strong>50% Kill Fee</strong>, <strong>1.5%/mo Late Fee &amp; License Hold</strong>, and <strong>Non-Exclusivity (Freedom to Work with Multiple Brands)</strong>&mdash;plus <em>Copy Deal to Invoice</em>, <em>Copy Plain Text</em>, and <em>Print / Save PDF</em>.</li>
     <li><strong>Brand Invoice Generator:</strong> Multi-line-item invoice builder with quick presets (<em>+ Raw Footage $150</em>, <em>+ 90d Ads $200</em>), auto-incrementing invoice numbers (<code>+1</code>), live Subtotal / Tax / Deposit Paid / Balance Due math, local browser creator profile saving, and 1-click PDF export.</li>
     <li><strong>Offline Bilingual Contract Red-Flag Scanner:</strong> Paste any English or Spanish brand contract to flag <strong>Perpetual Buyouts</strong>, <strong>AI Training &amp; Voice Cloning</strong>, <strong>Slow Net 45&ndash;90+ Payment Terms</strong>, <strong>Broad Category Exclusivity / Non-Competes</strong>, and <strong>Unilateral Cancellation / Missing Kill Fees</strong>, complete with matched excerpts and copy-ready counter-clauses.</li>
-    <li><strong>2 Complete PDF User Guides (English &amp; Spanish):</strong> Ready-to-read offline manuals explaining every function step by step.</li>
+    <li><strong>Combined 2-Page Bilingual PDF User Guide (English &amp; Spanish):</strong> Page 1 in English and Page 2 in Spanish inside one clean offline manual explaining every function step by step.</li>
   </ul>
 </div>
 
@@ -232,7 +271,7 @@ footer { max-width: 860px; margin: 0 auto; padding: 20px; color: #64748b; font-s
       </tr>
       <tr>
         <td><strong>DUPAY &mdash; Tools Plan</strong></td>
-        <td>$14 / mo<br>($144/yr)</td>
+        <td>$14 / mo<br>($168/yr, or $144/yr billed annually)</td>
         <td>$432 &ndash; $504</td>
         <td><span class="chk-yes">&#10004; Yes</span></td>
         <td><span class="chk-yes">&#10004; Yes</span><br>(Contract Check)</td>
@@ -242,7 +281,7 @@ footer { max-width: 860px; margin: 0 auto; padding: 20px; color: #64748b; font-s
       </tr>
       <tr>
         <td><strong>DUPAY &mdash; Tools + Protection</strong></td>
-        <td>$29 / mo<br>($324/yr)</td>
+        <td>$29 / mo<br>($348/yr, or $324/yr billed annually)</td>
         <td>$972 &ndash; $1,044</td>
         <td><span class="chk-yes">&#10004; Yes</span><br>(+ Collection Support)</td>
         <td><span class="chk-yes">&#10004; Yes</span><br>(Contract Check)</td>
