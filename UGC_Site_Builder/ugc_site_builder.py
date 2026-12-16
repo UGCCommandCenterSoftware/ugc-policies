@@ -359,9 +359,10 @@ footer{max-width:860px;margin:0 auto;padding:20px;color:#64748b;font-size:15px;t
 """
 
 def nav_html():
-    # Same menu as the main site: Home / Guides / Privacy / Terms / Support
+    # Same menu as the main site: Home / Specifications / Guides / Privacy / Terms / Support
     return "".join([
         f'<a href="{SITE_ROOT}/index.html">Home</a>',
+        f'<a href="{SITE_ROOT}/specifications.html">Specifications</a>',
         '<a href="index.html">Guides</a>',
         f'<a href="{SITE_ROOT}/privacy.html">Privacy</a>',
         f'<a href="{SITE_ROOT}/terms.html">Terms</a>',
@@ -382,7 +383,7 @@ def page(title, description, canonical, body, extra_head="", buy_box=BUY_BOX):
 <title>{html.escape(title)}</title>
 <meta name="description" content="{html.escape(description, quote=True)}">
 <meta name="keywords" content="{html.escape(KEYWORDS, quote=True)}">
-<meta name="robots" content="index,follow">
+<meta name="robots" content="index, follow">
 <link rel="canonical" href="{canonical}">
 <link rel="alternate" type="application/rss+xml" title="{SITE_NAME} guides" href="{BASE_URL}/{GUIDES_DIR}/rss.xml">
 <meta property="og:title" content="{html.escape(title, quote=True)}">
@@ -425,22 +426,241 @@ def article_page(a, all_articles):
     return page(a.get("seo_title", a["title"]), a.get("seo_description", a["description"]), url, body,
                 f'<script type="application/ld+json">{ld}</script>\n')
 
+INDEX_EXTRA_HEAD = """<style>
+.guides-controls{background:#0b0f19;border:1px solid #1e293b;border-radius:12px;padding:18px;margin:20px 0 18px}
+.guides-search-wrap{display:flex;gap:10px;align-items:center}
+.guides-search{width:100%;background:#111827;color:#f8fafc;border:1px solid #334155;border-radius:8px;padding:12px 14px;font-family:inherit;font-size:16px;outline:none;transition:border-color .15s,box-shadow .15s}
+.guides-search::placeholder{color:#94a3b8}
+.guides-search:focus{border-color:#0ea5e9;box-shadow:0 0 0 3px rgba(14,165,233,.25)}
+.filter-pills{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.filter-pill{background:#1e293b;color:#cbd5e1;border:1px solid #334155;border-radius:999px;padding:7px 14px;font-family:inherit;font-size:14px;font-weight:600;cursor:pointer;transition:all .15s}
+.filter-pill:hover,.filter-pill:focus-visible{border-color:#7dd3fc;color:#fff}
+.filter-pill.active{background:#0ea5e9;color:#0b0f19;border-color:#0ea5e9}
+.guides-status{color:#94a3b8;font-size:14px;margin:10px 0 0}
+.card.is-hidden{display:none!important}
+.guides-empty{display:none;border:1px solid #cbd5e1;border-radius:10px;padding:22px 18px;margin:14px 0;background:#f8fafc;text-align:center}
+.guides-empty p{margin:0 0 12px;color:#334155}
+.guides-reset-btn{background:#0b0f19;color:#7dd3fc;border:1px solid #334155;border-radius:8px;padding:9px 16px;font-family:inherit;font-size:14px;font-weight:700;cursor:pointer}
+.guides-reset-btn:hover{border-color:#0ea5e9;color:#fff}
+.guides-pagination{margin:22px 0 8px;display:flex;align-items:center;justify-content:center;gap:14px;flex-wrap:wrap}
+.guides-pagination.is-hidden{display:none!important}
+.page-btn{background:#0b0f19;color:#7dd3fc;border:1px solid #334155;border-radius:8px;padding:9px 16px;font-family:inherit;font-size:15px;font-weight:700;cursor:pointer;transition:border-color .15s,background .15s}
+.page-btn:hover:not(:disabled),.page-btn:focus-visible:not(:disabled){border-color:#0ea5e9;background:#111827;color:#fff}
+.page-btn:disabled{opacity:.45;cursor:not-allowed}
+.page-indicator{font-size:15px;font-weight:600;color:#334155}
+@media(max-width:600px){.guides-controls{padding:14px}.filter-pill{font-size:13px;padding:6px 12px}}
+</style>
+"""
+
+_PITCHING_KW = (
+    "pitch", "brand deal", "brand-deal", "outreach", "email", "template", "portfolio",
+    "beginner", "become", "make money", "salary", "rate", "pricing", "retainer",
+    "invoice", "contract", "negotiate", "client", "side hustle", "paid", "platform",
+    "social media app", "tiktok", "follower", "faceless", "international",
+    "usage rights", "local business", "small business", "remote", "job",
+)
+_WORKFLOW_KW = (
+    "workflow", "organiz", "file cabinet", "workspace", "management", "command center",
+    "alert", "phone", "gmail", "telegram", "tracker", "tax", "business setup",
+    "clipboard", "faster", "apply", "scale", "content organizer",
+)
+_TOOLS_KW = (
+    "ai ", "ai-", "dubbing", "software", "tool", "app", "command center",
+    "automate", "automation", "panel", "script", "file cabinet", "clipboard",
+)
+
+def classify_article(a):
+    hay = " ".join([
+        str(a.get("slug", "")),
+        str(a.get("title", "")),
+        str(a.get("description", "")),
+        str(a.get("topic", "")),
+    ]).lower()
+    tags = []
+    if any(k in hay for k in _PITCHING_KW):
+        tags.append("pitching")
+    if any(k in hay for k in _WORKFLOW_KW):
+        tags.append("workflow")
+    if any(k in hay for k in _TOOLS_KW):
+        tags.append("tools")
+    if not tags:
+        tags.append("pitching")
+    return " ".join(tags)
+
 def index_page(articles):
     ordered = list(reversed(articles))
     ordered.sort(key=lambda a: a["date"], reverse=True)
     cards = "".join(
-        f'<a class="card" href="{a["slug"]}.html"><strong>{html.escape(a["title"])}</strong>'
+        f'<a class="card" href="{a["slug"]}.html" data-topics="{classify_article(a)}">'
+        f'<strong>{html.escape(a["title"])}</strong>'
         f'<span class="meta" style="display:block;margin:2px 0 6px">Published {html.escape(a["date"])}</span>'
         f'{html.escape(a["description"])}</a>'
         for a in ordered
     )
+    script = """<script>
+(function(){
+  var PAGE_SIZE = 12;
+  var currentPage = 1;
+  var activeTopic = "all";
+  var searchTerm = "";
+
+  var searchInput = document.getElementById("guideSearch");
+  var pills = Array.prototype.slice.call(document.querySelectorAll(".filter-pill"));
+  var listEl = document.getElementById("guidesList");
+  var cards = listEl ? Array.prototype.slice.call(listEl.querySelectorAll(".card")) : [];
+  var statusEl = document.getElementById("guidesStatus");
+  var emptyEl = document.getElementById("guidesEmpty");
+  var resetBtn = document.getElementById("guidesResetBtn");
+  var navEl = document.getElementById("guidesPagination");
+  var prevBtn = document.getElementById("guidesPrevBtn");
+  var nextBtn = document.getElementById("guidesNextBtn");
+  var pageInfo = document.getElementById("guidesPageInfo");
+  var controlsEl = document.querySelector(".guides-controls");
+
+  function render(scrollTop) {
+    var q = searchTerm.trim().toLowerCase();
+    var matched = [];
+    for (var i = 0; i < cards.length; i++) {
+      var card = cards[i];
+      var topics = (card.getAttribute("data-topics") || "").split(/\\s+/);
+      var topicMatch = activeTopic === "all" || topics.indexOf(activeTopic) !== -1;
+      var text = (card.textContent || "").toLowerCase();
+      var textMatch = !q || text.indexOf(q) !== -1;
+      if (topicMatch && textMatch) {
+        matched.push(card);
+      } else {
+        card.classList.add("is-hidden");
+      }
+    }
+
+    var totalMatches = matched.length;
+    var totalPages = Math.max(1, Math.ceil(totalMatches / PAGE_SIZE));
+    if (currentPage > totalPages) currentPage = totalPages;
+    if (currentPage < 1) currentPage = 1;
+
+    var start = (currentPage - 1) * PAGE_SIZE;
+    var end = start + PAGE_SIZE;
+    for (var j = 0; j < matched.length; j++) {
+      if (j >= start && j < end) {
+        matched[j].classList.remove("is-hidden");
+      } else {
+        matched[j].classList.add("is-hidden");
+      }
+    }
+
+    if (emptyEl) emptyEl.style.display = totalMatches === 0 ? "block" : "none";
+    if (statusEl) {
+      if (totalMatches === 0) {
+        statusEl.textContent = "No matching guides found.";
+      } else {
+        var showingStart = start + 1;
+        var showingEnd = Math.min(end, totalMatches);
+        statusEl.textContent = "Showing " + showingStart + "\u2013" + showingEnd + " of " + totalMatches + " guides";
+      }
+    }
+
+    if (navEl) {
+      if (totalPages <= 1) {
+        navEl.classList.add("is-hidden");
+      } else {
+        navEl.classList.remove("is-hidden");
+        if (pageInfo) pageInfo.textContent = "Page " + currentPage + " of " + totalPages;
+        if (prevBtn) prevBtn.disabled = currentPage <= 1;
+        if (nextBtn) nextBtn.disabled = currentPage >= totalPages;
+      }
+    }
+
+    if (scrollTop && controlsEl && controlsEl.scrollIntoView) {
+      controlsEl.scrollIntoView({ behavior: "smooth", block: "start" });
+    }
+  }
+
+  if (searchInput) {
+    searchInput.addEventListener("input", function () {
+      searchTerm = searchInput.value || "";
+      currentPage = 1;
+      render(false);
+    });
+  }
+
+  for (var p = 0; p < pills.length; p++) {
+    (function (pill) {
+      pill.addEventListener("click", function () {
+        activeTopic = pill.getAttribute("data-topic") || "all";
+        for (var k = 0; k < pills.length; k++) {
+          var isSel = pills[k] === pill;
+          pills[k].classList.toggle("active", isSel);
+          pills[k].setAttribute("aria-pressed", isSel ? "true" : "false");
+        }
+        currentPage = 1;
+        render(false);
+      });
+    })(pills[p]);
+  }
+
+  if (prevBtn) {
+    prevBtn.addEventListener("click", function () {
+      if (currentPage > 1) {
+        currentPage--;
+        render(true);
+      }
+    });
+  }
+
+  if (nextBtn) {
+    nextBtn.addEventListener("click", function () {
+      currentPage++;
+      render(true);
+    });
+  }
+
+  if (resetBtn) {
+    resetBtn.addEventListener("click", function () {
+      searchTerm = "";
+      activeTopic = "all";
+      if (searchInput) searchInput.value = "";
+      for (var k = 0; k < pills.length; k++) {
+        var isAll = pills[k].getAttribute("data-topic") === "all";
+        pills[k].classList.toggle("active", isAll);
+        pills[k].setAttribute("aria-pressed", isAll ? "true" : "false");
+      }
+      currentPage = 1;
+      render(false);
+    });
+  }
+
+  render(false);
+})();
+</script>"""
     body = f"""<h1>Guides for UGC creators</h1>
 <p class="meta">Practical guides on pitching brands, organizing your work and getting alerts.</p>
+<div class="guides-controls" role="region" aria-label="Search and filter guides">
+  <div class="guides-search-wrap">
+    <input type="search" id="guideSearch" class="guides-search" aria-label="Search guides" placeholder="Search guides by keyword, topic, or platform...">
+  </div>
+  <div class="filter-pills" role="group" aria-label="Topic filters">
+    <button type="button" class="filter-pill active" data-topic="all" aria-pressed="true">All</button>
+    <button type="button" class="filter-pill" data-topic="pitching" aria-pressed="false">Pitching &amp; Brand Deals</button>
+    <button type="button" class="filter-pill" data-topic="workflow" aria-pressed="false">Organization &amp; Workflow</button>
+    <button type="button" class="filter-pill" data-topic="tools" aria-pressed="false">AI &amp; Software Tools</button>
+  </div>
+  <p class="guides-status" id="guidesStatus">Showing {min(12, len(ordered))} of {len(ordered)} guides</p>
+</div>
+<div id="guidesList">{cards}</div>
+<div id="guidesEmpty" class="guides-empty">
+  <p>No guides matched your search or selected topic filter.</p>
+  <button type="button" id="guidesResetBtn" class="guides-reset-btn">Reset filters</button>
+</div>
+<nav id="guidesPagination" class="guides-pagination" aria-label="Guides pagination">
+  <button type="button" id="guidesPrevBtn" class="page-btn">&larr; Previous</button>
+  <span id="guidesPageInfo" class="page-indicator">Page 1 of {max(1, (len(ordered) + 11) // 12)}</span>
+  <button type="button" id="guidesNextBtn" class="page-btn">Next &rarr;</button>
+</nav>
 {BUY_BOX}
-
-{cards}
-<div class="about"><strong>About these guides.</strong> Published by <a href="{CTA_URL}">{SITE_NAME}</a>, a Windows desktop tool for UGC creators. General information only. No outcome, income or deal is guaranteed.</div>"""
-    return page(INDEX_SEO_TITLE, INDEX_SEO_DESCRIPTION, f"{BASE_URL}/{GUIDES_DIR}/index.html", body, buy_box="")
+<div class="about"><strong>About these guides.</strong> Published by <a href="{CTA_URL}">{SITE_NAME}</a>, a Windows desktop tool for UGC creators. General information only. No outcome, income or deal is guaranteed.</div>
+{script}"""
+    return page(INDEX_SEO_TITLE, INDEX_SEO_DESCRIPTION, f"{BASE_URL}/{GUIDES_DIR}/index.html", body,
+                extra_head=INDEX_EXTRA_HEAD, buy_box="")
 
 def sitemap_xml(articles):
     urls = [(f"{BASE_URL}/{GUIDES_DIR}/index.html", max(a["date"] for a in articles))]
