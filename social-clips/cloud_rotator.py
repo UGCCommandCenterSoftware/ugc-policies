@@ -50,6 +50,18 @@ UGC_ROTATOR_ITEMS = [
         "youtube_hashtags": "#UGCCreator #CreatorEconomy #CreatorTools #UGCTips #BrandDeals",
     },
     {
+        "id": "BOOM-01",
+        "format": "Motion Boom Clip",
+        "angle": "Capture the $71.7B UGC Boom (Blue)",
+        "board": "UGC Creator Boom Motion Board",
+        "caption": (
+            "Individual creators are projected to make up $71.7B of the $122.37B UGC market by 2035 (+29.8% annual growth).\n\n"
+            "Organize your workflow and pitch 15x faster across 34 platforms with UGC Command Center Software ($599 one-time, $0/mo + FREE Contract & Invoice Vault Bonus): {DOMAIN}"
+        ),
+        "x_hashtags": "#UGC #UGCCreator #BrandDeals",
+        "youtube_hashtags": "#UGCCreator #BrandDeals #CreatorEconomy #ContentCreation #UGCJobs",
+    },
+    {
         "id": "FULL-03",
         "format": "Full Caption",
         "angle": "2-4 Video ROI Math",
@@ -76,6 +88,18 @@ UGC_ROTATOR_ITEMS = [
         ),
         "x_hashtags": "#BrandDeals #UGCOpportunities #ContentCreator",
         "youtube_hashtags": "#UGCOpportunities #BrandDeals #UGCCreator #UGCJobs #CreatorEconomy",
+    },
+    {
+        "id": "BOOM-02",
+        "format": "Motion Boom Clip",
+        "angle": "Unified Multi-Network Pipeline (Red)",
+        "board": "UGC Creator Boom Motion Board",
+        "caption": (
+            "Stop juggling scattered spreadsheets and browser tabs. Connect to 34 vetted creator networks in one Windows workstation.\n\n"
+            "Pitch 15x faster with UGC Command Center Software ($599 once, $0/mo + FREE Bonus Contract & Invoice Vault): {DOMAIN}"
+        ),
+        "x_hashtags": "#UGCCreator #BrandDeals #CreatorTools",
+        "youtube_hashtags": "#UGCCreator #BrandDeals #UGCWork #CreatorTools #CreatorEconomy",
     },
     {
         "id": "FULL-05",
@@ -108,6 +132,18 @@ UGC_ROTATOR_ITEMS = [
         "youtube_hashtags": "#CreatorTools #UGCCreator #CreatorEconomy #BrandDeals #UGCWork",
     },
     {
+        "id": "BOOM-03",
+        "format": "Motion Boom Clip",
+        "angle": "Automated Asset & File Cabinet (Yellow)",
+        "board": "UGC Creator Boom Motion Board",
+        "caption": (
+            "Zero cloud waiting—organize local .mp4 clips, trigger 24/7 Gmail & Telegram alerts, and export 1-click CSVs straight into protected contracts & PDF invoices.\n\n"
+            f"See UGC Command Center Software in action: {DOMAIN}"
+        ),
+        "x_hashtags": "#UGCWork #PaidCollabs #UGCTips",
+        "youtube_hashtags": "#UGCCreator #UGCWork #PaidCollabs #CreatorTools #ContentCreation",
+    },
+    {
         "id": "FULL-07",
         "format": "Full Caption",
         "angle": "Local File Cabinet & CSV Export",
@@ -135,6 +171,18 @@ UGC_ROTATOR_ITEMS = [
         ),
         "x_hashtags": "#UGC #UGCCreator #UGCCommunity",
         "youtube_hashtags": "#UGCCreator #BrandDeals #CreatorEconomy #ContentCreation #UGCJobs",
+    },
+    {
+        "id": "BOOM-04",
+        "format": "Motion Boom Clip",
+        "angle": "Zero Admin Chaos + 15X Speed (Orange)",
+        "board": "UGC Creator Boom Motion Board",
+        "caption": (
+            "Zero admin chaos: auto-copy your Bio + Portfolio in 1 click, pitch 15x faster, and protect every deal with our FREE offline EN/ES Contract & Invoice Vault.\n\n"
+            f"Own UGC Command Center Software for life: {DOMAIN}"
+        ),
+        "x_hashtags": "#UGCOpportunities #BrandDeals #CreatorEconomy",
+        "youtube_hashtags": "#UGCCreator #BrandDeals #UGCTips #CreatorEconomy #UGCJobs",
     },
     {
         "id": "SHORT-01",
@@ -173,6 +221,18 @@ UGC_ROTATOR_ITEMS = [
         "youtube_hashtags": "#BrandDeals #UGCTips #UGCCreator #ContentCreator #UGCJobs",
     },
     {
+        "id": "BOOM-05",
+        "format": "Motion Boom Clip",
+        "angle": "29.8% Annual Market Growth (Purple)",
+        "board": "UGC Creator Boom Motion Board",
+        "caption": (
+            "Brands are shifting ad budgets toward everyday creators at 29.8% annual growth. Treat your workflow like a business with UGC Command Center Software ($599 one-time, $0/mo): "
+            f"{DOMAIN}"
+        ),
+        "x_hashtags": "#UGC #CreatorEconomy #BrandDeals",
+        "youtube_hashtags": "#UGCCreator #CreatorEconomy #BrandDeals #ContentCreation #UGCJobs",
+    },
+    {
         "id": "SHORT-04",
         "format": "Short One-Liner",
         "angle": "No Monthly SaaS Bills",
@@ -205,6 +265,18 @@ UGC_ROTATOR_ITEMS = [
         ),
         "x_hashtags": "#BrandDeals #UGCOpportunities #ContentCreator",
         "youtube_hashtags": "#UGCOpportunities #BrandDeals #UGCCreator #UGCJobs #ContentCreation",
+    },
+    {
+        "id": "BOOM-06",
+        "format": "Motion Boom Clip",
+        "angle": "Own Your Workflow Forever (Indigo)",
+        "board": "UGC Creator Boom Motion Board",
+        "caption": (
+            "Stop renting templates for $14–$99/month. Own UGC Command Center Software + the bilingual EN/ES Creator Contract & Invoice Vault for life: "
+            f"{DOMAIN}"
+        ),
+        "x_hashtags": "#CreatorTools #UGCCreator #UGCTips",
+        "youtube_hashtags": "#CreatorTools #UGCCreator #BrandDeals #CreatorEconomy #UGCWork",
     },
     {
         "id": "SHORT-07",
@@ -250,6 +322,18 @@ UGC_ROTATOR_ITEMS = [
         ),
         "x_hashtags": "#UGC #UGCCreator #BrandDeals",
         "youtube_hashtags": "#UGCCreator #BrandDeals #CreatorEconomy #ContentCreation #UGCJobs",
+    },
+    {
+        "id": "BOOM-07",
+        "format": "Motion Boom Clip",
+        "angle": "UGC Creator Boom Master Showcase (Green)",
+        "board": "UGC Creator Boom Motion Board",
+        "caption": (
+            "34 pre-loaded agencies, 24/7 Gmail & Telegram alerts, 15x faster pitching, and a FREE offline Contract & Invoice Vault—all inside UGC Command Center Software: "
+            f"{DOMAIN}"
+        ),
+        "x_hashtags": "#UGC #UGCCreator #BrandDeals",
+        "youtube_hashtags": "#UGCCreator #BrandDeals #CreatorEconomy #UGCJobs #ContentCreator",
     },
 ]
 
