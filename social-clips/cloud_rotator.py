@@ -1,0 +1,377 @@
+"""
+24/7 Cloud Social Rotator for UGC Command Center Software.
+Dispatches one rotating 9:16 video clip + caption + hashtags per run to Make.com
+via MAKE_ROTATOR_WEBHOOK_URL so Instagram Reels, YouTube Shorts, and Facebook Page
+keep publishing 3x/day even when the user's Windows PC is shut down.
+"""
+
+from datetime import datetime, timezone
+import json
+import os
+from pathlib import Path
+import sys
+import urllib.error
+import urllib.request
+import uuid
+
+DOMAIN = "ugccommandcentersoftware.com"
+WEBSITE_URL = "https://ugccommandcentersoftware.com"
+BUSINESS_NAME = "UGC Command Center Software"
+CLIPS_DIR = Path(__file__).resolve().parent
+
+UGC_ROTATOR_ITEMS = [
+    {
+        "id": "FULL-01",
+        "format": "Full Caption",
+        "angle": "Speed-to-Pitch",
+        "board": "24/7 Alerts Board",
+        "caption": (
+            "Most UGC creators don't lose brand deals because their videos are bad—they lose them "
+            "because they saw the casting call 3 hours too late.\n\n"
+            "UGC Command Center Software monitors 34 creator platforms and agencies 24/7, fires instant "
+            "Gmail & Telegram alerts, and lets you pitch 15x faster in 1 click.\n\n"
+            f"Own it for life ($599 one-time, $0/month): {DOMAIN}"
+        ),
+        "x_hashtags": "#UGC #UGCCreator #BrandDeals",
+        "youtube_hashtags": "#UGCCreator #BrandDeals #CreatorEconomy #ContentCreation #UGCJobs",
+    },
+    {
+        "id": "FULL-02",
+        "format": "Full Caption",
+        "angle": "Subscription Fatigue",
+        "board": "Price Comparison / ROI Board",
+        "caption": (
+            "Stop paying $14 to $100+ every single month for creator SaaS, contracts, or invoicing apps you never own.\n\n"
+            "UGC Command Center Software ($599 one-time) includes 34 platforms, 15x faster 1-click pitching, 24/7 alerts, "
+            "AND the FREE offline Creator Contract & Invoice Vault Bonus ($0/mo forever vs. DUPAY & Bonsai).\n\n"
+            f"Get lifetime access: {DOMAIN}"
+        ),
+        "x_hashtags": "#CreatorEconomy #UGCTips #CreatorTools",
+        "youtube_hashtags": "#UGCCreator #CreatorEconomy #CreatorTools #UGCTips #BrandDeals",
+    },
+    {
+        "id": "FULL-03",
+        "format": "Full Caption",
+        "angle": "2-4 Video ROI Math",
+        "board": "ROI Math Board",
+        "caption": (
+            "At $150–$300 per UGC video, landing just 2 to 4 brand deals pays for UGC Command Center "
+            "Software for life.\n\n"
+            "Every deal after that is 100% yours—no monthly fees eating into your creator income.\n\n"
+            f"See the full breakdown: {DOMAIN}"
+        ),
+        "x_hashtags": "#UGCWork #PaidCollabs #UGCPortfolio",
+        "youtube_hashtags": "#UGCCreator #UGCWork #PaidCollabs #BrandDeals #ContentCreator",
+    },
+    {
+        "id": "FULL-04",
+        "format": "Full Caption",
+        "angle": "34 Platforms in One Place",
+        "board": "34 Platforms Board",
+        "caption": (
+            "Tired of refreshing 15 tabs every morning just to hunt for UGC gigs?\n\n"
+            "UGC Command Center Software connects you to 34 pre-loaded creator platforms and agencies—"
+            "reaching tens of thousands of active brands—from one 64-bit Windows command center.\n\n"
+            f"One-time $599 license. No recurring bills: {DOMAIN}"
+        ),
+        "x_hashtags": "#BrandDeals #UGCOpportunities #ContentCreator",
+        "youtube_hashtags": "#UGCOpportunities #BrandDeals #UGCCreator #UGCJobs #CreatorEconomy",
+    },
+    {
+        "id": "FULL-05",
+        "format": "Full Caption",
+        "angle": "Instant Gmail & Telegram Alerts",
+        "board": "24/7 Alerts Board",
+        "caption": (
+            "Brands pick from the first wave of pitches. If you're checking your inbox manually, you're "
+            "already behind.\n\n"
+            "Get 24/7 real-time Gmail and Telegram alerts the moment opportunities drop, plus 1-click "
+            "clipboard pitching so you respond before the crowd.\n\n"
+            f"Check it out: {DOMAIN}"
+        ),
+        "x_hashtags": "#UGC #UGCCreator #UGCCommunity",
+        "youtube_hashtags": "#UGCCreator #UGCCommunity #BrandDeals #UGCTips #ContentCreation",
+    },
+    {
+        "id": "FULL-06",
+        "format": "Full Caption",
+        "angle": "Upgrade Over Free Trackers",
+        "board": "Workflow / Compatibility Board",
+        "caption": (
+            "Free mobile trackers and web notes only organize deals you already found yourself.\n\n"
+            "UGC Command Center Software is the Windows deal-hunting engine that actively brings brand "
+            "opportunities to you—while exporting clean 1-click CSVs to pair seamlessly with your "
+            "spreadsheets, QuickBooks, or mobile tracker.\n\n"
+            f"Learn more: {DOMAIN}"
+        ),
+        "x_hashtags": "#CreatorEconomy #UGCTips #CreatorTools",
+        "youtube_hashtags": "#CreatorTools #UGCCreator #CreatorEconomy #BrandDeals #UGCWork",
+    },
+    {
+        "id": "FULL-07",
+        "format": "Full Caption",
+        "angle": "Local File Cabinet & CSV Export",
+        "board": "Features Board",
+        "caption": (
+            "Running a real UGC business means managing clips, contracts, red-flag checks, and brand invoices.\n\n"
+            "Organize videos locally with zero cloud lag, export 1-click CSVs, and auto-fill the FREE offline "
+            "Creator Contract & Invoice Vault (EN & ES, 5 protection clauses + red-flag scanner).\n\n"
+            f"$599 once. Yours forever: {DOMAIN}"
+        ),
+        "x_hashtags": "#UGCWork #PaidCollabs #UGCPortfolio",
+        "youtube_hashtags": "#UGCWork #UGCCreator #CreatorTools #ContentCreator #PaidCollabs",
+    },
+    {
+        "id": "FULL-08",
+        "format": "Full Caption",
+        "angle": "Feature Bullet Summary",
+        "board": "Main Launch Flyer Board",
+        "caption": (
+            "• 34 UGC platforms & agencies + 24/7 Gmail & Telegram alerts.\n"
+            "• 15x faster 1-click pitching on Windows.\n"
+            "• FREE Bonus: Offline EN/ES Contract Builder, Red-Flag Scanner & Invoice Vault ($0/mo vs. $14–$29/mo DUPAY).\n"
+            "• $599 one-time lifetime license ($0/mo forever).\n\n"
+            f"Built for working Windows creators: {DOMAIN}"
+        ),
+        "x_hashtags": "#UGC #UGCCreator #UGCCommunity",
+        "youtube_hashtags": "#UGCCreator #BrandDeals #CreatorEconomy #ContentCreation #UGCJobs",
+    },
+    {
+        "id": "SHORT-01",
+        "format": "Short One-Liner",
+        "angle": "24/7 Alerts Across 34 Platforms",
+        "board": "24/7 Alerts Board",
+        "caption": (
+            "Stop refreshing 20 tabs for brand deals—get 24/7 Gmail & Telegram alerts across 34 UGC "
+            f"platforms in 1 click: {DOMAIN}"
+        ),
+        "x_hashtags": "#UGC #UGCCreator #BrandDeals",
+        "youtube_hashtags": "#UGCCreator #BrandDeals #UGCJobs #CreatorEconomy #ContentCreation",
+    },
+    {
+        "id": "SHORT-02",
+        "format": "Short One-Liner",
+        "angle": "2-Video Payback Math",
+        "board": "ROI Math Board",
+        "caption": (
+            "Two $300 UGC videos pay for your entire lifetime software license. $0/month forever after "
+            f"that: {DOMAIN}"
+        ),
+        "x_hashtags": "#UGCWork #PaidCollabs #UGCPortfolio",
+        "youtube_hashtags": "#UGCWork #PaidCollabs #UGCCreator #BrandDeals #CreatorEconomy",
+    },
+    {
+        "id": "SHORT-03",
+        "format": "Short One-Liner",
+        "angle": "15x Faster 1-Click Pitching",
+        "board": "Features Board",
+        "caption": (
+            "Brands hire from the first wave of pitches. Pitch 15x faster with 1-click clipboard copy "
+            f"on Windows: {DOMAIN}"
+        ),
+        "x_hashtags": "#BrandDeals #UGCOpportunities #ContentCreator",
+        "youtube_hashtags": "#BrandDeals #UGCTips #UGCCreator #ContentCreator #UGCJobs",
+    },
+    {
+        "id": "SHORT-04",
+        "format": "Short One-Liner",
+        "angle": "No Monthly SaaS Bills",
+        "board": "Price Comparison / ROI Board",
+        "caption": (
+            f"Why pay $14–$29/mo to DUPAY or $99/mo for creator SaaS when UGC Command Center Software includes your Contract & Invoice Vault at $0/mo? {DOMAIN}"
+        ),
+        "x_hashtags": "#CreatorEconomy #UGCTips #CreatorTools",
+        "youtube_hashtags": "#CreatorTools #CreatorEconomy #UGCCreator #UGCTips #BrandDeals",
+    },
+    {
+        "id": "SHORT-05",
+        "format": "Short One-Liner",
+        "angle": "Active Engine vs Passive Tracker",
+        "board": "Workflow / Compatibility Board",
+        "caption": (
+            "Passive trackers only log deals you already found. Start getting instant 24/7 alerts when "
+            f"new gigs drop: {DOMAIN}"
+        ),
+        "x_hashtags": "#UGC #UGCCreator #UGCCommunity",
+        "youtube_hashtags": "#UGCCreator #UGCCommunity #CreatorTools #BrandDeals #UGCWork",
+    },
+    {
+        "id": "SHORT-06",
+        "format": "Short One-Liner",
+        "angle": "34 Pre-Loaded Platforms",
+        "board": "34 Platforms Board",
+        "caption": (
+            f"34 creator platforms and agencies pre-loaded into one native 64-bit Windows workstation: {DOMAIN}"
+        ),
+        "x_hashtags": "#BrandDeals #UGCOpportunities #ContentCreator",
+        "youtube_hashtags": "#UGCOpportunities #BrandDeals #UGCCreator #UGCJobs #ContentCreation",
+    },
+    {
+        "id": "SHORT-07",
+        "format": "Short One-Liner",
+        "angle": "Local Video Cabinet & CSV Export",
+        "board": "Features Board",
+        "caption": (
+            f"Organize raw UGC clips locally, export 1-click CSVs, and generate protected contracts & PDF invoices offline at $0/mo: {DOMAIN}"
+        ),
+        "x_hashtags": "#UGCWork #PaidCollabs #UGCPortfolio",
+        "youtube_hashtags": "#UGCWork #CreatorTools #UGCCreator #ContentCreator #PaidCollabs",
+    },
+    {
+        "id": "SHORT-08",
+        "format": "Short One-Liner",
+        "angle": "Built for Full-Time Creators",
+        "board": "Main Launch Flyer Board",
+        "caption": (
+            f"Built for full-time UGC creators tired of recurring monthly software bills: {DOMAIN}"
+        ),
+        "x_hashtags": "#CreatorEconomy #UGCTips #CreatorTools",
+        "youtube_hashtags": "#UGCCreator #CreatorEconomy #UGCWork #BrandDeals #ContentCreation",
+    },
+    {
+        "id": "SHORT-09",
+        "format": "Short One-Liner",
+        "angle": "Never Miss a Casting Call",
+        "board": "24/7 Alerts Board",
+        "caption": (
+            "Never miss a casting call because you checked your email late—automate your deal alerts "
+            f"24/7: {DOMAIN}"
+        ),
+        "x_hashtags": "#UGC #UGCCreator #UGCCommunity",
+        "youtube_hashtags": "#UGCCreator #UGCJobs #BrandDeals #UGCTips #ContentCreation",
+    },
+    {
+        "id": "SHORT-10",
+        "format": "Short One-Liner",
+        "angle": "One-Time Lifetime License",
+        "board": "Main Launch Flyer Board",
+        "caption": (
+            f"One-time $599 license + FREE offline Contract & Invoice Vault Bonus ($0/mo forever). Built to land more brand deals: {DOMAIN}"
+        ),
+        "x_hashtags": "#UGC #UGCCreator #BrandDeals",
+        "youtube_hashtags": "#UGCCreator #BrandDeals #CreatorEconomy #ContentCreation #UGCJobs",
+    },
+]
+
+
+def select_item(override_post_id: str = "", now_utc: datetime | None = None) -> dict:
+    """Pick an item by explicit POST_ID or deterministically from the 3x/day UTC schedule."""
+    clean_id = (override_post_id or "").strip().upper()
+    if clean_id:
+        for item in UGC_ROTATOR_ITEMS:
+            if item["id"] == clean_id:
+                return item
+        raise ValueError(f"Unknown POST_ID '{clean_id}'.")
+
+    dt = now_utc or datetime.now(timezone.utc)
+    days_since_epoch = int(dt.timestamp() // 86400)
+    hour = dt.hour
+    slot = 0 if hour < 8 else (1 if hour < 17 else 2)
+    idx = (days_since_epoch * 3 + slot) % len(UGC_ROTATOR_ITEMS)
+    return UGC_ROTATOR_ITEMS[idx]
+
+
+def build_multipart_payload(item: dict, mp4_path: Path, now_utc: datetime | None = None) -> tuple[bytes, str, dict]:
+    """Assemble RFC-2388 multipart/form-data matching Business Control Panel webhook schema."""
+    dt = now_utc or datetime.now(timezone.utc)
+    caption = item["caption"]
+    full_caption_x = f"{caption}\n\n{item['x_hashtags']}".strip()
+    full_caption_youtube = f"{caption}\n\n{item['youtube_hashtags']}".strip()
+
+    payload_meta = {
+        "event": "rotator.post",
+        "timestamp": dt.isoformat(),
+        "entity_id": "entity_1",
+        "business_name": BUSINESS_NAME,
+        "website_url": WEBSITE_URL,
+        "domain": DOMAIN,
+        "post_id": item["id"],
+        "format": item["format"],
+        "hook_angle": item["angle"],
+        "recommended_board": item["board"],
+        "caption": caption,
+        "full_caption_x": full_caption_x,
+        "full_caption_youtube": full_caption_youtube,
+        "hashtags_x": item["x_hashtags"],
+        "hashtags_youtube": item["youtube_hashtags"],
+        "has_mp4": True,
+    }
+    form_data = {k: (json.dumps(v) if isinstance(v, (dict, list)) else str(v)) for k, v in payload_meta.items()}
+    form_data["payload_json"] = json.dumps(payload_meta)
+
+    boundary = f"----UgcRotatorBoundary{uuid.uuid4().hex}"
+    chunks: list[bytes] = []
+    for field_name, field_val in form_data.items():
+        chunks.append(f"--{boundary}\r\n".encode("utf-8"))
+        chunks.append(f'Content-Disposition: form-data; name="{field_name}"\r\n\r\n'.encode("utf-8"))
+        chunks.append(f"{field_val}\r\n".encode("utf-8"))
+
+    mp4_bytes = mp4_path.read_bytes()
+    chunks.append(f"--{boundary}\r\n".encode("utf-8"))
+    chunks.append(
+        f'Content-Disposition: form-data; name="mp4_file"; filename="{mp4_path.name}"\r\n'.encode("utf-8")
+    )
+    chunks.append(b"Content-Type: video/mp4\r\n\r\n")
+    chunks.append(mp4_bytes)
+    chunks.append(b"\r\n")
+    chunks.append(f"--{boundary}--\r\n".encode("utf-8"))
+
+    body = b"".join(chunks)
+    content_type = f"multipart/form-data; boundary={boundary}"
+    return body, content_type, payload_meta
+
+
+def main() -> int:
+    dry_run = "--dry-run" in sys.argv
+    if dry_run:
+        for item in UGC_ROTATOR_ITEMS:
+            clip = CLIPS_DIR / f"{item['id']}.mp4"
+            if not clip.exists() or clip.stat().st_size < 1000:
+                raise FileNotFoundError(f"Missing or invalid MP4 clip: {clip}")
+            body, content_type, meta = build_multipart_payload(item, clip)
+            assert meta["event"] == "rotator.post"
+            assert b'name="mp4_file"' in body
+            assert f'filename="{item["id"]}.mp4"'.encode("utf-8") in body
+            assert content_type.startswith("multipart/form-data; boundary=")
+        print(f"[DRY RUN OK] Verified all {len(UGC_ROTATOR_ITEMS)} clips & multipart payloads.")
+        return 0
+
+    webhook_url = (os.environ.get("MAKE_ROTATOR_WEBHOOK_URL") or "").strip()
+    if not webhook_url.startswith(("http://", "https://")):
+        print(
+            "ERROR: MAKE_ROTATOR_WEBHOOK_URL secret is not set. Add it under GitHub Repo Settings -> Secrets and variables -> Actions.",
+            file=sys.stderr,
+        )
+        return 1
+
+    item = select_item(os.environ.get("POST_ID", ""))
+    clip_path = CLIPS_DIR / f"{item['id']}.mp4"
+    if not clip_path.exists():
+        print(f"ERROR: Clip file not found: {clip_path}", file=sys.stderr)
+        return 1
+
+    body, content_type, meta = build_multipart_payload(item, clip_path)
+    req = urllib.request.Request(
+        webhook_url,
+        data=body,
+        headers={
+            "Content-Type": content_type,
+            "User-Agent": "UgcCommandCenterSoftware-CloudRotator/1.0",
+        },
+        method="POST",
+    )
+    try:
+        with urllib.request.urlopen(req, timeout=30) as resp:
+            resp_body = resp.read().decode("utf-8", errors="replace")[:300]
+            print(f"[OK] Dispatched {meta['post_id']} ({meta['hook_angle']}) -> HTTP {resp.status}: {resp_body}")
+            return 0 if 200 <= resp.status < 300 else 1
+    except urllib.error.HTTPError as exc:
+        print(f"[ERROR] Make webhook returned HTTP {exc.code}", file=sys.stderr)
+        return 1
+    except Exception as exc:
+        print(f"[ERROR] Failed dispatching to Make webhook: {exc}", file=sys.stderr)
+        return 1
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())
