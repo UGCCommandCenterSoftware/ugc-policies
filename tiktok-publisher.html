@@ -1,0 +1,945 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>TikTok Publisher | UGC Command Center Software</title>
+<link rel="icon" href="logo.png">
+<style>
+:root {
+  color-scheme: dark;
+  --bg: #0b0f19;
+  --card: #111827;
+  --card-2: #1e293b;
+  --border: #263248;
+  --text: #f1f5f9;
+  --muted: #94a3b8;
+  --accent: #0ea5e9;
+  --accent-hover: #38bdf8;
+  --tiktok: #fe2c55;
+  --tiktok-hover: #ff476b;
+  --ok: #22c55e;
+  --warn: #f59e0b;
+  --err: #ef4444;
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  font-family: -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  font-size: 17px;
+  line-height: 1.55;
+  color: var(--text);
+  background: var(--bg);
+}
+header {
+  background: #070a12;
+  border-bottom: 1px solid var(--border);
+}
+.bar {
+  max-width: 980px;
+  margin: 0 auto;
+  padding: 14px 20px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+.bar a.brand img {
+  display: block;
+  height: 90px;
+  width: auto;
+  max-width: 100%;
+  object-fit: contain;
+  border-radius: 8px;
+}
+.bar nav {
+  display: flex;
+  gap: 18px;
+  flex-wrap: wrap;
+}
+.bar nav a {
+  color: #7dd3fc;
+  text-decoration: none;
+  font-weight: 600;
+  font-size: 16px;
+}
+.bar nav a:hover { text-decoration: underline; }
+main {
+  max-width: 980px;
+  margin: 0 auto;
+  padding: 26px 20px 48px;
+  display: grid;
+  gap: 22px;
+}
+.title-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  flex-wrap: wrap;
+}
+h1 {
+  margin: 0;
+  font-size: 28px;
+  line-height: 1.25;
+}
+h2 {
+  margin: 0 0 12px;
+  font-size: 21px;
+  color: #ffffff;
+}
+.badges {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+  align-items: center;
+}
+.pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 13px;
+  border-radius: 999px;
+  font-size: 14px;
+  font-weight: 600;
+  border: 1px solid var(--border);
+  background: var(--card-2);
+  color: var(--muted);
+}
+.pill.ok {
+  border-color: rgba(34, 197, 94, 0.45);
+  background: rgba(34, 197, 94, 0.14);
+  color: #86efac;
+}
+.pill.warn {
+  border-color: rgba(245, 158, 11, 0.45);
+  background: rgba(245, 158, 11, 0.14);
+  color: #fde68a;
+}
+.pill.env {
+  border-color: rgba(14, 165, 233, 0.45);
+  background: rgba(14, 165, 233, 0.14);
+  color: #7dd3fc;
+}
+.card {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  padding: 22px;
+}
+.account-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+.profile-box {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  flex-wrap: wrap;
+}
+.avatar {
+  width: 58px;
+  height: 58px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 2px solid var(--tiktok);
+  background: var(--card-2);
+}
+.profile-meta strong {
+  display: block;
+  font-size: 19px;
+}
+.profile-meta span {
+  display: block;
+  font-size: 14px;
+  color: var(--muted);
+}
+.btn {
+  appearance: none;
+  border: 1px solid transparent;
+  border-radius: 10px;
+  padding: 12px 20px;
+  font-size: 16px;
+  font-weight: 700;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  transition: background 0.15s ease, opacity 0.15s ease;
+}
+.btn:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+.btn-tiktok {
+  background: var(--tiktok);
+  color: #ffffff;
+}
+.btn-tiktok:hover:not(:disabled) { background: var(--tiktok-hover); }
+.btn-sky {
+  background: var(--accent);
+  color: #06121f;
+}
+.btn-sky:hover:not(:disabled) { background: var(--accent-hover); }
+.btn-ghost {
+  background: var(--card-2);
+  border-color: var(--border);
+  color: var(--text);
+}
+.btn-ghost:hover:not(:disabled) { border-color: #475569; }
+.grid-2 {
+  display: grid;
+  grid-template-columns: 310px 1fr;
+  gap: 22px;
+  align-items: start;
+}
+@media (max-width: 780px) {
+  .grid-2 { grid-template-columns: 1fr; }
+}
+.video-wrap {
+  background: #05070d;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 10px;
+}
+video {
+  width: 100%;
+  max-height: 460px;
+  border-radius: 8px;
+  background: #000;
+  display: block;
+}
+.field {
+  margin-bottom: 16px;
+}
+.field label.lbl {
+  display: block;
+  font-weight: 600;
+  margin-bottom: 6px;
+  font-size: 16px;
+}
+.req { color: var(--tiktok); }
+select, textarea, input[type="file"] {
+  width: 100%;
+  background: var(--card-2);
+  color: var(--text);
+  border: 1px solid #334155;
+  border-radius: 9px;
+  padding: 10px 12px;
+  font-size: 16px;
+  font-family: inherit;
+}
+select:focus, textarea:focus {
+  outline: 2px solid var(--accent);
+  border-color: var(--accent);
+}
+textarea { min-height: 88px; resize: vertical; }
+.hint {
+  margin-top: 5px;
+  font-size: 14px;
+  color: var(--muted);
+}
+.check-row {
+  display: flex;
+  gap: 18px;
+  flex-wrap: wrap;
+}
+.check-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 16px;
+  cursor: pointer;
+}
+.check-item input {
+  width: 18px;
+  height: 18px;
+  accent-color: var(--tiktok);
+}
+.check-item.disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+.disclosure-box {
+  background: var(--card-2);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 14px 16px;
+  margin-bottom: 16px;
+}
+.switch-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  font-weight: 600;
+}
+.switch-row input {
+  width: 20px;
+  height: 20px;
+  accent-color: var(--tiktok);
+}
+.commercial-sub {
+  margin-top: 12px;
+  padding-top: 12px;
+  border-top: 1px solid var(--border);
+  display: grid;
+  gap: 10px;
+}
+.label-preview {
+  padding: 8px 12px;
+  border-radius: 8px;
+  background: rgba(14, 165, 233, 0.14);
+  border: 1px solid rgba(14, 165, 233, 0.4);
+  color: #bae6fd;
+  font-size: 14px;
+}
+.declaration {
+  font-size: 14px;
+  color: #cbd5e1;
+  background: rgba(255, 255, 255, 0.03);
+  border: 1px solid var(--border);
+  border-radius: 9px;
+  padding: 10px 14px;
+  margin-bottom: 16px;
+}
+.declaration a { color: #7dd3fc; }
+.actions-row {
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+.status-box {
+  margin-top: 16px;
+  padding: 14px 16px;
+  border-radius: 10px;
+  border: 1px solid var(--border);
+  background: #0d1424;
+  font-size: 15px;
+  white-space: pre-wrap;
+}
+.status-box.ok { border-color: rgba(34, 197, 94, 0.55); background: rgba(34, 197, 94, 0.1); color: #bbf7d0; }
+.status-box.err { border-color: rgba(239, 68, 68, 0.55); background: rgba(239, 68, 68, 0.1); color: #fecaca; }
+.status-box.info { border-color: rgba(14, 165, 233, 0.55); background: rgba(14, 165, 233, 0.1); color: #bae6fd; }
+.hidden { display: none !important; }
+footer {
+  max-width: 980px;
+  margin: 0 auto;
+  padding: 20px;
+  text-align: center;
+  color: var(--muted);
+  font-size: 15px;
+  border-top: 1px solid var(--border);
+}
+footer a { color: #7dd3fc; }
+</style>
+</head>
+<body>
+<header>
+  <div class="bar">
+    <a class="brand" href="index.html"><img src="UGC_COMM_CTR_SOFT_LOGO-2.jpg" alt="UGC Command Center Software" width="1600" height="500"></a>
+    <nav>
+      <a href="index.html">Home</a>
+      <a href="terms.html">Terms</a>
+      <a href="privacy.html">Privacy</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <div class="title-row">
+    <h1>TikTok Channel Publisher</h1>
+    <div class="badges">
+      <span id="bridgeBadge" class="pill warn">Waiting for local bridge at http://127.0.0.1:8787</span>
+      <span id="envBadge" class="pill env">Mode: Checking...</span>
+    </div>
+  </div>
+
+  <section class="card" aria-labelledby="authHeading">
+    <h2 id="authHeading">1. TikTok Account Connection (Login Kit)</h2>
+    <div id="authNotice" class="status-box info hidden"></div>
+
+    <div id="loggedOutView" class="account-row">
+      <div>
+        <div style="font-weight:600;">Authorize your TikTok creator account to enable publishing</div>
+        <div class="hint">Requests <code>user.info.basic</code>, <code>video.publish</code>, and <code>video.upload</code> via OAuth 2.0.</div>
+      </div>
+      <button id="loginBtn" type="button" class="btn btn-tiktok" disabled>Continue with TikTok</button>
+    </div>
+
+    <div id="loggedInView" class="account-row hidden">
+      <div class="profile-box">
+        <img id="profileAvatar" class="avatar" src="logo.png" alt="TikTok Profile Avatar">
+        <div class="profile-meta">
+          <strong id="profileDisplayName">TikTok Creator</strong>
+          <span id="profileHandle">@creator</span>
+          <span id="profileLimit">Max video length: checking...</span>
+        </div>
+      </div>
+      <button id="disconnectBtn" type="button" class="btn btn-ghost">Disconnect</button>
+    </div>
+  </section>
+
+  <section class="card" aria-labelledby="publishHeading">
+    <h2 id="publishHeading">2. Publish Short-Form Video (Content Posting API)</h2>
+    <div class="grid-2">
+      <div>
+        <div class="video-wrap">
+          <video id="videoPreview" controls playsinline muted preload="metadata" src="social-clips/FULL-01.mp4"></video>
+        </div>
+        <div class="hint" id="videoSourceNote">Previewing hosted clip: social-clips/FULL-01.mp4</div>
+      </div>
+
+      <div>
+        <div class="field">
+          <label class="lbl" for="clipSelect">Select Hosted Promo Clip</label>
+          <select id="clipSelect"></select>
+        </div>
+
+        <div class="field">
+          <label class="lbl" for="customFile">Or Upload Custom Local MP4 (optional)</label>
+          <input id="customFile" type="file" accept="video/mp4">
+          <div class="hint">Leave empty to publish the selected hosted clip above directly from your Windows bridge.</div>
+        </div>
+
+        <div class="field">
+          <label class="lbl" for="captionInput">Video Title / Caption</label>
+          <textarea id="captionInput" maxlength="2200" placeholder="Enter your TikTok video caption and hashtags..."></textarea>
+          <div class="hint"><span id="captionCount">0</span> / 2200 characters</div>
+        </div>
+
+        <div class="field">
+          <label class="lbl" for="privacyLevel">Who can view this video (Privacy Level) <span class="req">*</span></label>
+          <select id="privacyLevel" required>
+            <option value="" disabled selected>-- Select Privacy Level --</option>
+          </select>
+          <div class="hint">You must explicitly choose a privacy setting before Direct Posting.</div>
+        </div>
+
+        <div class="field">
+          <span class="lbl">Allow users to:</span>
+          <div class="check-row">
+            <label class="check-item" id="lblComment"><input type="checkbox" id="allowComment"> Comment</label>
+            <label class="check-item" id="lblDuet"><input type="checkbox" id="allowDuet"> Duet</label>
+            <label class="check-item" id="lblStitch"><input type="checkbox" id="allowStitch"> Stitch</label>
+          </div>
+          <div class="hint" id="interactionHint"></div>
+        </div>
+
+        <div class="disclosure-box">
+          <div class="switch-row">
+            <label for="commercialToggle">Disclose video content (promotes a brand, product, or service)</label>
+            <input type="checkbox" id="commercialToggle">
+          </div>
+          <div id="commercialOptions" class="commercial-sub hidden">
+            <label class="check-item"><input type="checkbox" id="brandOrganic"> <span><strong>Your Brand</strong> &mdash; You are promoting yourself or your own business (UGC Command Center Software).</span></label>
+            <label class="check-item" id="lblBrandedContent"><input type="checkbox" id="brandContent"> <span><strong>Branded Content</strong> &mdash; You are promoting another brand or third party for payment.</span></label>
+            <div id="brandedPrivacyNote" class="hint hidden">Branded content visibility cannot be set to private (Only me).</div>
+            <div id="commercialPreview" class="label-preview hidden"></div>
+          </div>
+        </div>
+
+        <div class="declaration" id="declarationText">
+          By posting, you agree to TikTok's <a href="https://www.tiktok.com/legal/page/global/music-usage-confirmation/en" target="_blank" rel="noopener noreferrer">Music Usage Confirmation</a>.
+        </div>
+
+        <div class="actions-row">
+          <button id="directPostBtn" type="button" class="btn btn-tiktok" disabled>Direct Post to TikTok (video.publish)</button>
+          <button id="inboxDraftBtn" type="button" class="btn btn-sky" disabled>Send Draft to TikTok Inbox (video.upload)</button>
+        </div>
+
+        <div id="publishStatus" class="status-box hidden"></div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  &copy; 2026 Ben Royal. All rights reserved. &bull; UGC Command Center Software &bull; <a href="https://ugccommandcentersoftware.com">ugccommandcentersoftware.com</a>
+</footer>
+
+<script>
+(function () {
+  var BRIDGE = "http://127.0.0.1:8787";
+  var REDIRECT_URI = "https://ugccommandcentersoftware.com/tiktok-publisher.html";
+
+  var CLIPS = [
+    { id: "FULL-01", label: "FULL-01 — 34 UGC Platforms in One Place", caption: "Stop juggling 34 separate tabs. Launch every top creator platform from one Windows hub with UGC Command Center Software. #ugccreator #ugctips #branddeals" },
+    { id: "FULL-02", label: "FULL-02 — 1-Click Pitching (15X Faster)", caption: "Auto-copy your bio and portfolio link in 1 click and pitch 15X faster with UGC Command Center Software. #ugc #ugccontent #creatortools" },
+    { id: "FULL-03", label: "FULL-03 — 3-Layer Opportunity Alerts", caption: "Never miss a brand invite with Desktop + Telegram + 24/7 Gmail alerts inside UGC Command Center Software. #ugccommunity #branddeals #ugc" },
+    { id: "FULL-04", label: "FULL-04 — Local Zero-Upload Video Workflow", caption: "Keep your .mp4 and .mov clips organized locally on Windows—no cloud wait times with UGC Command Center Software. #ugccreator #videoworkflow" },
+    { id: "FULL-05", label: "FULL-05 — Free Bonus Creator Contract Vault", caption: "Includes our offline Bilingual Creator Contract & Invoice Vault at $0/mo forever with UGC Command Center Software. #ugccontract #ugccreator" },
+    { id: "FULL-06", label: "FULL-06 — Bilingual English & Spanish Interface", caption: "Switch the entire UGC Command Center Software app between English and Spanish in 1 click. #ugcespanol #ugccreator #creadoresugc" },
+    { id: "FULL-07", label: "FULL-07 — Pay Once, Own Forever ($0 Monthly)", caption: "No $14-$29/mo contract add-ons or SaaS subscriptions. Own your creator workflow with UGC Command Center Software. #ugcbusiness #creatortools" },
+    { id: "FULL-08", label: "FULL-08 — Export CSV Straight to Contracts & Invoices", caption: "Export your pipeline CSV straight into contracts, red-flag checks, and PDF invoices in UGC Command Center Software. #ugcinvoice #ugctips" },
+    { id: "SHORT-01", label: "SHORT-01 — Quick Look: 34 Platforms", caption: "34 UGC platforms & pay ranges before you click inside UGC Command Center Software. #ugccreator #ugc" },
+    { id: "SHORT-02", label: "SHORT-02 — Quick Look: 15X Faster Pitching", caption: "1 click copies your pitch + portfolio so you apply 15X faster with UGC Command Center Software. #ugctips #branddeals" },
+    { id: "SHORT-03", label: "SHORT-03 — Quick Look: Instant Brand Alerts", caption: "Spot new UGC campaigns faster with UGC Command Center Software. #ugcjobs #ugc" },
+    { id: "SHORT-04", label: "SHORT-04 — Quick Look: Red-Flag Scanner Bonus", caption: "Scan brand contracts offline for perpetual buyouts & AI traps with UGC Command Center Software. #ugccontract #ugccreator" },
+    { id: "SHORT-05", label: "SHORT-05 — Quick Look: PDF Invoice Vault Bonus", caption: "Generate clean PDF brand invoices offline in seconds with UGC Command Center Software. #ugcinvoice #freelanceugc" },
+    { id: "SHORT-06", label: "SHORT-06 — Quick Look: Bilingual EN/ES Suite", caption: "Run your creator workflow in English or Spanish with UGC Command Center Software. #ugc #creadores" },
+    { id: "SHORT-07", label: "SHORT-07 — Quick Look: VirusTotal Clean Verified", caption: "Lightweight Windows 10/11 desktop software built for creators: UGC Command Center Software. #ugcsoftware #ugc" },
+    { id: "SHORT-08", label: "SHORT-08 — Quick Look: Zero Cloud Waiting", caption: "Organize local .mp4 clips on your PC with UGC Command Center Software. #ugcworkflow #ugctips" },
+    { id: "SHORT-09", label: "SHORT-09 — Quick Look: Compare Monthly Fees", caption: "Why pay $432-$1,044 over 3 years? UGC Command Center Software includes the Contract & Invoice Vault free. #ugccreator #ugc" },
+    { id: "SHORT-10", label: "SHORT-10 — Quick Look: Built for UGC Creators", caption: "Treat UGC like a real business with UGC Command Center Software. #ugccreator #brandpartnerships" }
+  ];
+
+  var PRIVACY_LABELS = {
+    PUBLIC_TO_EVERYONE: "Everyone (Public)",
+    MUTUAL_FOLLOW_FRIENDS: "Friends",
+    FOLLOWER_OF_CREATOR: "Followers",
+    SELF_ONLY: "Only me (Private)"
+  };
+
+  var state = {
+    bridgeOnline: false,
+    config: null,
+    authenticated: false,
+    customBase64: null,
+    customName: null,
+    busy: false
+  };
+
+  var bridgeBadge = document.getElementById("bridgeBadge");
+  var envBadge = document.getElementById("envBadge");
+  var authNotice = document.getElementById("authNotice");
+  var loggedOutView = document.getElementById("loggedOutView");
+  var loggedInView = document.getElementById("loggedInView");
+  var loginBtn = document.getElementById("loginBtn");
+  var disconnectBtn = document.getElementById("disconnectBtn");
+  var profileAvatar = document.getElementById("profileAvatar");
+  var profileDisplayName = document.getElementById("profileDisplayName");
+  var profileHandle = document.getElementById("profileHandle");
+  var profileLimit = document.getElementById("profileLimit");
+
+  var clipSelect = document.getElementById("clipSelect");
+  var customFile = document.getElementById("customFile");
+  var videoPreview = document.getElementById("videoPreview");
+  var videoSourceNote = document.getElementById("videoSourceNote");
+  var captionInput = document.getElementById("captionInput");
+  var captionCount = document.getElementById("captionCount");
+  var privacyLevel = document.getElementById("privacyLevel");
+  var allowComment = document.getElementById("allowComment");
+  var allowDuet = document.getElementById("allowDuet");
+  var allowStitch = document.getElementById("allowStitch");
+  var lblComment = document.getElementById("lblComment");
+  var lblDuet = document.getElementById("lblDuet");
+  var lblStitch = document.getElementById("lblStitch");
+  var interactionHint = document.getElementById("interactionHint");
+  var commercialToggle = document.getElementById("commercialToggle");
+  var commercialOptions = document.getElementById("commercialOptions");
+  var brandOrganic = document.getElementById("brandOrganic");
+  var brandContent = document.getElementById("brandContent");
+  var lblBrandedContent = document.getElementById("lblBrandedContent");
+  var brandedPrivacyNote = document.getElementById("brandedPrivacyNote");
+  var commercialPreview = document.getElementById("commercialPreview");
+  var declarationText = document.getElementById("declarationText");
+  var directPostBtn = document.getElementById("directPostBtn");
+  var inboxDraftBtn = document.getElementById("inboxDraftBtn");
+  var publishStatus = document.getElementById("publishStatus");
+
+  function setStatus(el, kind, text) {
+    el.className = "status-box " + kind;
+    el.textContent = text;
+    el.classList.remove("hidden");
+  }
+
+  function hideStatus(el) {
+    el.classList.add("hidden");
+  }
+
+  function populateClips() {
+    CLIPS.forEach(function (c, idx) {
+      var opt = document.createElement("option");
+      opt.value = c.id;
+      opt.textContent = c.label;
+      if (idx === 0) opt.selected = true;
+      clipSelect.appendChild(opt);
+    });
+    captionInput.value = CLIPS[0].caption;
+    captionCount.textContent = String(captionInput.value.length);
+  }
+
+  function populatePrivacyOptions(optionsList) {
+    var list = Array.isArray(optionsList) && optionsList.length
+      ? optionsList
+      : ["SELF_ONLY", "PUBLIC_TO_EVERYONE", "MUTUAL_FOLLOW_FRIENDS", "FOLLOWER_OF_CREATOR"];
+
+    privacyLevel.innerHTML = "";
+    var placeholder = document.createElement("option");
+    placeholder.value = "";
+    placeholder.disabled = true;
+    placeholder.selected = true;
+    placeholder.textContent = "-- Select Privacy Level --";
+    privacyLevel.appendChild(placeholder);
+
+    list.forEach(function (code) {
+      var opt = document.createElement("option");
+      opt.value = code;
+      opt.textContent = PRIVACY_LABELS[code] || code;
+      privacyLevel.appendChild(opt);
+    });
+    syncCommercialAndDeclaration();
+  }
+
+  function applyCreatorInfo(creatorInfo) {
+    var ci = creatorInfo || {};
+    var maxSec = ci.max_video_post_duration_sec;
+    profileLimit.textContent = maxSec
+      ? "Max video length: " + maxSec + "s"
+      : "Ready for Content Posting API";
+
+    populatePrivacyOptions(ci.privacy_level_options);
+
+    allowComment.checked = false;
+    allowDuet.checked = false;
+    allowStitch.checked = false;
+
+    allowComment.disabled = !!ci.comment_disabled;
+    allowDuet.disabled = !!ci.duet_disabled;
+    allowStitch.disabled = !!ci.stitch_disabled;
+
+    lblComment.classList.toggle("disabled", !!ci.comment_disabled);
+    lblDuet.classList.toggle("disabled", !!ci.duet_disabled);
+    lblStitch.classList.toggle("disabled", !!ci.stitch_disabled);
+
+    var notes = [];
+    if (ci.comment_disabled) notes.push("Comment disabled by creator settings");
+    if (ci.duet_disabled) notes.push("Duet disabled by creator settings");
+    if (ci.stitch_disabled) notes.push("Stitch disabled by creator settings");
+    interactionHint.textContent = notes.join(" • ");
+  }
+
+  function syncCommercialAndDeclaration() {
+    var on = commercialToggle.checked;
+    commercialOptions.classList.toggle("hidden", !on);
+
+    var isSelfOnly = privacyLevel.value === "SELF_ONLY";
+    if (isSelfOnly) {
+      brandContent.checked = false;
+      brandContent.disabled = true;
+      lblBrandedContent.classList.add("disabled");
+      brandedPrivacyNote.classList.remove("hidden");
+    } else {
+      brandContent.disabled = false;
+      lblBrandedContent.classList.remove("disabled");
+      brandedPrivacyNote.classList.add("hidden");
+    }
+
+    var organicOn = on && brandOrganic.checked;
+    var brandedOn = on && brandContent.checked;
+
+    if (brandedOn) {
+      commercialPreview.textContent = "Your video will be labeled 'Paid partnership'.";
+      commercialPreview.classList.remove("hidden");
+    } else if (organicOn) {
+      commercialPreview.textContent = "Your video will be labeled 'Promotional content'.";
+      commercialPreview.classList.remove("hidden");
+    } else {
+      commercialPreview.classList.add("hidden");
+    }
+
+    if (brandedOn) {
+      declarationText.innerHTML =
+        'By posting, you agree to <a href="https://www.tiktok.com/legal/page/global/bc-policy/en" target="_blank" rel="noopener noreferrer">TikTok\'s Branded Content Policy</a> and <a href="https://www.tiktok.com/legal/page/global/music-usage-confirmation/en" target="_blank" rel="noopener noreferrer">Music Usage Confirmation</a>.';
+    } else {
+      declarationText.innerHTML =
+        'By posting, you agree to TikTok\'s <a href="https://www.tiktok.com/legal/page/global/music-usage-confirmation/en" target="_blank" rel="noopener noreferrer">Music Usage Confirmation</a>.';
+    }
+  }
+
+  function updateButtons() {
+    var canLogin = state.bridgeOnline && state.config && state.config.configured && !state.busy;
+    loginBtn.disabled = !canLogin;
+
+    var canPublish = state.bridgeOnline && state.authenticated && !state.busy;
+    directPostBtn.disabled = !canPublish;
+    inboxDraftBtn.disabled = !canPublish;
+  }
+
+  function renderAuthState(cfg) {
+    state.config = cfg;
+    state.authenticated = !!(cfg && cfg.authenticated);
+
+    var modeLabel = (cfg && cfg.mode) ? cfg.mode.toUpperCase() : "NOT CONFIGURED";
+    envBadge.textContent = "Mode: " + modeLabel;
+
+    if (state.authenticated) {
+      var u = cfg.user || {};
+      var ci = cfg.creator_info || {};
+      loggedOutView.classList.add("hidden");
+      loggedInView.classList.remove("hidden");
+      profileAvatar.src = u.avatar_url || "logo.png";
+      profileDisplayName.textContent = u.display_name || ci.creator_nickname || "TikTok Account";
+      profileHandle.textContent = ci.creator_username ? "@" + ci.creator_username : (u.open_id ? "Open ID: " + u.open_id : "Authorized");
+      applyCreatorInfo(ci);
+    } else {
+      loggedInView.classList.add("hidden");
+      loggedOutView.classList.remove("hidden");
+      applyCreatorInfo(null);
+    }
+    updateButtons();
+  }
+
+  async function apiFetch(path, options) {
+    var res = await fetch(BRIDGE + path, options || {});
+    var data = await res.json();
+    if (!res.ok) {
+      throw new Error(data.error || ("HTTP " + res.status));
+    }
+    return data;
+  }
+
+  async function loadBridgeConfig() {
+    try {
+      var cfg = await apiFetch("/api/config", { method: "GET" });
+      state.bridgeOnline = true;
+      bridgeBadge.className = "pill ok";
+      bridgeBadge.textContent = "Local Bridge Connected";
+      renderAuthState(cfg);
+      return cfg;
+    } catch (err) {
+      state.bridgeOnline = false;
+      bridgeBadge.className = "pill warn";
+      bridgeBadge.textContent = "Waiting for local bridge at http://127.0.0.1:8787";
+      envBadge.textContent = "Mode: Bridge Offline";
+      updateButtons();
+      return null;
+    }
+  }
+
+  async function handleOAuthCallbackIfPresent() {
+    var params = new URLSearchParams(window.location.search);
+    var err = params.get("error");
+    var errDesc = params.get("error_description");
+    var code = params.get("code");
+    var returnedState = params.get("state");
+
+    if (err) {
+      window.history.replaceState({}, document.title, window.location.pathname);
+      setStatus(authNotice, "err", "TikTok authorization canceled or failed: " + (errDesc || err));
+      return;
+    }
+    if (!code) return;
+
+    var expectedState = sessionStorage.getItem("tiktok_oauth_state");
+    sessionStorage.removeItem("tiktok_oauth_state");
+    if (expectedState && returnedState && expectedState !== returnedState) {
+      window.history.replaceState({}, document.title, window.location.pathname);
+      setStatus(authNotice, "err", "Security state mismatch during OAuth return. Please click Continue with TikTok again.");
+      return;
+    }
+
+    setStatus(authNotice, "info", "Completing TikTok OAuth sign-in via local bridge...");
+    try {
+      var res = await apiFetch("/api/exchange", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ code: code })
+      });
+      window.history.replaceState({}, document.title, window.location.pathname);
+      await loadBridgeConfig();
+      var name = (res.user && res.user.display_name) ? res.user.display_name : "TikTok account";
+      setStatus(authNotice, "ok", "Connected as " + name + " (scopes: " + (res.scope || "user.info.basic, video.publish, video.upload") + ").");
+    } catch (ex) {
+      setStatus(authNotice, "err", "OAuth token exchange failed: " + ex.message);
+    }
+  }
+
+  function buildAuthorizeUrl(clientKey) {
+    var bytes = new Uint8Array(16);
+    window.crypto.getRandomValues(bytes);
+    var randState = Array.from(bytes, function (b) { return b.toString(16).padStart(2, "0"); }).join("");
+    sessionStorage.setItem("tiktok_oauth_state", randState);
+
+    var params = new URLSearchParams({
+      client_key: clientKey,
+      scope: "user.info.basic,video.publish,video.upload",
+      response_type: "code",
+      redirect_uri: REDIRECT_URI,
+      state: randState
+    });
+    return "https://www.tiktok.com/v2/auth/authorize/?" + params.toString();
+  }
+
+  loginBtn.addEventListener("click", function () {
+    if (!state.config || !state.config.client_key) {
+      setStatus(authNotice, "err", "Bridge does not have a TikTok Client Key configured yet.");
+      return;
+    }
+    window.location.href = buildAuthorizeUrl(state.config.client_key);
+  });
+
+  disconnectBtn.addEventListener("click", async function () {
+    hideStatus(authNotice);
+    try {
+      await apiFetch("/api/disconnect", { method: "POST" });
+      await loadBridgeConfig();
+      setStatus(authNotice, "info", "Disconnected TikTok session locally.");
+    } catch (ex) {
+      setStatus(authNotice, "err", "Disconnect failed: " + ex.message);
+    }
+  });
+
+  clipSelect.addEventListener("change", function () {
+    var chosen = CLIPS.find(function (c) { return c.id === clipSelect.value; });
+    if (chosen) {
+      captionInput.value = chosen.caption;
+      captionCount.textContent = String(captionInput.value.length);
+    }
+    if (!state.customBase64) {
+      videoPreview.src = "social-clips/" + clipSelect.value + ".mp4";
+      videoSourceNote.textContent = "Previewing hosted clip: social-clips/" + clipSelect.value + ".mp4";
+    }
+  });
+
+  customFile.addEventListener("change", function () {
+    var f = customFile.files && customFile.files[0];
+    if (!f) {
+      state.customBase64 = null;
+      state.customName = null;
+      videoPreview.src = "social-clips/" + clipSelect.value + ".mp4";
+      videoSourceNote.textContent = "Previewing hosted clip: social-clips/" + clipSelect.value + ".mp4";
+      return;
+    }
+    state.customName = f.name;
+    var objectUrl = URL.createObjectURL(f);
+    videoPreview.src = objectUrl;
+    videoSourceNote.textContent = "Previewing local file: " + f.name + " (" + Math.round(f.size / 1024) + " KB)";
+
+    var reader = new FileReader();
+    reader.onload = function () {
+      var res = String(reader.result || "");
+      var idx = res.indexOf(",");
+      state.customBase64 = idx >= 0 ? res.slice(idx + 1) : res;
+    };
+    reader.readAsDataURL(f);
+  });
+
+  captionInput.addEventListener("input", function () {
+    captionCount.textContent = String(captionInput.value.length);
+  });
+
+  privacyLevel.addEventListener("change", syncCommercialAndDeclaration);
+  commercialToggle.addEventListener("change", syncCommercialAndDeclaration);
+  brandOrganic.addEventListener("change", syncCommercialAndDeclaration);
+  brandContent.addEventListener("change", syncCommercialAndDeclaration);
+
+  async function pollPublishStatus(publishId, modeLabel) {
+    for (var attempt = 1; attempt <= 30; attempt++) {
+      await new Promise(function (r) { setTimeout(r, 2000); });
+      var st = await apiFetch("/api/publish_status", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ publish_id: publishId })
+      });
+      var d = st.data || {};
+      var cur = d.status || "PROCESSING_UPLOAD";
+      if (cur === "PUBLISH_COMPLETE") {
+        setStatus(
+          publishStatus,
+          "ok",
+          modeLabel + " complete!\nPublish ID: " + publishId + "\nStatus: PUBLISH_COMPLETE\n\nNote: It may take a few minutes for the newly published video to appear on your TikTok profile."
+        );
+        return;
+      }
+      if (cur === "SEND_TO_USER_INBOX") {
+        setStatus(
+          publishStatus,
+          "ok",
+          "Draft sent to your TikTok app Inbox!\nPublish ID: " + publishId + "\nStatus: SEND_TO_USER_INBOX\n\nOpen the TikTok app notification/inbox on your phone to review, edit, or finish posting."
+        );
+        return;
+      }
+      if (cur === "FAILED") {
+        setStatus(
+          publishStatus,
+          "err",
+          modeLabel + " failed.\nPublish ID: " + publishId + "\nReason: " + (d.fail_reason || JSON.stringify(st))
+        );
+        return;
+      }
+      setStatus(
+        publishStatus,
+        "info",
+        modeLabel + " processing...\nPublish ID: " + publishId + "\nStatus: " + cur + " (check " + attempt + "/30)"
+      );
+    }
+    setStatus(
+      publishStatus,
+      "info",
+      "Upload accepted by TikTok (Publish ID: " + publishId + "). Processing is still finishing on TikTok's side."
+    );
+  }
+
+  async function submitVideo(isDirect) {
+    if (!state.authenticated) {
+      setStatus(publishStatus, "err", "Please sign in with TikTok first.");
+      return;
+    }
+    if (isDirect) {
+      if (!privacyLevel.value) {
+        setStatus(publishStatus, "err", "Please select a Privacy Level before Direct Posting to TikTok.");
+        privacyLevel.focus();
+        return;
+      }
+      if (commercialToggle.checked && !brandOrganic.checked && !brandContent.checked) {
+        setStatus(publishStatus, "err", "Since commercial content disclosure is ON, please check 'Your Brand' and/or 'Branded Content'.");
+        return;
+      }
+    }
+
+    state.busy = true;
+    updateButtons();
+    var endpoint = isDirect ? "/api/publish_direct" : "/api/publish_inbox";
+    var modeLabel = isDirect ? "Direct Post" : "Inbox Draft Upload";
+    setStatus(publishStatus, "info", "Initializing " + modeLabel + " and uploading MP4 bytes to TikTok...");
+
+    try {
+      var payload = {
+        clip_id: state.customBase64 ? null : clipSelect.value,
+        file_base64: state.customBase64 || null,
+        title: captionInput.value.trim(),
+        privacy_level: privacyLevel.value || "SELF_ONLY",
+        disable_comment: !allowComment.checked,
+        disable_duet: !allowDuet.checked,
+        disable_stitch: !allowStitch.checked,
+        brand_organic_toggle: !!(commercialToggle.checked && brandOrganic.checked),
+        brand_content_toggle: !!(commercialToggle.checked && brandContent.checked)
+      };
+
+      var resp = await apiFetch(endpoint, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(payload)
+      });
+      var pubId = resp.publish_id;
+      setStatus(publishStatus, "info", "MP4 uploaded! Checking TikTok processing status...\nPublish ID: " + pubId);
+      await pollPublishStatus(pubId, modeLabel);
+    } catch (ex) {
+      setStatus(publishStatus, "err", modeLabel + " error: " + ex.message);
+    } finally {
+      state.busy = false;
+      updateButtons();
+    }
+  }
+
+  directPostBtn.addEventListener("click", function () { submitVideo(true); });
+  inboxDraftBtn.addEventListener("click", function () { submitVideo(false); });
+
+  populateClips();
+  populatePrivacyOptions(null);
+  (async function init() {
+    await loadBridgeConfig();
+    await handleOAuthCallbackIfPresent();
+  })();
+})();
+</script>
+</body>
+</html>
