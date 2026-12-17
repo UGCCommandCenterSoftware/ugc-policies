@@ -51,6 +51,22 @@ code { background: #f1f5f9; padding: 2px 6px; border-radius: 4px; font-size: 0.9
 .flow-step { background: #f8fafc; border: 1px solid #cbd5e1; border-top: 3px solid #0ea5e9; border-radius: 8px; padding: 13px 12px; font-size: 14.5px; line-height: 1.4; }
 .flow-num { display: inline-block; width: 24px; height: 24px; line-height: 24px; text-align: center; border-radius: 999px; background: #0b0f19; color: #fff; font-weight: 700; font-size: 13px; margin-bottom: 7px; }
 .flow-step strong { display: block; color: #0369a1; font-size: 15px; margin-bottom: 4px; }
+.shot-figure { margin: 22px 0 26px; }
+.shot-figure h2 { margin-top: 10px; }
+.shot-trigger { position: relative; display: block; width: 100%; padding: 0; border: 2px solid #cbd5e1; border-radius: 10px; overflow: hidden; background: #0b0f19; cursor: zoom-in; transition: border-color .2s, box-shadow .2s; text-align: left; }
+.shot-trigger:hover, .shot-trigger:focus-visible { border-color: #0ea5e9; box-shadow: 0 10px 28px rgba(14, 165, 233, 0.22); outline: none; }
+.shot-trigger img { display: block; width: 100%; height: auto; }
+.shot-badge { position: absolute; right: 14px; bottom: 14px; background: rgba(11, 15, 25, 0.88); color: #f8fafc; border: 1px solid #38bdf8; border-radius: 999px; padding: 7px 14px; font-size: 13.5px; font-weight: 700; pointer-events: none; box-shadow: 0 4px 12px rgba(0, 0, 0, 0.45); }
+.shot-caption { font-size: 14px; color: #64748b; margin-top: 8px; text-align: center; }
+.lightbox { display: none; position: fixed; inset: 0; z-index: 9999; background: rgba(7, 10, 18, 0.94); padding: 18px; flex-direction: column; align-items: center; justify-content: center; gap: 12px; }
+.lightbox.open { display: flex; }
+.lb-bar { display: flex; align-items: center; gap: 10px; z-index: 2; flex-wrap: wrap; justify-content: center; }
+.lb-btn { background: #1e293b; color: #f8fafc; border: 1px solid #475569; border-radius: 8px; padding: 8px 16px; font-family: inherit; font-size: 14px; font-weight: 700; cursor: pointer; }
+.lb-btn:hover, .lb-btn:focus-visible { border-color: #38bdf8; background: #0f172a; outline: none; }
+.lb-stage { max-width: 95vw; max-height: 84vh; overflow: auto; display: flex; align-items: center; justify-content: center; border-radius: 8px; }
+.lightbox img { max-width: 95vw; max-height: 84vh; width: auto; height: auto; border-radius: 8px; border: 1px solid #334155; cursor: zoom-in; box-shadow: 0 20px 50px rgba(0, 0, 0, 0.7); }
+.lightbox.zoomed .lb-stage { align-items: flex-start; justify-content: flex-start; }
+.lightbox.zoomed img { max-width: none; max-height: none; width: 2200px; height: auto; cursor: zoom-out; }
 footer { max-width: 860px; margin: 0 auto; padding: 20px; color: #64748b; font-size: 15px; text-align: center; }
 @media (max-width: 820px) { .flow-grid { grid-template-columns: repeat(2, 1fr); } }
 @media (max-width: 600px) { body { font-size: 17px; } h1 { font-size: 27px; } .bar nav { margin-left: 0; } .bar a.brand img { height: auto; max-height: 115px; } .flow-grid { grid-template-columns: 1fr; } }
@@ -115,6 +131,15 @@ footer { max-width: 860px; margin: 0 auto; padding: 20px; color: #64748b; font-s
     </div>
   </div>
 </section>
+
+<figure class="shot-figure">
+  <h2>Inside the Software (Windows 64-Bit Desktop App)</h2>
+  <button type="button" class="shot-trigger" id="open-shot-btn" aria-label="Open full-size screenshot of UGC Command Center Software">
+    <img src="ugc-software-dashboard.png" alt="UGC Command Center Software Windows Desktop screenshot showing 34 pre-loaded UGC platforms, pay ranges, 1-click ban-safe pitching, bilingual language selector, and CSV export" width="2559" height="1535" loading="eager">
+    <span class="shot-badge">&#128269; Click to Magnify</span>
+  </button>
+  <figcaption class="shot-caption">Inside <strong>UGC Command Center Software</strong> (Windows 64-bit) &mdash; 34 pre-loaded platforms with upfront pay ranges, 1-click ban-safe pitching, bilingual EN/ES toggle, and 1-click CSV export. <strong>Click the image to magnify.</strong></figcaption>
+</figure>
 
 <div class="video-box">
   <p><strong>Watch the Software Walkthrough:</strong> See the 34-platform directory, 1-click clipboard pitching, local video organizer, and alerts in action.</p>
@@ -341,5 +366,61 @@ footer { max-width: 860px; margin: 0 auto; padding: 20px; color: #64748b; font-s
   &copy; 2026 Ben Royal. All rights reserved.<br>
   UGC Command Center Software &middot; <a href="https://ugccommandcentersoftware.com">ugccommandcentersoftware.com</a> &middot; <a href="mailto:support@ugccommandcentersoftware.com">support@ugccommandcentersoftware.com</a>
 </footer>
+
+<div class="lightbox" id="img-lightbox" role="dialog" aria-modal="true" aria-label="Enlarged UGC Command Center Software Screenshot">
+  <div class="lb-bar">
+    <button type="button" class="lb-btn" id="lb-zoom-btn">&#128269; Zoom In (Full Detail)</button>
+    <button type="button" class="lb-btn" id="lb-close-btn">&times; Close (Esc)</button>
+  </div>
+  <div class="lb-stage" id="lb-stage">
+    <img src="ugc-software-dashboard.png" id="lb-img" alt="Enlarged UGC Command Center Software Windows Desktop screenshot">
+  </div>
+</div>
+
+<script>
+(function () {
+  var openBtn = document.getElementById("open-shot-btn");
+  var box = document.getElementById("img-lightbox");
+  var zoomBtn = document.getElementById("lb-zoom-btn");
+  var closeBtn = document.getElementById("lb-close-btn");
+  var stage = document.getElementById("lb-stage");
+  var lbImg = document.getElementById("lb-img");
+  if (!openBtn || !box) return;
+
+  function setZoomed(flag) {
+    box.classList.toggle("zoomed", flag);
+    zoomBtn.textContent = flag ? "Fit to Screen" : "\uD83D\uDD0D Zoom In (Full Detail)";
+  }
+
+  function closeBox() {
+    box.classList.remove("open");
+    setZoomed(false);
+    openBtn.focus();
+  }
+
+  openBtn.addEventListener("click", function () {
+    box.classList.add("open");
+    setZoomed(false);
+    closeBtn.focus();
+  });
+
+  zoomBtn.addEventListener("click", function () {
+    setZoomed(!box.classList.contains("zoomed"));
+  });
+
+  lbImg.addEventListener("click", function (e) {
+    e.stopPropagation();
+    setZoomed(!box.classList.contains("zoomed"));
+  });
+
+  closeBtn.addEventListener("click", closeBox);
+  box.addEventListener("click", function (e) {
+    if (e.target === box || e.target === stage) closeBox();
+  });
+  document.addEventListener("keydown", function (e) {
+    if (e.key === "Escape" && box.classList.contains("open")) closeBox();
+  });
+})();
+</script>
 </body>
 </html>
