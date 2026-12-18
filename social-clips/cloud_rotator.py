@@ -56,7 +56,7 @@ UGC_ROTATOR_ITEMS = [
         "board": "UGC Creator Boom Motion Board",
         "caption": (
             "Individual creators are projected to make up $71.7B of the $122.37B UGC market by 2035 (+29.8% annual growth).\n\n"
-            "Organize your workflow and pitch 15x faster across 34 platforms with UGC Command Center Software ($599 one-time, $0/mo + FREE Contract & Invoice Vault Bonus): {DOMAIN}"
+            f"Organize your workflow and pitch 15x faster across 34 platforms with UGC Command Center Software ($599 one-time, $0/mo + FREE Contract & Invoice Vault Bonus): {DOMAIN}"
         ),
         "x_hashtags": "#UGC #UGCCreator #BrandDeals",
         "youtube_hashtags": "#UGCCreator #BrandDeals #CreatorEconomy #ContentCreation #UGCJobs",
@@ -96,7 +96,7 @@ UGC_ROTATOR_ITEMS = [
         "board": "UGC Creator Boom Motion Board",
         "caption": (
             "Stop juggling scattered spreadsheets and browser tabs. Connect to 34 vetted creator networks in one Windows workstation.\n\n"
-            "Pitch 15x faster with UGC Command Center Software ($599 once, $0/mo + FREE Bonus Contract & Invoice Vault): {DOMAIN}"
+            f"Pitch 15x faster with UGC Command Center Software ($599 once, $0/mo + FREE Bonus Contract & Invoice Vault): {DOMAIN}"
         ),
         "x_hashtags": "#UGCCreator #BrandDeals #CreatorTools",
         "youtube_hashtags": "#UGCCreator #BrandDeals #UGCWork #CreatorTools #CreatorEconomy",
@@ -414,6 +414,8 @@ def main() -> int:
                 raise FileNotFoundError(f"Missing or invalid MP4 clip: {clip}")
             body, content_type, meta = build_multipart_payload(item, clip)
             assert meta["event"] == "rotator.post"
+            assert "{" not in meta["caption"] and "}" not in meta["caption"], f"Unformatted brace in {item['id']}"
+            assert DOMAIN in meta["caption"], f"Missing domain in {item['id']}"
             assert b'name="mp4_file"' in body
             assert f'filename="{item["id"]}.mp4"'.encode("utf-8") in body
             assert content_type.startswith("multipart/form-data; boundary=")
