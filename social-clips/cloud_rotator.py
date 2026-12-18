@@ -338,8 +338,8 @@ UGC_ROTATOR_ITEMS = [
 ]
 
 
-def select_item(override_post_id: str = "", now_utc: datetime | None = None) -> dict:
-    """Pick an item by explicit POST_ID or deterministically from the 3x/day UTC schedule."""
+def select_item(override_post_id: str = "", now_utc: datetime | None = None, schedule_cron: str = "") -> dict:
+    """Pick an item by explicit POST_ID, pinned SCHEDULE_CRON slot, or fallback UTC hour."""
     clean_id = (override_post_id or "").strip().upper()
     if clean_id:
         for item in UGC_ROTATOR_ITEMS:
@@ -350,7 +350,19 @@ def select_item(override_post_id: str = "", now_utc: datetime | None = None) -> 
     dt = now_utc or datetime.now(timezone.utc)
     days_since_epoch = int(dt.timestamp() // 86400)
     hour = dt.hour
-    slot = 0 if hour < 8 else (1 if hour < 17 else 2)
+    cron = (schedule_cron or "").strip()
+    if cron == "17 2 * * *":
+        slot = 0
+    elif cron == "17 14 * * *":
+        slot = 1
+        if hour < 10:
+            days_since_epoch -= 1
+    elif cron == "17 20 * * *":
+        slot = 2
+        if hour < 12:
+            days_since_epoch -= 1
+    else:
+        slot = 0 if hour < 8 else (1 if hour < 17 else 2)
     idx = (days_since_epoch * 3 + slot) % len(UGC_ROTATOR_ITEMS)
     return UGC_ROTATOR_ITEMS[idx]
 
@@ -419,7 +431,14 @@ def main() -> int:
             assert b'name="mp4_file"' in body
             assert f'filename="{item["id"]}.mp4"'.encode("utf-8") in body
             assert content_type.startswith("multipart/form-data; boundary=")
+        delayed_dt = datetime(2026, 12, 18, 18, 30, tzinfo=timezone.utc)
+        pinned_ids = {
+            select_item("", delayed_dt, schedule_cron=c)["id"]
+            for c in ("17 2 * * *", "17 14 * * *", "17 20 * * *")
+        }
+        assert len(pinned_ids) == 3, f"Expected 3 distinct pinned clips, got {pinned_ids}"
         print(f"[DRY RUN OK] Verified all {len(UGC_ROTATOR_ITEMS)} clips & multipart payloads.")
+        print(f"[DRY RUN OK] Delayed same-hour slot pinning -> {sorted(pinned_ids)}")
         return 0
 
     webhook_url = (os.environ.get("MAKE_ROTATOR_WEBHOOK_URL") or "").strip()
@@ -430,7 +449,7 @@ def main() -> int:
         )
         return 1
 
-    item = select_item(os.environ.get("POST_ID", ""))
+    item = select_item(os.environ.get("POST_ID", ""), schedule_cron=os.environ.get("SCHEDULE_CRON", ""))
     clip_path = CLIPS_DIR / f"{item['id']}.mp4"
     if not clip_path.exists():
         print(f"ERROR: Clip file not found: {clip_path}", file=sys.stderr)

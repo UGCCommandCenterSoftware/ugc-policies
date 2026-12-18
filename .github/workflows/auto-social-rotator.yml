@@ -2,8 +2,10 @@ name: Auto-Post Social Rotator (3x Daily)
 
 on:
   schedule:
-    # Runs 3x daily at 02:00, 14:00, and 20:00 UTC (9:00 PM, 9:00 AM, and 3:00 PM EST)
-    - cron: "0 2,14,20 * * *"
+    # Runs 3x daily off :00/:30 to avoid GitHub Actions queue delays and pin each run to its own slot
+    - cron: "17 2 * * *"   # 9:17 PM EST (Slot 0)
+    - cron: "17 14 * * *"  # 9:17 AM EST (Slot 1)
+    - cron: "17 20 * * *"  # 3:17 PM EST (Slot 2)
   workflow_dispatch:
     inputs:
       post_id:
@@ -29,4 +31,5 @@ jobs:
         env:
           MAKE_ROTATOR_WEBHOOK_URL: ${{ secrets.MAKE_ROTATOR_WEBHOOK_URL }}
           POST_ID: ${{ github.event.inputs.post_id }}
+          SCHEDULE_CRON: ${{ github.event.schedule }}
         run: python social-clips/cloud_rotator.py
