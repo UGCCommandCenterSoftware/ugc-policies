@@ -76,5 +76,90 @@ var ETSY_URL = "https://benroyalsoftware.etsy.com";
     for (var k = 0; k < recLinks.length; k++) {
       recLinks[k].addEventListener("click", function (e) { e.preventDefault(); openRecoveryDialog(); });
     }
+
+    // Maximum Shield: block right-click, image/video drag, copy/cut, and save/source shortcuts outside form inputs
+    (function initCopyShield() {
+      var shieldToast = null;
+      var shieldTimer = null;
+
+      function isEditable(el) {
+        if (!el) return false;
+        var tag = el.tagName ? el.tagName.toUpperCase() : "";
+        return tag === "INPUT" || tag === "TEXTAREA" || tag === "SELECT" || el.isContentEditable === true;
+      }
+
+      function showShieldNotice() {
+        if (!shieldToast) {
+          shieldToast = document.createElement("div");
+          shieldToast.className = "copy-shield-toast";
+          shieldToast.setAttribute("role", "status");
+          shieldToast.setAttribute("aria-live", "polite");
+          shieldToast.textContent = "\u00A9 2026 Ben Royal \u2014 UGC Command Center Software. Content protected.";
+          document.body.appendChild(shieldToast);
+        }
+        shieldToast.classList.add("show");
+        if (shieldTimer) clearTimeout(shieldTimer);
+        shieldTimer = setTimeout(function () {
+          shieldToast.classList.remove("show");
+        }, 2200);
+      }
+
+      var mediaImgs = document.querySelectorAll("img");
+      for (var m = 0; m < mediaImgs.length; m++) {
+        mediaImgs[m].setAttribute("draggable", "false");
+      }
+      var mediaVids = document.querySelectorAll("video");
+      for (var v = 0; v < mediaVids.length; v++) {
+        mediaVids[v].setAttribute("draggable", "false");
+        mediaVids[v].setAttribute("controlsList", "nodownload");
+        mediaVids[v].disablePictureInPicture = true;
+      }
+
+      document.addEventListener("contextmenu", function (e) {
+        if (isEditable(e.target)) return;
+        e.preventDefault();
+        showShieldNotice();
+      });
+
+      document.addEventListener("dragstart", function (e) {
+        var t = e.target;
+        var tag = t && t.tagName ? t.tagName.toUpperCase() : "";
+        if (tag === "IMG" || tag === "VIDEO" || (t && t.closest && t.closest(".shot-trigger"))) {
+          e.preventDefault();
+        }
+      });
+
+      document.addEventListener("copy", function (e) {
+        if (isEditable(e.target)) return;
+        e.preventDefault();
+        showShieldNotice();
+      });
+
+      document.addEventListener("cut", function (e) {
+        if (isEditable(e.target)) return;
+        e.preventDefault();
+        showShieldNotice();
+      });
+
+      document.addEventListener("keydown", function (e) {
+        if (isEditable(e.target)) return;
+        var key = (e.key || "").toLowerCase();
+        var mod = e.ctrlKey || e.metaKey;
+        if (key === "f12") {
+          e.preventDefault();
+          showShieldNotice();
+          return;
+        }
+        if (mod && e.shiftKey && (key === "i" || key === "j" || key === "c")) {
+          e.preventDefault();
+          showShieldNotice();
+          return;
+        }
+        if (mod && (key === "c" || key === "x" || key === "s" || key === "u" || key === "a" || key === "p")) {
+          e.preventDefault();
+          showShieldNotice();
+        }
+      });
+    })();
   });
 })();
