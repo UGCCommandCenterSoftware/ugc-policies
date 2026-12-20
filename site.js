@@ -6,6 +6,18 @@
 var ETSY_URL = "https://benroyalsoftware.etsy.com";
 
 (function () {
+  // Load GA4 on guide/subpages that don't include gtag.js directly in <head> (never double-fires)
+  if (typeof window.gtag !== "function") {
+    window.dataLayer = window.dataLayer || [];
+    window.gtag = function () { window.dataLayer.push(arguments); };
+    window.gtag("js", new Date());
+    window.gtag("config", "G-0245T4QS6Z");
+    var gaScript = document.createElement("script");
+    gaScript.async = true;
+    gaScript.src = "https://www.googletagmanager.com/gtag/js?id=G-0245T4QS6Z";
+    document.head.appendChild(gaScript);
+  }
+
   function ready(fn) {
     if (document.readyState !== "loading") fn();
     else document.addEventListener("DOMContentLoaded", fn);
