@@ -80,9 +80,8 @@ code { background: #f1f5f9; padding: 2px 6px; border-radius: 4px; font-size: 0.9
 .bonus-shot-card figcaption { font-size: 13px; line-height: 1.4; color: #475569; text-align: center; }
 footer { max-width: 860px; margin: 0 auto; padding: 20px; color: #64748b; font-size: 15px; text-align: center; }
 @media (max-width: 820px) { .flow-grid { grid-template-columns: repeat(2, 1fr); } }
-@media (max-width: 720px) { .bonus-gallery { grid-template-columns: 1fr; } .remote-grid { grid-template-columns: 1fr; } }
-.remote-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-top: 16px; }
-.remote-card { background: #f8fafc; border: 1px solid #cbd5e1; border-top: 3px solid #0ea5e9; border-radius: 8px; padding: 14px 16px; font-size: 15px; line-height: 1.5; }
+@media (max-width: 720px) { .bonus-gallery { grid-template-columns: 1fr; } }
+.remote-card { background: #f8fafc; border: 1px solid #cbd5e1; border-top: 3px solid #0ea5e9; border-radius: 8px; padding: 16px 20px; font-size: 16px; line-height: 1.55; margin-top: 16px; }
 .remote-card h3 { margin: 0 0 8px; font-size: 17px; color: #0369a1; }
 .remote-card ol, .remote-card ul { padding-left: 20px; margin: 8px 0; }
 .remote-card li { margin: 5px 0; }
@@ -267,42 +266,22 @@ footer { max-width: 860px; margin: 0 auto; padding: 20px; color: #64748b; font-s
   <figcaption class="shot-caption">Preview of <strong>UGC Command Center Software</strong> controlled remotely in landscape mode on <strong>Apple iPhone/iPad</strong> and <strong>Android</strong> (free via Google Chrome Remote Desktop). <strong>Click to magnify.</strong></figcaption>
 </figure>
 
-<div class="remote-grid">
-  <div class="remote-card">
-    <h3>English &mdash; Chrome Remote Desktop Setup</h3>
-    <p><em>Free from Google. Works on Windows 10/11 (Home &amp; Pro) over Wi-Fi or cellular data.</em></p>
-    <ol>
-      <li><strong>On your Windows PC:</strong> Open Chrome or Edge and go to <a href="https://remotedesktop.google.com/access" target="_blank" rel="noopener">remotedesktop.google.com/access</a>.</li>
-      <li>Sign in with your Google account, click the blue <strong>Download</strong> icon under <em>Set up remote access</em>, and follow the prompts to install.</li>
-      <li>Name your PC (e.g., <code>UGC-PC</code>) and create a <strong>6-digit PIN</strong>. <em>Check:</em> Your PC shows <strong>Online</strong> with a green dot.</li>
-      <li><strong>On your Phone:</strong>
-        <ul>
-          <li><strong>Android:</strong> Install the free <em>Chrome Remote Desktop</em> app from Google Play and sign in with the same Google account.</li>
-          <li><strong>iPhone / iPad:</strong> Open <a href="https://remotedesktop.google.com/access" target="_blank" rel="noopener">remotedesktop.google.com/access</a> in Safari, sign in, and tap <strong>Share &rarr; Add to Home Screen</strong> to use it like an app.</li>
-        </ul>
-      </li>
-      <li>Tap your PC name, enter your 6-digit PIN, and open the <strong>UGC Command Center Software</strong> icon on your desktop.</li>
-    </ol>
-    <p><strong>Quick Tips:</strong> Rotate to <strong>landscape</strong> and pinch to zoom for larger buttons. Turn on <strong>Direct touch mode</strong> (session edge arrow &rarr; <em>Input controls &rarr; Configure touch input</em>) to tap buttons directly.</p>
-  </div>
-
-  <div class="remote-card">
-    <h3>Espa&ntilde;ol &mdash; Escritorio Remoto de Chrome</h3>
-    <p><em>Gratis de Google. Funciona en Windows 10/11 (Home y Pro) por Wi-Fi o datos m&oacute;viles.</em></p>
-    <ol>
-      <li><strong>En tu PC con Windows:</strong> Abre Chrome o Edge y ve a <a href="https://remotedesktop.google.com/access" target="_blank" rel="noopener">remotedesktop.google.com/access</a>.</li>
-      <li>Inicia sesi&oacute;n con tu cuenta de Google, haz clic en el icono azul de <strong>Descarga</strong> en <em>Configurar acceso remoto</em> y sigue los pasos para instalar.</li>
-      <li>Dale un nombre a tu PC (ej. <code>UGC-PC</code>) y crea un <strong>PIN de 6 d&iacute;gitos</strong>. <em>Verificaci&oacute;n:</em> Tu PC aparece <strong>En l&iacute;nea</strong> con un punto verde.</li>
-      <li><strong>En tu Tel&eacute;fono:</strong>
-        <ul>
-          <li><strong>Android:</strong> Descarga la app gratuita <em>Chrome Remote Desktop</em> desde Google Play e inicia sesi&oacute;n con la misma cuenta de Google.</li>
-          <li><strong>iPhone / iPad:</strong> Abre <a href="https://remotedesktop.google.com/access" target="_blank" rel="noopener">remotedesktop.google.com/access</a> en Safari, inicia sesi&oacute;n y toca <strong>Compartir &rarr; Agregar a pantalla de inicio</strong> para usarla como app.</li>
-        </ul>
-      </li>
-      <li>Toca el nombre de tu PC, introduce tu PIN de 6 d&iacute;gitos y abre <strong>UGC Command Center Software</strong> en tu escritorio.</li>
-    </ol>
-    <p><strong>Consejos r&aacute;pidos:</strong> Gira el tel&eacute;fono en <strong>horizontal</strong> y pellizca para hacer zoom. Activa el <strong>modo t&aacute;ctil directo</strong> (flecha del borde &rarr; <em>Controles de entrada &rarr; Configurar entrada t&aacute;ctil</em>) para tocar botones directamente.</p>
-  </div>
+<div class="remote-card">
+  <h3>Quick Setup: Chrome Remote Desktop (Windows PC + iPhone, iPad &amp; Android)</h3>
+  <p><em>Free from Google. Works on Windows 10/11 (Home &amp; Pro) over Wi-Fi or cellular data.</em></p>
+  <ol>
+    <li><strong>On your Windows PC:</strong> Open Chrome or Edge and go to <a href="https://remotedesktop.google.com/access" target="_blank" rel="noopener">remotedesktop.google.com/access</a>.</li>
+    <li>Sign in with your Google account, click the blue <strong>Download</strong> icon under <em>Set up remote access</em>, and follow the prompts to install.</li>
+    <li>Name your PC (e.g., <code>UGC-PC</code>) and create a <strong>6-digit PIN</strong>. <em>Check:</em> Your PC shows <strong>Online</strong> with a green dot.</li>
+    <li><strong>On your Phone:</strong>
+      <ul>
+        <li><strong>Android:</strong> Install the free <em>Chrome Remote Desktop</em> app from Google Play and sign in with the same Google account.</li>
+        <li><strong>iPhone / iPad:</strong> Open <a href="https://remotedesktop.google.com/access" target="_blank" rel="noopener">remotedesktop.google.com/access</a> in Safari, sign in, and tap <strong>Share &rarr; Add to Home Screen</strong> to use it like an app.</li>
+      </ul>
+    </li>
+    <li>Tap your PC name, enter your 6-digit PIN, and open the <strong>UGC Command Center Software</strong> icon on your desktop.</li>
+  </ol>
+  <p><strong>Quick Tips:</strong> Rotate to <strong>landscape</strong> and pinch to zoom for larger buttons. Turn on <strong>Direct touch mode</strong> (session edge arrow &rarr; <em>Input controls &rarr; Configure touch input</em>) to tap buttons directly.</p>
 </div>
 
 <h2>What You Receive</h2>
@@ -318,7 +297,7 @@ footer { max-width: 860px; margin: 0 auto; padding: 20px; color: #64748b; font-s
   <li><strong>Fast Google Drive Download:</strong> Your Start Here PDF includes your private Google Drive download link&mdash;no paid cloud account needed.</li>
   <li><strong>15 GB Free Portfolio Storage:</strong> Your videos stay organized locally on your Windows PC, and when sharing links with brands, Google Drive gives you 15 GB free and syncs to your phone (easily holding hundreds of 30&ndash;60 second commercial UGC videos&mdash;and you can create a separate free Google account dedicated solely to your creator business).</li>
   <li><strong>Included Offline Bonus Suite:</strong> <em>Creator Contract &amp; Invoice Vault</em> (with 1-Click Google Calendar &amp; Offline .ics Deal/Payment/Ad-Renewal Reminders) + Combined 2-Page Bilingual PDF User Guide ($0/month forever &mdash; full details &amp; DUPAY comparison below).</li>
-  <li><strong>Optional Mobile Remote Access (Android &amp; Apple):</strong> Free step-by-step English &amp; Spanish Chrome Remote Desktop guide to control your Windows software from your iPhone, iPad, or Android phone from anywhere.</li>
+  <li><strong>Optional Mobile Remote Access (Android &amp; Apple):</strong> Free step-by-step Chrome Remote Desktop setup guide to control your Windows software from your iPhone, iPad, or Android phone from anywhere.</li>
   <li>Free Lifetime Updates</li>
 </ul>
 
