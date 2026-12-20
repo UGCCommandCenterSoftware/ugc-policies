@@ -80,6 +80,8 @@ code { background: #f1f5f9; padding: 2px 6px; border-radius: 4px; font-size: 0.9
 .bonus-gallery-wrap h3 { margin-bottom: 6px; }
 .bonus-gallery-intro { font-size: 15.5px; color: #475569; margin: 0 0 14px; }
 .bonus-slider-shell { max-width: 660px; margin: 0 auto; }
+.app-slider-shell { max-width: 100%; margin: 10px auto 0; }
+.app-slider-shell .bonus-shot-card .shot-trigger img { max-height: 520px; background: #0b1020; }
 .bonus-slider-viewport { overflow: hidden; border-radius: 12px; border: 1px solid #cbd5e1; background: #f8fafc; box-shadow: 0 4px 16px rgba(11,15,25,.07); touch-action: pan-y; }
 .bonus-slider-track { display: flex; transition: transform .35s cubic-bezier(.4,0,.2,1); will-change: transform; align-items: stretch; }
 .bonus-slide { flex: 0 0 100%; min-width: 100%; box-sizing: border-box; }
@@ -102,7 +104,7 @@ footer { max-width: 860px; margin: 0 auto; padding: 20px; color: #64748b; font-s
 .remote-card h3 { margin: 0 0 8px; font-size: 17px; color: #0369a1; }
 .remote-card ol, .remote-card ul { padding-left: 20px; margin: 8px 0; }
 .remote-card li { margin: 5px 0; }
-@media (max-width: 600px) { body { font-size: 17px; } h1 { font-size: 27px; } .bar nav { margin-left: 0; } .bar a.brand img { height: auto; max-height: 115px; } .flow-grid { grid-template-columns: 1fr; } .bonus-shot-card .shot-trigger img { max-height: 430px; } }
+@media (max-width: 600px) { body { font-size: 17px; } h1 { font-size: 27px; } .bar nav { margin-left: 0; } .bar a.brand img { height: auto; max-height: 115px; } .flow-grid { grid-template-columns: 1fr; } .bonus-shot-card .shot-trigger img { max-height: 430px; } .app-slider-shell .bonus-shot-card .shot-trigger img { max-height: 360px; } }
 </style>
 <link rel="stylesheet" href="site.css?v=5">
 <script src="site.js?v=7" defer></script>
@@ -165,14 +167,99 @@ footer { max-width: 860px; margin: 0 auto; padding: 20px; color: #64748b; font-s
   </div>
 </section>
 
-<figure class="shot-figure">
-  <h2>Inside the Software (Windows 64-Bit Desktop App)</h2>
-  <button type="button" class="shot-trigger" id="open-shot-btn" data-zoom-width="2200" data-caption="Inside UGC Command Center Software (Windows 64-bit) — 34 pre-loaded platforms, pay ranges, 1-click pitching &amp; CSV export" aria-label="Open full-size screenshot of UGC Command Center Software">
-    <img src="ugc-software-dashboard.png" alt="UGC Command Center Software Windows Desktop screenshot showing 34 pre-loaded UGC platforms, pay ranges, 1-click pitching, bilingual language selector, and CSV export" width="2559" height="1535" loading="eager">
-    <span class="shot-badge">&#128269; Click to Magnify</span>
-  </button>
-  <figcaption class="shot-caption">Inside <strong>UGC Command Center Software</strong> (Windows 64-bit) &mdash; 34 pre-loaded platforms with upfront pay ranges, 1-click pitching, bilingual EN/ES toggle, and 1-click CSV export. <strong>Click the image to magnify.</strong></figcaption>
-</figure>
+<section class="shot-figure" aria-labelledby="inside-software-heading">
+  <h2 id="inside-software-heading">Inside the Software (Windows 64-Bit Desktop App)</h2>
+  <div class="bonus-slider-shell app-slider-shell" id="app-slider" tabindex="0" aria-label="Inside UGC Command Center Software Screenshot Carousel">
+    <div class="bonus-slider-viewport">
+      <div class="bonus-slider-track">
+        <div class="bonus-slide">
+          <figure class="bonus-shot-card">
+            <div class="bonus-shot-label">1. 34 Pre-Loaded Platforms &amp; Pay Ranges</div>
+            <button type="button" class="shot-trigger" id="open-shot-btn" data-zoom-width="2200" data-caption="Inside UGC Command Center Software (Windows 64-bit) — 34 pre-loaded platforms, pay ranges, 1-click pitching &amp; CSV export" aria-label="Open full-size screenshot of UGC Command Center Software dashboard">
+              <img src="ugc-software-dashboard.png" alt="UGC Command Center Software Windows Desktop screenshot showing 34 pre-loaded UGC platforms, pay ranges, 1-click pitching, bilingual language selector, and CSV export" width="2559" height="1535" loading="eager">
+              <span class="shot-badge">&#128269; Click to Magnify</span>
+            </button>
+            <figcaption>Inside <strong>UGC Command Center Software</strong> (Windows 64-bit) &mdash; 34 pre-loaded platforms with upfront pay ranges, 1-click pitching, bilingual EN/ES toggle, and 1-click CSV export.</figcaption>
+          </figure>
+        </div>
+        <div class="bonus-slide">
+          <figure class="bonus-shot-card">
+            <div class="bonus-shot-label">2. Dropped Videos &mdash; Zero-Upload Local Auto-Folder</div>
+            <button type="button" class="shot-trigger" data-zoom-width="2200" data-caption="Dropped Videos — Drop any .mp4 or .mov clips into your local UGC_VIDEOS_DROP folder for instant zero-upload pitching with Select Multiple bulk management" aria-label="Magnify screenshot of Dropped Videos auto-folder">
+              <img src="app-dropped-videos.jpg" alt="UGC Command Center Software Dropped Videos screen showing the local UGC_VIDEOS_DROP auto-syncing folder, Select Multiple, Add Videos, Open Folder in Explorer, and Refresh controls" width="2000" height="1197" loading="lazy">
+              <span class="shot-badge">&#128269; Click to Magnify</span>
+            </button>
+            <figcaption>Drop any <code>.mp4</code> or <code>.mov</code> clips into your local <code>UGC_VIDEOS_DROP</code> folder&mdash;they appear instantly ready to pitch with Select Multiple bulk management.</figcaption>
+          </figure>
+        </div>
+        <div class="bonus-slide">
+          <figure class="bonus-shot-card">
+            <div class="bonus-shot-label">3. New Suppliers &amp; Brand Opportunities (Live Alerts)</div>
+            <button type="button" class="shot-trigger" data-zoom-width="2200" data-caption="New Suppliers &amp; Brand Opportunities — Live alerts across JoinBrands, Insense, Clouted, Billo, Collabstr, and more with 1-click Open Opportunity, Dismiss, and Clear Read Alerts" aria-label="Magnify screenshot of New Suppliers and Brand Opportunities alert feed">
+              <img src="app-new-suppliers.jpg" alt="UGC Command Center Software New Suppliers and Brand Opportunities screen displaying live campaign briefs with pay ranges, Telegram, Gmail, and Windows Toast status" width="2000" height="1201" loading="lazy">
+              <span class="shot-badge">&#128269; Click to Magnify</span>
+            </button>
+            <figcaption>Live brand opportunities across JoinBrands, Insense, Clouted, Billo, Collabstr, and more with 1-click Open Opportunity, Dismiss, and Clear Read Alerts.</figcaption>
+          </figure>
+        </div>
+        <div class="bonus-slide">
+          <figure class="bonus-shot-card">
+            <div class="bonus-shot-label">4. 1-Click Pitching in Action (Auto-Copy Bio + Platform Side-by-Side)</div>
+            <button type="button" class="shot-trigger" data-zoom-width="2200" data-caption="1-Click Pitching in Action — Bio and Portfolio Link auto-copied to your Windows clipboard with Aspire opened side-by-side in your browser" aria-label="Magnify screenshot of 1-click pitching side-by-side with Aspire">
+              <img src="app-platform-opened.jpg" alt="UGC Command Center Software Platform Opened popup showing Bio and Portfolio copied to clipboard alongside Aspire creator marketplace in browser" width="2000" height="1202" loading="lazy">
+              <span class="shot-badge">&#128269; Click to Magnify</span>
+            </button>
+            <figcaption>Click any platform: your Bio + Portfolio Link auto-copy to your Windows clipboard and the platform opens ban-safely in your browser&mdash;just press <code>Ctrl+V</code> and mark submitted.</figcaption>
+          </figure>
+        </div>
+        <div class="bonus-slide">
+          <figure class="bonus-shot-card">
+            <div class="bonus-shot-label">5. Settings &mdash; Active License, Bio, Portfolio &amp; Drop Folder</div>
+            <button type="button" class="shot-trigger" data-zoom-width="2200" data-caption="Settings — Set up your license status, email, portfolio link, default creator pitch, and local video drop folder once" aria-label="Magnify screenshot of UGC Command Center Software Settings profile panel">
+              <img src="app-settings-profile.jpg" alt="UGC Command Center Software Settings showing Active License, Creator Email, Portfolio Link, Default Creator Bio, and Desktop Drop Folder" width="2000" height="1200" loading="lazy">
+              <span class="shot-badge">&#128269; Click to Magnify</span>
+            </button>
+            <figcaption>Set up your email, portfolio link, default creator pitch, and local drop folder once&mdash;they auto-populate across all 34 platforms forever.</figcaption>
+          </figure>
+        </div>
+        <div class="bonus-slide">
+          <figure class="bonus-shot-card">
+            <div class="bonus-shot-label">6. Settings &mdash; Telegram Phone Alerts &amp; 24/7 Gmail Watcher</div>
+            <button type="button" class="shot-trigger" data-zoom-width="2200" data-caption="Settings — Configure instant Telegram phone alerts, optional Gmail Opportunity Watcher (20+ platform domains), and test Windows Toast notifications" aria-label="Magnify screenshot of Telegram Phone Alerts and Gmail Watcher settings">
+              <img src="app-settings-alerts.jpg" alt="UGC Command Center Software Settings showing Telegram Phone Alerts bot token fields, Gmail Opportunity Watcher OAuth upload, and Test Windows Toast Notification button" width="2000" height="1201" loading="lazy">
+              <span class="shot-badge">&#128269; Click to Magnify</span>
+            </button>
+            <figcaption>Connect instant Telegram phone alerts, optional Gmail Opportunity Watcher (20+ platform domains), and test Windows Toast notifications right from Settings.</figcaption>
+          </figure>
+        </div>
+        <div class="bonus-slide">
+          <figure class="bonus-shot-card">
+            <div class="bonus-shot-label">7. Built-In Commercial Terms &amp; Lifetime License</div>
+            <button type="button" class="shot-trigger" data-zoom-width="2200" data-caption="Commercial Terms &amp; License — Built-in End User License covering single-PC Windows license, lifetime updates, and 60-Day Platform Maintenance Guarantee" aria-label="Magnify screenshot of built-in Commercial Terms and License modal">
+              <img src="app-commercial-license.jpg" alt="UGC Command Center Software Commercial Terms and License modal showing End User License, HWID activation, lifetime updates, and 60-day platform guarantee" width="2000" height="1200" loading="lazy">
+              <span class="shot-badge">&#128269; Click to Magnify</span>
+            </button>
+            <figcaption>Built-in commercial license overview covering your single-PC Windows license, lifetime updates, and 60-Day Active Platform Maintenance Guarantee.</figcaption>
+          </figure>
+        </div>
+      </div>
+    </div>
+    <div class="bonus-slider-controls">
+      <button type="button" class="bonus-slider-nav" aria-label="Previous screen">&#8249; Prev</button>
+      <div class="bonus-slider-dots" role="tablist" aria-label="Desktop app screen selector">
+        <button type="button" class="bonus-slider-dot active" data-slide="0" aria-label="Screen 1: 34 Pre-Loaded Platforms"></button>
+        <button type="button" class="bonus-slider-dot" data-slide="1" aria-label="Screen 2: Dropped Videos"></button>
+        <button type="button" class="bonus-slider-dot" data-slide="2" aria-label="Screen 3: New Suppliers &amp; Brand Opportunities"></button>
+        <button type="button" class="bonus-slider-dot" data-slide="3" aria-label="Screen 4: 1-Click Pitching in Action"></button>
+        <button type="button" class="bonus-slider-dot" data-slide="4" aria-label="Screen 5: Settings Profile &amp; Drop Folder"></button>
+        <button type="button" class="bonus-slider-dot" data-slide="5" aria-label="Screen 6: Settings Telegram &amp; Gmail Watcher"></button>
+        <button type="button" class="bonus-slider-dot" data-slide="6" aria-label="Screen 7: Commercial Terms &amp; License"></button>
+      </div>
+      <button type="button" class="bonus-slider-nav" aria-label="Next screen">Next &#8250;</button>
+      <span class="bonus-slider-counter">Screen 1 of 7</span>
+    </div>
+  </div>
+</section>
 
 <div class="video-box">
   <p><strong>Watch the Software Walkthrough:</strong> See the 34-platform directory, 1-click clipboard pitching, local video organizer, and alerts in action.</p>
@@ -584,46 +671,52 @@ footer { max-width: 860px; margin: 0 auto; padding: 20px; color: #64748b; font-s
     if (e.key === "Escape" && box.classList.contains("open")) closeBox();
   });
 
-  var bShell = document.getElementById("bonus-slider");
-  var bViewport = document.getElementById("bonus-slider-viewport");
-  var bTrack = document.getElementById("bonus-slider-track");
-  var bPrev = document.getElementById("bonus-slider-prev");
-  var bNext = document.getElementById("bonus-slider-next");
-  var bCounter = document.getElementById("bonus-slider-counter");
-  var bDots = document.querySelectorAll(".bonus-slider-dot");
-  if (bShell && bViewport && bTrack && bDots.length) {
-    var bIdx = 0, bTotal = bDots.length, bStartX = null;
-    function bGo(n) {
-      bIdx = (n + bTotal) % bTotal;
-      bTrack.style.transform = "translateX(-" + (bIdx * 100) + "%)";
-      for (var i = 0; i < bTotal; i++) {
-        bDots[i].classList.toggle("active", i === bIdx);
+  function initSlider(shellId, labelWord) {
+    var shell = document.getElementById(shellId);
+    if (!shell) return;
+    var viewport = shell.querySelector(".bonus-slider-viewport");
+    var track = shell.querySelector(".bonus-slider-track");
+    var navBtns = shell.querySelectorAll(".bonus-slider-nav");
+    var prevBtn = navBtns[0];
+    var nextBtn = navBtns[1];
+    var counter = shell.querySelector(".bonus-slider-counter");
+    var dots = shell.querySelectorAll(".bonus-slider-dot");
+    if (!viewport || !track || !dots.length) return;
+    var sIdx = 0, sTotal = dots.length, sStartX = null;
+    function sGo(n) {
+      sIdx = (n + sTotal) % sTotal;
+      track.style.transform = "translateX(-" + (sIdx * 100) + "%)";
+      for (var i = 0; i < sTotal; i++) {
+        dots[i].classList.toggle("active", i === sIdx);
       }
-      if (bCounter) bCounter.textContent = "Preview " + (bIdx + 1) + " of " + bTotal;
+      if (counter) counter.textContent = labelWord + " " + (sIdx + 1) + " of " + sTotal;
     }
-    bPrev.addEventListener("click", function () { bGo(bIdx - 1); });
-    bNext.addEventListener("click", function () { bGo(bIdx + 1); });
-    for (var j = 0; j < bTotal; j++) {
-      (function (n) { bDots[n].addEventListener("click", function () { bGo(n); }); })(j);
+    if (prevBtn) prevBtn.addEventListener("click", function () { sGo(sIdx - 1); });
+    if (nextBtn) nextBtn.addEventListener("click", function () { sGo(sIdx + 1); });
+    for (var j = 0; j < sTotal; j++) {
+      (function (n) { dots[n].addEventListener("click", function () { sGo(n); }); })(j);
     }
-    bShell.addEventListener("keydown", function (e) {
-      if (e.key === "ArrowLeft") bGo(bIdx - 1);
-      else if (e.key === "ArrowRight") bGo(bIdx + 1);
+    shell.addEventListener("keydown", function (e) {
+      if (e.key === "ArrowLeft") sGo(sIdx - 1);
+      else if (e.key === "ArrowRight") sGo(sIdx + 1);
     });
-    bViewport.addEventListener("touchstart", function (e) {
-      bStartX = e.touches && e.touches[0] ? e.touches[0].clientX : null;
+    viewport.addEventListener("touchstart", function (e) {
+      sStartX = e.touches && e.touches[0] ? e.touches[0].clientX : null;
     }, { passive: true });
-    bViewport.addEventListener("touchend", function (e) {
-      if (bStartX === null) return;
-      var endX = e.changedTouches && e.changedTouches[0] ? e.changedTouches[0].clientX : bStartX;
-      var diff = bStartX - endX;
+    viewport.addEventListener("touchend", function (e) {
+      if (sStartX === null) return;
+      var endX = e.changedTouches && e.changedTouches[0] ? e.changedTouches[0].clientX : sStartX;
+      var diff = sStartX - endX;
       if (Math.abs(diff) > 40) {
         bonusSwipedUntil = Date.now() + 400;
-        bGo(diff > 0 ? bIdx + 1 : bIdx - 1);
+        sGo(diff > 0 ? sIdx + 1 : sIdx - 1);
       }
-      bStartX = null;
+      sStartX = null;
     }, { passive: true });
   }
+
+  initSlider("app-slider", "Screen");
+  initSlider("bonus-slider", "Preview");
 })();
 </script>
 </body>
