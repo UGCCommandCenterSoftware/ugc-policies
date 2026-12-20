@@ -79,22 +79,30 @@ code { background: #f1f5f9; padding: 2px 6px; border-radius: 4px; font-size: 0.9
 .bonus-gallery-wrap { margin: 22px 0 28px; }
 .bonus-gallery-wrap h3 { margin-bottom: 6px; }
 .bonus-gallery-intro { font-size: 15.5px; color: #475569; margin: 0 0 14px; }
-.bonus-gallery { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; align-items: start; }
-.bonus-cal-gallery { display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px; align-items: start; margin-top: 16px; }
-.bonus-shot-card { margin: 0; background: #f8fafc; border: 1px solid #cbd5e1; border-radius: 10px; padding: 10px; display: flex; flex-direction: column; gap: 8px; }
-.bonus-shot-label { font-size: 14px; font-weight: 700; color: #0b0f19; text-align: center; min-height: 2.8em; display: flex; align-items: center; justify-content: center; line-height: 1.3; }
-.bonus-shot-card .shot-trigger { border-radius: 8px; border-width: 1.5px; }
-.bonus-shot-card .shot-trigger img { width: 100%; height: auto; display: block; }
-.bonus-shot-card .shot-badge { right: 8px; bottom: 8px; padding: 5px 10px; font-size: 12px; }
-.bonus-shot-card figcaption { font-size: 13px; line-height: 1.4; color: #475569; text-align: center; }
+.bonus-slider-shell { max-width: 660px; margin: 0 auto; }
+.bonus-slider-viewport { overflow: hidden; border-radius: 12px; border: 1px solid #cbd5e1; background: #f8fafc; box-shadow: 0 4px 16px rgba(11,15,25,.07); touch-action: pan-y; }
+.bonus-slider-track { display: flex; transition: transform .35s cubic-bezier(.4,0,.2,1); will-change: transform; align-items: stretch; }
+.bonus-slide { flex: 0 0 100%; min-width: 100%; box-sizing: border-box; }
+.bonus-shot-card { margin: 0; background: #f8fafc; padding: 12px 14px 14px; display: flex; flex-direction: column; gap: 10px; height: 100%; box-sizing: border-box; }
+.bonus-shot-label { font-size: 16px; font-weight: 700; color: #0b0f19; text-align: center; line-height: 1.3; }
+.bonus-shot-card .shot-trigger { border-radius: 8px; border-width: 1.5px; background: #fff; }
+.bonus-shot-card .shot-trigger img { width: 100%; height: auto; max-height: 540px; object-fit: contain; display: block; margin: 0 auto; background: #fff; }
+.bonus-shot-card .shot-badge { right: 10px; bottom: 10px; padding: 5px 11px; font-size: 12.5px; }
+.bonus-shot-card figcaption { font-size: 14px; line-height: 1.45; color: #475569; text-align: center; }
+.bonus-slider-controls { display: flex; align-items: center; justify-content: center; gap: 12px; flex-wrap: wrap; margin-top: 12px; }
+.bonus-slider-nav { background: #fff; color: #0b0f19; border: 1px solid #cbd5e1; border-radius: 999px; padding: 7px 15px; font-size: 14px; font-weight: 700; cursor: pointer; display: inline-flex; align-items: center; gap: 4px; box-shadow: 0 1px 4px rgba(11,15,25,.08); transition: background .15s ease, border-color .15s ease; }
+.bonus-slider-nav:hover { background: #f1f5f9; border-color: #94a3b8; }
+.bonus-slider-dots { display: flex; align-items: center; gap: 8px; }
+.bonus-slider-dot { width: 10px; height: 10px; border-radius: 50%; border: 0; padding: 0; background: #cbd5e1; cursor: pointer; transition: transform .15s ease, background .15s ease; }
+.bonus-slider-dot.active { background: #0f766e; transform: scale(1.25); }
+.bonus-slider-counter { width: 100%; text-align: center; font-size: 13px; font-weight: 600; color: #64748b; }
 footer { max-width: 860px; margin: 0 auto; padding: 20px; color: #64748b; font-size: 15px; text-align: center; }
 @media (max-width: 820px) { .flow-grid { grid-template-columns: repeat(2, 1fr); } }
-@media (max-width: 720px) { .bonus-gallery, .bonus-cal-gallery { grid-template-columns: 1fr; } }
 .remote-card { background: #f8fafc; border: 1px solid #cbd5e1; border-top: 3px solid #0ea5e9; border-radius: 8px; padding: 16px 20px; font-size: 16px; line-height: 1.55; margin-top: 16px; }
 .remote-card h3 { margin: 0 0 8px; font-size: 17px; color: #0369a1; }
 .remote-card ol, .remote-card ul { padding-left: 20px; margin: 8px 0; }
 .remote-card li { margin: 5px 0; }
-@media (max-width: 600px) { body { font-size: 17px; } h1 { font-size: 27px; } .bar nav { margin-left: 0; } .bar a.brand img { height: auto; max-height: 115px; } .flow-grid { grid-template-columns: 1fr; } }
+@media (max-width: 600px) { body { font-size: 17px; } h1 { font-size: 27px; } .bar nav { margin-left: 0; } .bar a.brand img { height: auto; max-height: 115px; } .flow-grid { grid-template-columns: 1fr; } .bonus-shot-card .shot-trigger img { max-height: 430px; } }
 </style>
 <link rel="stylesheet" href="site.css?v=5">
 <script src="site.js?v=7" defer></script>
@@ -325,51 +333,75 @@ footer { max-width: 860px; margin: 0 auto; padding: 20px; color: #64748b; font-s
 </div>
 
 <div class="bonus-gallery-wrap">
-  <h3>Inside the Included Bonus Vault (Full-Page Previews &mdash; Click Any Screen to Magnify)</h3>
-  <p class="bonus-gallery-intro">Preview all three offline tools&mdash;plus live 1-click Google Calendar sync examples&mdash;included free inside your <code>/bonus/</code> folder. Every screenshot below shows the full workspace&mdash;click any image to magnify and inspect every clause, button, and calendar reminder in full detail.</p>
-  <div class="bonus-gallery">
-    <figure class="bonus-shot-card">
-      <div class="bonus-shot-label">1. UGC Contract Builder + Calendar Sync</div>
-      <button type="button" class="shot-trigger" data-zoom-width="1440" data-caption="Included Bonus Vault — 1. UGC Contract Builder (5 toggleable protection clauses, 1-Click Google Calendar &amp; .ics reminders, print-ready agreement)" aria-label="Magnify full-page screenshot of UGC Contract Builder">
-        <img src="bonus-contract-builder.png" alt="Full-page preview of UGC Command Center Software Bonus Vault Contract Builder showing 5 protection clauses, 1-Click Google Calendar and .ics deal reminders, and live print-ready agreement" width="1440" height="1653" loading="lazy">
-        <span class="shot-badge">&#128269; Click to Magnify</span>
-      </button>
-      <figcaption>5 toggleable protection clauses + 1-Click Google Calendar &amp; <code>.ics</code> reminders + live print-ready agreement.</figcaption>
-    </figure>
-    <figure class="bonus-shot-card">
-      <div class="bonus-shot-label">2. Brand Invoice Generator + Calendar Sync</div>
-      <button type="button" class="shot-trigger" data-zoom-width="1440" data-caption="Included Bonus Vault — 2. Brand Invoice Generator (line items, quick presets, live balance math, 1-Click Payment Due Google Calendar &amp; .ics alerts, PDF export)" aria-label="Magnify full-page screenshot of Brand Invoice Generator">
-        <img src="bonus-invoice-generator.png" alt="Full-page preview of UGC Command Center Software Bonus Vault Brand Invoice Generator showing line items, presets, live balance math, 1-Click Payment Due Calendar reminders, and invoice PDF preview" width="1440" height="1451" loading="lazy">
-        <span class="shot-badge">&#128269; Click to Magnify</span>
-      </button>
-      <figcaption>Line items, quick presets, live balance math + 1-Click Payment Due Calendar &amp; <code>.ics</code> alerts + PDF export.</figcaption>
-    </figure>
-    <figure class="bonus-shot-card">
-      <div class="bonus-shot-label">3. Offline Contract Red-Flag Scanner</div>
-      <button type="button" class="shot-trigger" data-zoom-width="1440" data-caption="Included Bonus Vault — 3. Offline Contract Red-Flag Scanner (instant detection of 5 risky contract traps + matched excerpts + copy-ready counter-clauses)" aria-label="Magnify full-page screenshot of Offline Contract Red-Flag Scanner">
-        <img src="bonus-red-flag-scanner.png" alt="Full-page preview of UGC Command Center Software Bonus Vault Offline Contract Red-Flag Scanner flagging 5 contract traps with copy-ready counter-clauses" width="1440" height="1681" loading="lazy">
-        <span class="shot-badge">&#128269; Click to Magnify</span>
-      </button>
-      <figcaption>Instant offline detection of 5 risky contract traps + highlighted excerpts + copy-ready counter-clauses.</figcaption>
-    </figure>
-  </div>
-  <div class="bonus-cal-gallery">
-    <figure class="bonus-shot-card">
-      <div class="bonus-shot-label">4. 1-Click Google Calendar &mdash; Video Delivery Due</div>
-      <button type="button" class="shot-trigger" data-zoom-width="1524" data-caption="1-Click Google Calendar Sync — Auto-filled Video Delivery Due reminder with brand name, deliverables, total fee, and deposit details" aria-label="Magnify screenshot of Google Calendar Video Delivery Due reminder">
-        <img src="bonus-gcal-delivery.png" alt="Google Calendar event auto-filled from UGC Command Center Software Bonus Vault showing Video Delivery Due date, deliverables, total fee, and deposit" width="1524" height="1243" loading="lazy">
-        <span class="shot-badge">&#128269; Click to Magnify</span>
-      </button>
-      <figcaption>Auto-filled in Google Calendar in 1 click: delivery due date, deliverables, fee, and deposit&mdash;ready to hit Save.</figcaption>
-    </figure>
-    <figure class="bonus-shot-card">
-      <div class="bonus-shot-label">5. 1-Click Google Calendar &mdash; 90-Day Ad Usage Renewal</div>
-      <button type="button" class="shot-trigger" data-zoom-width="1507" data-caption="1-Click Google Calendar Sync — Auto-filled 90-Day Paid Ads Usage Renewal reminder so you never miss pitching a renewal fee" aria-label="Magnify screenshot of Google Calendar 90-Day Ad Usage Renewal reminder">
-        <img src="bonus-gcal-renewal.png" alt="Google Calendar event auto-filled from UGC Command Center Software Bonus Vault showing 90-day paid ads usage renewal reminder" width="1507" height="1180" loading="lazy">
-        <span class="shot-badge">&#128269; Click to Magnify</span>
-      </button>
-      <figcaption>Auto-filled 90-day ad-rights expiration alert so you remember to pitch a paid usage-rights renewal fee.</figcaption>
-    </figure>
+  <h3>Inside the Included Bonus Vault (Swipe or Click Any Screen to Magnify)</h3>
+  <p class="bonus-gallery-intro">Swipe or click through all 5 previews (3 offline legal &amp; invoice tools + 2 live 1-click Google Calendar sync examples) included free inside your <code>/bonus/</code> folder. Tap any slide to magnify in full detail.</p>
+  <div class="bonus-slider-shell" id="bonus-slider" tabindex="0" aria-label="Included Bonus Vault Screenshot Carousel">
+    <div class="bonus-slider-viewport" id="bonus-slider-viewport">
+      <div class="bonus-slider-track" id="bonus-slider-track">
+        <div class="bonus-slide">
+          <figure class="bonus-shot-card">
+            <div class="bonus-shot-label">1. UGC Contract Builder + Calendar Sync</div>
+            <button type="button" class="shot-trigger" data-zoom-width="1440" data-caption="Included Bonus Vault — 1. UGC Contract Builder (5 toggleable protection clauses, 1-Click Google Calendar &amp; .ics reminders, print-ready agreement)" aria-label="Magnify full-page screenshot of UGC Contract Builder">
+              <img src="bonus-contract-builder.png" alt="Full-page preview of UGC Command Center Software Bonus Vault Contract Builder showing 5 protection clauses, 1-Click Google Calendar and .ics deal reminders, and live print-ready agreement" width="1440" height="1653">
+              <span class="shot-badge">&#128269; Click to Magnify</span>
+            </button>
+            <figcaption>5 toggleable protection clauses + 1-Click Google Calendar &amp; <code>.ics</code> reminders + live print-ready agreement.</figcaption>
+          </figure>
+        </div>
+        <div class="bonus-slide">
+          <figure class="bonus-shot-card">
+            <div class="bonus-shot-label">2. Brand Invoice Generator + Calendar Sync</div>
+            <button type="button" class="shot-trigger" data-zoom-width="1440" data-caption="Included Bonus Vault — 2. Brand Invoice Generator (line items, quick presets, live balance math, 1-Click Payment Due Google Calendar &amp; .ics alerts, PDF export)" aria-label="Magnify full-page screenshot of Brand Invoice Generator">
+              <img src="bonus-invoice-generator.png" alt="Full-page preview of UGC Command Center Software Bonus Vault Brand Invoice Generator showing line items, presets, live balance math, 1-Click Payment Due Calendar reminders, and invoice PDF preview" width="1440" height="1451" loading="lazy">
+              <span class="shot-badge">&#128269; Click to Magnify</span>
+            </button>
+            <figcaption>Line items, quick presets, live balance math + 1-Click Payment Due Calendar &amp; <code>.ics</code> alerts + PDF export.</figcaption>
+          </figure>
+        </div>
+        <div class="bonus-slide">
+          <figure class="bonus-shot-card">
+            <div class="bonus-shot-label">3. Offline Contract Red-Flag Scanner</div>
+            <button type="button" class="shot-trigger" data-zoom-width="1440" data-caption="Included Bonus Vault — 3. Offline Contract Red-Flag Scanner (instant detection of 5 risky contract traps + matched excerpts + copy-ready counter-clauses)" aria-label="Magnify full-page screenshot of Offline Contract Red-Flag Scanner">
+              <img src="bonus-red-flag-scanner.png" alt="Full-page preview of UGC Command Center Software Bonus Vault Offline Contract Red-Flag Scanner flagging 5 contract traps with copy-ready counter-clauses" width="1440" height="1681" loading="lazy">
+              <span class="shot-badge">&#128269; Click to Magnify</span>
+            </button>
+            <figcaption>Instant offline detection of 5 risky contract traps + highlighted excerpts + copy-ready counter-clauses.</figcaption>
+          </figure>
+        </div>
+        <div class="bonus-slide">
+          <figure class="bonus-shot-card">
+            <div class="bonus-shot-label">4. 1-Click Google Calendar &mdash; Video Delivery Due</div>
+            <button type="button" class="shot-trigger" data-zoom-width="1524" data-caption="1-Click Google Calendar Sync — Auto-filled Video Delivery Due reminder with brand name, deliverables, total fee, and deposit details" aria-label="Magnify screenshot of Google Calendar Video Delivery Due reminder">
+              <img src="bonus-gcal-delivery.png" alt="Google Calendar event auto-filled from UGC Command Center Software Bonus Vault showing Video Delivery Due date, deliverables, total fee, and deposit" width="1524" height="1243" loading="lazy">
+              <span class="shot-badge">&#128269; Click to Magnify</span>
+            </button>
+            <figcaption>Auto-filled in Google Calendar in 1 click: delivery due date, deliverables, fee, and deposit&mdash;ready to hit Save.</figcaption>
+          </figure>
+        </div>
+        <div class="bonus-slide">
+          <figure class="bonus-shot-card">
+            <div class="bonus-shot-label">5. 1-Click Google Calendar &mdash; 90-Day Ad Usage Renewal</div>
+            <button type="button" class="shot-trigger" data-zoom-width="1507" data-caption="1-Click Google Calendar Sync — Auto-filled 90-Day Paid Ads Usage Renewal reminder so you never miss pitching a renewal fee" aria-label="Magnify screenshot of Google Calendar 90-Day Ad Usage Renewal reminder">
+              <img src="bonus-gcal-renewal.png" alt="Google Calendar event auto-filled from UGC Command Center Software Bonus Vault showing 90-day paid ads usage renewal reminder" width="1507" height="1180" loading="lazy">
+              <span class="shot-badge">&#128269; Click to Magnify</span>
+            </button>
+            <figcaption>Auto-filled 90-day ad-rights expiration alert so you remember to pitch a paid usage-rights renewal fee.</figcaption>
+          </figure>
+        </div>
+      </div>
+    </div>
+    <div class="bonus-slider-controls">
+      <button type="button" class="bonus-slider-nav" id="bonus-slider-prev" aria-label="Previous preview">&#8249; Prev</button>
+      <div class="bonus-slider-dots" id="bonus-slider-dots" role="tablist" aria-label="Bonus Vault preview selector">
+        <button type="button" class="bonus-slider-dot active" data-slide="0" aria-label="Preview 1: UGC Contract Builder"></button>
+        <button type="button" class="bonus-slider-dot" data-slide="1" aria-label="Preview 2: Brand Invoice Generator"></button>
+        <button type="button" class="bonus-slider-dot" data-slide="2" aria-label="Preview 3: Offline Contract Red-Flag Scanner"></button>
+        <button type="button" class="bonus-slider-dot" data-slide="3" aria-label="Preview 4: Google Calendar Video Delivery Due"></button>
+        <button type="button" class="bonus-slider-dot" data-slide="4" aria-label="Preview 5: Google Calendar 90-Day Ad Usage Renewal"></button>
+      </div>
+      <button type="button" class="bonus-slider-nav" id="bonus-slider-next" aria-label="Next preview">Next &#8250;</button>
+      <span class="bonus-slider-counter" id="bonus-slider-counter">Preview 1 of 5</span>
+    </div>
   </div>
 </div>
 
@@ -494,6 +526,7 @@ footer { max-width: 860px; margin: 0 auto; padding: 20px; color: #64748b; font-s
   var lbImg = document.getElementById("lb-img");
   var lbCaption = document.getElementById("lb-caption");
   var lastTrigger = null;
+  var bonusSwipedUntil = 0;
   if (!triggers.length || !box || !lbImg) return;
 
   function setZoomed(flag) {
@@ -513,6 +546,7 @@ footer { max-width: 860px; margin: 0 auto; padding: 20px; color: #64748b; font-s
 
   triggers.forEach(function (btn) {
     btn.addEventListener("click", function () {
+      if (Date.now() < bonusSwipedUntil) return;
       var img = btn.querySelector("img");
       if (!img) return;
       lastTrigger = btn;
@@ -549,6 +583,47 @@ footer { max-width: 860px; margin: 0 auto; padding: 20px; color: #64748b; font-s
   document.addEventListener("keydown", function (e) {
     if (e.key === "Escape" && box.classList.contains("open")) closeBox();
   });
+
+  var bShell = document.getElementById("bonus-slider");
+  var bViewport = document.getElementById("bonus-slider-viewport");
+  var bTrack = document.getElementById("bonus-slider-track");
+  var bPrev = document.getElementById("bonus-slider-prev");
+  var bNext = document.getElementById("bonus-slider-next");
+  var bCounter = document.getElementById("bonus-slider-counter");
+  var bDots = document.querySelectorAll(".bonus-slider-dot");
+  if (bShell && bViewport && bTrack && bDots.length) {
+    var bIdx = 0, bTotal = bDots.length, bStartX = null;
+    function bGo(n) {
+      bIdx = (n + bTotal) % bTotal;
+      bTrack.style.transform = "translateX(-" + (bIdx * 100) + "%)";
+      for (var i = 0; i < bTotal; i++) {
+        bDots[i].classList.toggle("active", i === bIdx);
+      }
+      if (bCounter) bCounter.textContent = "Preview " + (bIdx + 1) + " of " + bTotal;
+    }
+    bPrev.addEventListener("click", function () { bGo(bIdx - 1); });
+    bNext.addEventListener("click", function () { bGo(bIdx + 1); });
+    for (var j = 0; j < bTotal; j++) {
+      (function (n) { bDots[n].addEventListener("click", function () { bGo(n); }); })(j);
+    }
+    bShell.addEventListener("keydown", function (e) {
+      if (e.key === "ArrowLeft") bGo(bIdx - 1);
+      else if (e.key === "ArrowRight") bGo(bIdx + 1);
+    });
+    bViewport.addEventListener("touchstart", function (e) {
+      bStartX = e.touches && e.touches[0] ? e.touches[0].clientX : null;
+    }, { passive: true });
+    bViewport.addEventListener("touchend", function (e) {
+      if (bStartX === null) return;
+      var endX = e.changedTouches && e.changedTouches[0] ? e.changedTouches[0].clientX : bStartX;
+      var diff = bStartX - endX;
+      if (Math.abs(diff) > 40) {
+        bonusSwipedUntil = Date.now() + 400;
+        bGo(diff > 0 ? bIdx + 1 : bIdx - 1);
+      }
+      bStartX = null;
+    }, { passive: true });
+  }
 })();
 </script>
 </body>
