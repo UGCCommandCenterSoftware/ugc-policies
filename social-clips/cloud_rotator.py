@@ -36,6 +36,20 @@ UGC_ROTATOR_ITEMS = [
         "youtube_hashtags": "#UGCCreator #BrandDeals #CreatorEconomy #ContentCreation #UGCJobs",
     },
     {
+        "id": "MOTION-01",
+        "format": "Animated Motion Reel",
+        "angle": "34 UGC Platforms Pre-Loaded",
+        "board": "34 Platforms Board",
+        "caption": (
+            "No searching. No spreadsheet clutter. All 34 vetted creator platforms and agencies—#paid, Aspire, "
+            "Billo, Insense, Cohley, Collabstr, JoinBrands, and 27 more—are pre-loaded inside UGC Command Center Software "
+            "with upfront pay ranges ($100–$1,000+) and links to tens of thousands of brands.\n\n"
+            f"One-time $599 license, $0/month forever: {DOMAIN}"
+        ),
+        "x_hashtags": "#UGC #UGCCreator #BrandDeals",
+        "youtube_hashtags": "#UGCCreator #BrandDeals #UGCJobs #CreatorEconomy #ContentCreation",
+    },
+    {
         "id": "FULL-02",
         "format": "Full Caption",
         "angle": "Subscription Fatigue",
@@ -74,6 +88,22 @@ UGC_ROTATOR_ITEMS = [
         ),
         "x_hashtags": "#UGCWork #PaidCollabs #UGCPortfolio",
         "youtube_hashtags": "#UGCCreator #UGCWork #PaidCollabs #BrandDeals #ContentCreator",
+    },
+    {
+        "id": "MOTION-02",
+        "format": "Animated Motion Reel",
+        "angle": "3 UGC Contract Red Flags + Offline Scanner",
+        "board": "Bonus Contract Vault Board",
+        "caption": (
+            "Before signing your next brand deal, watch for these 3 UGC contract traps:\n"
+            "1. Unlimited perpetual usage rights with zero licensing fee\n"
+            "2. Vague payment deadlines (lock in Net-15 or Net-30)\n"
+            "3. No revision cap (limit to 1–2 rounds max)\n\n"
+            "UGC Command Center Software includes a FREE offline Red-Flag Contract Scanner & Contract Builder (EN & ES):\n"
+            f"{DOMAIN}"
+        ),
+        "x_hashtags": "#UGCTips #UGCCreator #BrandDeals",
+        "youtube_hashtags": "#UGCCreator #UGCTips #BrandDeals #CreatorTools #ContentCreation",
     },
     {
         "id": "FULL-04",
@@ -115,6 +145,22 @@ UGC_ROTATOR_ITEMS = [
         ),
         "x_hashtags": "#UGC #UGCCreator #UGCCommunity",
         "youtube_hashtags": "#UGCCreator #UGCCommunity #BrandDeals #UGCTips #ContentCreation",
+    },
+    {
+        "id": "MOTION-03",
+        "format": "Animated Motion Reel",
+        "angle": "How to Pitch UGC Brands (3 Steps)",
+        "board": "Pitching Tips Board",
+        "caption": (
+            "3 steps to get your UGC pitch noticed today:\n"
+            "1. Respond in the first wave\n"
+            "2. Lead with relevant niches & hooks\n"
+            "3. Drop direct portfolio links—no downloads\n\n"
+            "UGC Command Center Software delivers 24/7 brand alerts and 1-click clipboard pitching so you beat the crowd:\n"
+            f"{DOMAIN}"
+        ),
+        "x_hashtags": "#UGCTips #BrandDeals #UGCCreator",
+        "youtube_hashtags": "#UGCCreator #UGCTips #BrandDeals #UGCWork #CreatorEconomy",
     },
     {
         "id": "FULL-06",
@@ -173,6 +219,20 @@ UGC_ROTATOR_ITEMS = [
         "youtube_hashtags": "#UGCCreator #BrandDeals #CreatorEconomy #ContentCreation #UGCJobs",
     },
     {
+        "id": "MOTION-04",
+        "format": "Animated Motion Reel",
+        "angle": "Stop Paying Monthly Fees ($599 Lifetime)",
+        "board": "Price Comparison / ROI Board",
+        "caption": (
+            "Why keep renting creator software when you can own it forever?\n\n"
+            "UGC Command Center Software gives you 34 vetted platforms, 24/7 unlimited live alerts, local Windows 10/11 speed, "
+            "AND the FREE offline Contract & Invoice Vault—$599 one-time, $0/month forever.\n\n"
+            f"Check it out: {DOMAIN}"
+        ),
+        "x_hashtags": "#CreatorEconomy #CreatorTools #UGCCreator",
+        "youtube_hashtags": "#UGCCreator #CreatorTools #CreatorEconomy #BrandDeals #UGCTips",
+    },
+    {
         "id": "BOOM-04",
         "format": "Motion Boom Clip",
         "angle": "Zero Admin Chaos + 15X Speed (Orange)",
@@ -221,6 +281,19 @@ UGC_ROTATOR_ITEMS = [
         "youtube_hashtags": "#BrandDeals #UGCTips #UGCCreator #ContentCreator #UGCJobs",
     },
     {
+        "id": "MOTION-05",
+        "format": "Animated Motion Reel",
+        "angle": "Stop Refreshing 20 Tabs a Day",
+        "board": "24/7 Alerts Board",
+        "caption": (
+            "Stop refreshing 20 tabs a day hunting for UGC gigs.\n\n"
+            "Let UGC Command Center Software's 3-layer alerts—Native Windows Toast, Telegram phone alerts, and 24/7 Cloud Gmail Watcher—"
+            f"bring brand deals straight to you: {DOMAIN}"
+        ),
+        "x_hashtags": "#UGC #UGCCreator #BrandDeals",
+        "youtube_hashtags": "#UGCCreator #BrandDeals #UGCJobs #CreatorTools #ContentCreation",
+    },
+    {
         "id": "BOOM-05",
         "format": "Motion Boom Clip",
         "angle": "29.8% Annual Market Growth (Purple)",
@@ -267,6 +340,21 @@ UGC_ROTATOR_ITEMS = [
         "youtube_hashtags": "#UGCOpportunities #BrandDeals #UGCCreator #UGCJobs #ContentCreation",
     },
     {
+        "id": "MOTION-06",
+        "format": "Animated Motion Reel",
+        "angle": "24/7 Deal Alert System (PC Off Mode)",
+        "board": "24/7 Alerts Board",
+        "caption": (
+            "Your 24/7 UGC deal alert system works even when your PC is turned off:\n"
+            "1. Windows Toast Notification\n"
+            "2. Telegram Phone Alerts\n"
+            "3. Cloud Gmail Watcher\n\n"
+            f"Built right into UGC Command Center Software ($599 once, $0/mo): {DOMAIN}"
+        ),
+        "x_hashtags": "#UGCOpportunities #UGCCreator #CreatorTools",
+        "youtube_hashtags": "#UGCCreator #BrandDeals #CreatorTools #UGCJobs #ContentCreation",
+    },
+    {
         "id": "BOOM-06",
         "format": "Motion Boom Clip",
         "angle": "Own Your Workflow Forever (Indigo)",
@@ -299,6 +387,22 @@ UGC_ROTATOR_ITEMS = [
         ),
         "x_hashtags": "#CreatorEconomy #UGCTips #CreatorTools",
         "youtube_hashtags": "#UGCCreator #CreatorEconomy #UGCWork #BrandDeals #ContentCreation",
+    },
+    {
+        "id": "MOTION-07",
+        "format": "Animated Motion Reel",
+        "angle": "Free Offline Bonus Vault Included",
+        "board": "Bonus Contract Vault Board",
+        "caption": (
+            "Included FREE with every UGC Command Center Software lifetime license (Windows 10/11, EN & ES):\n"
+            "• Creator Contract Builder\n"
+            "• Brand Invoice PDF Export\n"
+            "• Offline Red-Flag Scanner\n"
+            "• 1-Click Google Calendar & .ics Sync\n\n"
+            f"Zero monthly fees forever: {DOMAIN}"
+        ),
+        "x_hashtags": "#UGC #UGCCreator #CreatorTools",
+        "youtube_hashtags": "#UGCCreator #CreatorTools #BrandDeals #PaidCollabs #CreatorEconomy",
     },
     {
         "id": "SHORT-09",
@@ -334,6 +438,21 @@ UGC_ROTATOR_ITEMS = [
         ),
         "x_hashtags": "#UGC #UGCCreator #BrandDeals",
         "youtube_hashtags": "#UGCCreator #BrandDeals #CreatorEconomy #UGCJobs #ContentCreator",
+    },
+    {
+        "id": "MOTION-08",
+        "format": "Animated Motion Reel",
+        "angle": "Pitch 15X Faster (Zero Admin Chaos)",
+        "board": "Features Board",
+        "caption": (
+            "How UGC Command Center Software saves hours every morning:\n"
+            "1. 24/7 Live Deal Alerts straight to desktop & phone\n"
+            "2. One-Click Copy & Go directly into submission forms\n"
+            "3. Fast Built-In Tracking with zero messy browser tabs\n\n"
+            f"1-click pitching. Zero admin chaos: {DOMAIN}"
+        ),
+        "x_hashtags": "#UGC #UGCCreator #BrandDeals",
+        "youtube_hashtags": "#UGCCreator #BrandDeals #UGCWork #CreatorTools #ContentCreation",
     },
 ]
 
