@@ -90,6 +90,19 @@ UGC_ROTATOR_ITEMS = [
         "youtube_hashtags": "#UGCCreator #UGCWork #PaidCollabs #BrandDeals #ContentCreator",
     },
     {
+        "id": "MOTION-09",
+        "format": "Animated Motion Reel",
+        "angle": "No Followers Needed to Get Paid",
+        "board": "UGC Creator Boom Motion Board",
+        "caption": (
+            "No followers needed to get paid as a UGC creator. The global UGC market is growing from "
+            "$11.69B to $122.37B by 2035—and brands pay everyday creators for authentic product videos.\n\n"
+            f"Own UGC Command Center Software forever ($599 once, $0/month, free updates): {DOMAIN}"
+        ),
+        "x_hashtags": "#UGC #UGCCreator #BrandDeals",
+        "youtube_hashtags": "#UGCCreator #BrandDeals #CreatorEconomy #UGCJobs #ContentCreation",
+    },
+    {
         "id": "MOTION-02",
         "format": "Animated Motion Reel",
         "angle": "3 UGC Contract Red Flags + Offline Scanner",
@@ -202,6 +215,20 @@ UGC_ROTATOR_ITEMS = [
         ),
         "x_hashtags": "#UGCWork #PaidCollabs #UGCPortfolio",
         "youtube_hashtags": "#UGCWork #UGCCreator #CreatorTools #ContentCreator #PaidCollabs",
+    },
+    {
+        "id": "MOTION-10",
+        "format": "Animated Motion Reel",
+        "angle": "1-Click Pitching — 15X Faster",
+        "board": "Features Board",
+        "caption": (
+            "No cloud uploads. Just Ctrl+V and submit.\n\n"
+            "UGC Command Center Software packs 34 pre-loaded platforms & pay ranges, 1-click Bio + Portfolio "
+            "clipboard auto-copy, and local video pitching on Windows.\n\n"
+            f"$599 once. $0/month. Free lifetime updates: {DOMAIN}"
+        ),
+        "x_hashtags": "#UGC #UGCCreator #BrandDeals",
+        "youtube_hashtags": "#UGCCreator #BrandDeals #UGCTips #CreatorTools #ContentCreation",
     },
     {
         "id": "FULL-08",
@@ -317,6 +344,21 @@ UGC_ROTATOR_ITEMS = [
         "youtube_hashtags": "#CreatorTools #CreatorEconomy #UGCCreator #UGCTips #BrandDeals",
     },
     {
+        "id": "MOTION-11",
+        "format": "Animated Motion Reel",
+        "angle": "Free Included Bonus — Contract & Invoice Vault",
+        "board": "Bonus Contract Vault Board",
+        "caption": (
+            "Included FREE with UGC Command Center Software ($0/month forever vs. $14–$29/mo tools):\n"
+            "• Creator Contract Builder\n"
+            "• Offline Red-Flag Scanner\n"
+            "• PDF Invoice Generator & Google Calendar Sync\n\n"
+            f"Protect every brand deal you land: {DOMAIN}"
+        ),
+        "x_hashtags": "#UGC #UGCCreator #CreatorTools",
+        "youtube_hashtags": "#UGCCreator #CreatorTools #BrandDeals #PaidCollabs #UGCTips",
+    },
+    {
         "id": "SHORT-05",
         "format": "Short One-Liner",
         "angle": "Active Engine vs Passive Tracker",
@@ -387,6 +429,20 @@ UGC_ROTATOR_ITEMS = [
         ),
         "x_hashtags": "#CreatorEconomy #UGCTips #CreatorTools",
         "youtube_hashtags": "#UGCCreator #CreatorEconomy #UGCWork #BrandDeals #ContentCreation",
+    },
+    {
+        "id": "MOTION-12",
+        "format": "Animated Motion Reel",
+        "angle": "Set It Up Once, Pitch Forever",
+        "board": "Main Launch Flyer Board",
+        "caption": (
+            "Set it up once. Pitch forever.\n\n"
+            "UGC Command Center Software includes 1-click CSV export for Excel & QuickBooks, complete "
+            "EN & ES PDF User Manuals, and our 60-Day Platform Maintenance Guarantee.\n\n"
+            f"$599 once. $0/month. Free lifetime updates: {DOMAIN}"
+        ),
+        "x_hashtags": "#UGC #UGCCreator #BrandDeals",
+        "youtube_hashtags": "#UGCCreator #BrandDeals #CreatorTools #UGCWork #ContentCreation",
     },
     {
         "id": "MOTION-07",
