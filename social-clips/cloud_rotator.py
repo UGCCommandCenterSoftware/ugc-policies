@@ -510,6 +510,20 @@ UGC_ROTATOR_ITEMS = [
         "x_hashtags": "#UGC #UGCCreator #BrandDeals",
         "youtube_hashtags": "#UGCCreator #BrandDeals #UGCWork #CreatorTools #ContentCreation",
     },
+    {
+        "id": "MOTION-13",
+        "format": "Animated Motion Reel",
+        "angle": "Global UGC — Bilingual English & Spanish in 1 Click",
+        "board": "Global Bilingual Board",
+        "caption": (
+            "Switch English & Spanish in 1 click—built for global UGC creators.\n\n"
+            "Pitch international brands paying USD rates, manage EN/ES deliverables & manuals, "
+            "and access UGC Command Center Software from your phone via Chrome Remote Desktop (free).\n\n"
+            f"$599 once. $0/month. Own it forever: {DOMAIN}"
+        ),
+        "x_hashtags": "#UGC #UGCCreator #BilingualCreator",
+        "youtube_hashtags": "#UGCCreator #BrandDeals #CreatorEconomy #UGCJobs #ContentCreation",
+    },
 ]
 
 
