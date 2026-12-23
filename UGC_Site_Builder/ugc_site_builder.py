@@ -355,14 +355,22 @@ h1{font-size:32px;line-height:1.25;margin:6px 0 6px;color:#0b0f19}h2{font-size:2
 a{color:#0369a1}ul,ol{padding-left:26px}li{margin:6px 0}.card{display:block;border:1px solid #cbd5e1;border-radius:10px;padding:14px 18px;margin:14px 0;text-decoration:none;color:#1e293b;background:#f8fafc}
 .card:hover{border-color:#0ea5e9}.card strong{display:block;font-size:20px;color:#0369a1}.about{margin-top:34px;padding:14px 18px;background:#eff6ff;border-radius:8px;font-size:16px}
 footer{max-width:860px;margin:0 auto;padding:20px;color:#64748b;font-size:15px;text-align:center}
+.social-banner{margin:28px 0 0;padding:22px 18px;background:#0b0f19;border:1px solid #1e293b;border-radius:12px;text-align:center;color:#f8fafc}
+.social-banner-title{margin:0 0 6px;font-size:20px;font-weight:700;color:#fff}
+.social-banner-sub{margin:0 0 16px;font-size:15px;color:#cbd5e1}
+.social-links{display:flex;flex-wrap:wrap;gap:10px;justify-content:center}
+.social-pill{display:inline-flex;align-items:center;gap:8px;padding:10px 16px;border-radius:999px;background:#1e293b;border:1px solid #334155;color:#f8fafc;text-decoration:none;font-size:15px;font-weight:600;transition:background .15s ease,border-color .15s ease,transform .15s ease}
+.social-pill:hover,.social-pill:focus{background:#0ea5e9;border-color:#38bdf8;color:#0b0f19;transform:translateY(-1px);text-decoration:none}
+.social-pill svg{width:18px;height:18px;flex-shrink:0;fill:currentColor}
 @media(max-width:600px){body{font-size:17px}h1{font-size:26px}.bar nav{margin-left:0}.bar a.brand img{height:auto;max-height:115px}}
 """
 
 def nav_html():
-    # Same menu as the main site: Home / Specifications / Guides / Privacy / Terms / Support
+    # Same menu as the main site: Home / Specifications / About / Guides / Privacy / Terms / Support
     return "".join([
         f'<a href="{SITE_ROOT}/index.html">Home</a>',
         f'<a href="{SITE_ROOT}/specifications.html">Specifications</a>',
+        f'<a href="{SITE_ROOT}/about.html">About</a>',
         '<a href="index.html">Guides</a>',
         f'<a href="{SITE_ROOT}/privacy.html">Privacy</a>',
         f'<a href="{SITE_ROOT}/terms.html">Terms</a>',
@@ -373,6 +381,20 @@ BUY_BOX = f"""<div class="buy-box"><p><strong>Watch the {SITE_NAME} Walkthrough<
 <div class="video-wrap"><iframe src="https://www.youtube.com/embed/8f1QHUewA4c" title="{SITE_NAME} Walkthrough" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen loading="lazy"></iframe></div>
 <p><strong>Get {SITE_NAME}</strong></p>
 <div class="buy-buttons"><a class="btn btn-etsy js-etsy" href="https://benroyalsoftware.etsy.com" target="_blank" rel="noopener">Order on Etsy</a><button type="button" class="btn btn-ms js-ms-store">Microsoft Store &ndash; Coming Soon</button></div></div>"""
+
+SOCIAL_BANNER = f"""<section class="social-banner" aria-label="Follow {SITE_NAME} on social media">
+<p class="social-banner-title">Follow {SITE_NAME}</p>
+<p class="social-banner-sub">Daily UGC creator tips, workflow demos, and platform updates across our official channels.</p>
+<div class="social-links">
+<a class="social-pill" href="https://youtube.com/@ugccommandcentersoftware" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.6 12 3.6 12 3.6s-7.5 0-9.4.5A3 3 0 0 0 .5 6.2 31 31 0 0 0 0 12a31 31 0 0 0 .5 5.8 3 3 0 0 0 2.1 2.1c1.9.5 9.4.5 9.4.5s7.5 0 9.4-.5a3 3 0 0 0 2.1-2.1A31 31 0 0 0 24 12a31 31 0 0 0-.5-5.8zM9.6 15.6V8.4l6.2 3.6-6.2 3.6z"/></svg><span>YouTube</span></a>
+<a class="social-pill" href="https://www.instagram.com/ugccommandcentersoftware/reels/" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.2c3.2 0 3.6 0 4.8.1 1.2.1 1.8.2 2.2.4.6.2 1 .5 1.4.9.4.4.7.8.9 1.4.2.4.4 1.1.4 2.2.1 1.3.1 1.6.1 4.8s0 3.6-.1 4.8c-.1 1.2-.2 1.8-.4 2.2-.2.6-.5 1-.9 1.4-.4.4-.8.7-1.4.9-.4.2-1.1.4-2.2.4-1.3.1-1.6.1-4.8.1s-3.6 0-4.8-.1c-1.2-.1-1.8-.2-2.2-.4-.6-.2-1-.5-1.4-.9-.4-.4-.7-.8-.9-1.4-.2-.4-.4-1.1-.4-2.2-.1-1.3-.1-1.6-.1-4.8s0-3.6.1-4.8c.1-1.2.2-1.8.4-2.2.2-.6.5-1 .9-1.4.4-.4.8-.7 1.4-.9.4-.2 1.1-.4 2.2-.4 1.2-.1 1.6-.1 4.8-.1zm0-2.2C8.7 0 8.3 0 7.1.1 5.8.1 4.9.3 4.1.6c-.8.3-1.5.7-2.2 1.4C1.2 2.6.8 3.3.5 4.1.2 4.9.1 5.8.1 7.1 0 8.3 0 8.7 0 12s0 3.7.1 4.9c.1 1.3.2 2.2.5 2.9.3.8.7 1.5 1.4 2.2.7.7 1.3 1.1 2.2 1.4.8.3 1.7.5 2.9.5 1.2.1 1.6.1 4.9.1s3.7 0 4.9-.1c1.3-.1 2.2-.2 2.9-.5.8-.3 1.5-.7 2.2-1.4.7-.7 1.1-1.3 1.4-2.2.3-.8.5-1.7.5-2.9.1-1.2.1-1.6.1-4.9s0-3.7-.1-4.9c-.1-1.3-.2-2.2-.5-2.9-.3-.8-.7-1.5-1.4-2.2-.7-.7-1.3-1.1-2.2-1.4-.8-.3-1.7-.5-2.9-.5C15.7 0 15.3 0 12 0zm0 5.8a6.2 6.2 0 1 0 0 12.4 6.2 6.2 0 0 0 0-12.4zm0 10.2a4 4 0 1 1 0-8 4 4 0 0 1 0 8zm6.4-11.8a1.4 1.4 0 1 0 0 2.9 1.4 1.4 0 0 0 0-2.9z"/></svg><span>Instagram</span></a>
+<a class="social-pill" href="https://www.facebook.com/profile.php?id=61597422517642" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M24 12.07C24 5.41 18.63 0 12 0S0 5.4 0 12.07C0 18.1 4.39 23.09 10.13 24v-8.44H7.08v-3.49h3.04V9.41c0-3.02 1.8-4.7 4.54-4.7 1.31 0 2.68.24 2.68.24v2.97h-1.5c-1.5 0-1.96.93-1.96 1.89v2.26h3.32l-.53 3.5h-2.8V24C19.62 23.1 24 18.1 24 12.07z"/></svg><span>Facebook</span></a>
+<a class="social-pill" href="https://www.tiktok.com/@benroyalsoftware" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19.6 6.7a4.8 4.8 0 0 1-3.8-4.2V2h-3.4v13.7a2.9 2.9 0 0 1-2.9 2.5 2.9 2.9 0 0 1-2.9-2.9 2.9 2.9 0 0 1 3.7-2.8V9a6.3 6.3 0 0 0-7.1 6.3A6.3 6.3 0 0 0 9.5 21.6a6.3 6.3 0 0 0 6.3-6.3V8.6a8.2 8.2 0 0 0 4.8 1.5V6.7h-1z"/></svg><span>TikTok</span></a>
+<a class="social-pill" href="https://www.pinterest.com/benroyalsoftware/" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 0a12 12 0 0 0-4.4 23.2c-.1-1-.2-2.4 0-3.4l1.4-6s-.4-.7-.4-1.8c0-1.7 1-2.9 2.2-2.9 1 0 1.5.8 1.5 1.7 0 1-.7 2.6-1 4-.3 1.2.6 2.2 1.8 2.2 2.1 0 3.7-2.2 3.7-5.5 0-2.9-2.1-4.9-5-4.9-3.4 0-5.4 2.5-5.4 5.2 0 1 .4 2.1.9 2.7.1.1.1.2.1.3l-.3 1.3c-.1.2-.2.3-.4.2-1.5-.7-2.4-2.9-2.4-4.7 0-3.8 2.8-7.3 8-7.3 4.2 0 7.4 3 7.4 6.9 0 4.2-2.6 7.5-6.2 7.5-1.2 0-2.4-.6-2.8-1.4l-.7 2.9c-.3 1-1 2.4-1.5 3.2A12 12 0 1 0 12 0z"/></svg><span>Pinterest</span></a>
+<a class="social-pill" href="https://www.threads.com/@ugccommandcentersoftware" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M16.9 11.2c-.1-.1-.2-.1-.3-.2-.3-2.5-1.8-4.1-4.3-4.1-1.6 0-3 .7-3.8 2l1.6 1.1c.6-.9 1.4-1.3 2.3-1.3 1.3 0 2.1.6 2.3 1.8-.8-.1-1.7-.2-2.5-.1-2.5.2-4.1 1.6-4 3.6.1 1.1.6 2 1.5 2.6.8.5 1.8.8 2.9.7 1.4-.1 2.5-.6 3.3-1.6.6-.7.9-1.7 1-2.9.6.4 1.1.9 1.3 1.5.4 1 .4 2.6-.7 3.7-1.1 1.1-2.5 1.6-4.5 1.6-2.3 0-4-.7-5.1-2.1C7.1 16.1 6.5 14.3 6.5 12s.6-4.1 1.7-5.4c1.1-1.4 2.8-2.1 5.1-2.1 2.3 0 4 .7 5.2 2.2.6.7 1 1.6 1.3 2.6l1.9-.5c-.4-1.3-.9-2.5-1.7-3.4-1.6-1.9-3.9-2.9-6.7-2.9-2.8 0-5.1 1-6.7 2.9C5 7.2 4.3 9.4 4.3 12s.8 4.8 2.3 6.6c1.6 1.9 3.9 2.9 6.7 2.9 2.5 0 4.5-.7 6-2.2 1.9-1.9 1.8-4.4 1.2-5.9-.5-1.1-1.5-2-2.7-2.4l-.9.2zm-4.1 4.4c-1.2.1-2.4-.5-2.5-1.4-.1-.9.8-1.6 2.2-1.7.7 0 1.3 0 2 .1-.2 1.9-1 2.9-1.7 3z"/></svg><span>Threads</span></a>
+<a class="social-pill" href="https://benroyalsoftware.etsy.com" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18 6h-2c0-2.2-1.8-4-4-4S8 3.8 8 6H6a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2zm-6-2c1.1 0 2 .9 2 2h-4c0-1.1.9-2 2-2zm6 16H6V8h2v2a1 1 0 1 0 2 0V8h4v2a1 1 0 1 0 2 0V8h2v12z"/></svg><span>Etsy Store</span></a>
+</div>
+</section>"""
 
 def page(title, description, canonical, body, extra_head="", buy_box=BUY_BOX):
     return f"""<!DOCTYPE html>
@@ -391,8 +413,8 @@ def page(title, description, canonical, body, extra_head="", buy_box=BUY_BOX):
 <meta property="og:type" content="article">
 <meta property="og:url" content="{canonical}">
 {extra_head}<style>{CSS}</style>
-<link rel="stylesheet" href="{SITE_ROOT}/site.css?v=4">
-<script src="{SITE_ROOT}/site.js?v=5" defer></script>
+<link rel="stylesheet" href="{SITE_ROOT}/site.css?v=5">
+<script src="{SITE_ROOT}/site.js?v=7" defer></script>
 </head>
 <body>
 <header><div class="bar"><a class="brand" href="{SITE_ROOT}/index.html" aria-label="{SITE_NAME} home"><img src="{LOGO_FILE}" alt="{SITE_NAME} logo" width="272" height="85"></a><nav>{nav_html()}</nav></div></header>
@@ -400,6 +422,7 @@ def page(title, description, canonical, body, extra_head="", buy_box=BUY_BOX):
 <p class="back-home"><a href="{SITE_ROOT}/index.html">&larr; Back to Home</a></p>
 {body}
 {buy_box}
+{SOCIAL_BANNER}
 <p class="back-home bottom"><a href="{SITE_ROOT}/index.html">&larr; Back to Home</a></p>
 </main>
 <footer>&copy; 2026 {AUTHOR}. All rights reserved.<br>{SITE_NAME} &middot; <a href="mailto:{SUPPORT_EMAIL}">{SUPPORT_EMAIL}</a></footer>
