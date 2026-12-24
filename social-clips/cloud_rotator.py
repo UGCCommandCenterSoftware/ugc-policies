@@ -524,6 +524,22 @@ UGC_ROTATOR_ITEMS = [
         "x_hashtags": "#UGC #UGCCreator #BilingualCreator",
         "youtube_hashtags": "#UGCCreator #BrandDeals #CreatorEconomy #UGCJobs #ContentCreation",
     },
+    {
+        "id": "MOTION-14",
+        "format": "Animated Motion Reel",
+        "angle": "5-Step UGC Creator Workflow (Alerts to Paid Invoice)",
+        "board": "5-Step Overview Slides Board",
+        "caption": (
+            "Stop pitching UGC tabs by hand. Here's the complete 5-step workflow inside UGC Command Center Software:\n"
+            "1. 24/7 Live Brand Alerts (Windows, Telegram & Gmail)\n"
+            "2. Pitch 15X Faster with 1-click bio copy & local video organizer\n"
+            "3. Offline Contract Builder, Red-Flag Scanner, PDF Invoices & Google Calendar sync\n"
+            "4. Free mobile access from your phone via Chrome Remote Desktop\n\n"
+            f"$599 once. $0/month forever: {DOMAIN}"
+        ),
+        "x_hashtags": "#UGC #UGCCreator #BrandDeals",
+        "youtube_hashtags": "#UGCCreator #BrandDeals #CreatorTools #UGCWorkflow #ContentCreation",
+    },
 ]
 
 
