@@ -414,7 +414,7 @@ def page(title, description, canonical, body, extra_head="", buy_box=BUY_BOX):
 <meta property="og:url" content="{canonical}">
 {extra_head}<style>{CSS}</style>
 <link rel="stylesheet" href="{SITE_ROOT}/site.css?v=5">
-<script src="{SITE_ROOT}/site.js?v=7" defer></script>
+<script src="{SITE_ROOT}/site.js?v=8" defer></script>
 </head>
 <body>
 <header><div class="bar"><a class="brand" href="{SITE_ROOT}/index.html" aria-label="{SITE_NAME} home"><img src="{LOGO_FILE}" alt="{SITE_NAME} logo" width="272" height="85"></a><nav>{nav_html()}</nav></div></header>

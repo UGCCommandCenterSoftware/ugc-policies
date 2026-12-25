@@ -18,6 +18,17 @@ var ETSY_URL = "https://benroyalsoftware.etsy.com";
     document.head.appendChild(gaScript);
   }
 
+  function trackEvent(name, params) {
+    if (typeof window.gtag !== "function") return;
+    var payload = { transport_type: "beacon", page_path: window.location.pathname };
+    if (params) {
+      for (var k in params) {
+        if (Object.prototype.hasOwnProperty.call(params, k)) payload[k] = params[k];
+      }
+    }
+    window.gtag("event", name, payload);
+  }
+
   function ready(fn) {
     if (document.readyState !== "loading") fn();
     else document.addEventListener("DOMContentLoaded", fn);
@@ -34,7 +45,7 @@ var ETSY_URL = "https://benroyalsoftware.etsy.com";
       dlg.setAttribute("aria-labelledby", "ms-modal-title");
       dlg.innerHTML =
         '<h2 id="ms-modal-title">Coming Soon to Microsoft Store</h2>' +
-        "<p>The UGC Command Center is still pending approval on the Microsoft Store. It's coming soon! " +
+        "<p>UGC Command Center Software is still pending approval on the Microsoft Store. It's coming soon! " +
         "You can order it right now on Etsy and get started today.</p>" +
         '<div class="ms-modal-actions">' +
         '<a class="btn btn-etsy js-etsy" target="_blank" rel="noopener">Order on Etsy Now</a>' +
@@ -48,9 +59,10 @@ var ETSY_URL = "https://benroyalsoftware.etsy.com";
     }
 
     function openDialog() {
+      trackEvent("ms_store_interest", { button_location: "page_cta" });
       if (!dlg) buildDialog();
       if (typeof dlg.showModal === "function") dlg.showModal();
-      else window.alert("Coming Soon to Microsoft Store\n\nThe UGC Command Center is still pending approval on the Microsoft Store. It's coming soon! You can order it right now on Etsy and get started today.");
+      else window.alert("Coming Soon to Microsoft Store\n\nUGC Command Center Software is still pending approval on the Microsoft Store. It's coming soon! You can order it right now on Etsy and get started today.");
     }
 
     var msButtons = document.querySelectorAll(".js-ms-store");
@@ -88,6 +100,49 @@ var ETSY_URL = "https://benroyalsoftware.etsy.com";
     for (var k = 0; k < recLinks.length; k++) {
       recLinks[k].addEventListener("click", function (e) { e.preventDefault(); openRecoveryDialog(); });
     }
+
+    // GA4 custom conversion & engagement events (delegated so modal buttons are tracked too)
+    document.addEventListener("click", function (e) {
+      var target = e.target;
+      if (!target || !target.closest) return;
+
+      var recBtn = target.closest(".js-license-recovery");
+      if (recBtn) {
+        trackEvent("verification_link_click", { resource: "license_recovery" });
+        return;
+      }
+
+      var link = target.closest("a[href]");
+      if (!link) return;
+
+      var rawHref = link.getAttribute("href") || "";
+      var href = link.href || rawHref;
+      var text = (link.textContent || "").replace(/\s+/g, " ").trim().slice(0, 80);
+      var isSocialPill = !!link.closest(".social-pill");
+      var insideModal = !!link.closest("dialog.ms-modal");
+
+      if (isSocialPill) {
+        trackEvent("social_link_click", { platform: text, link_url: href });
+      }
+
+      if (link.classList.contains("js-etsy") || href.indexOf("etsy.com") !== -1) {
+        trackEvent("etsy_buy_click", {
+          button_text: text,
+          button_location: insideModal ? "ms_store_modal" : (isSocialPill ? "social_banner" : "page_cta"),
+          link_url: href
+        });
+      }
+
+      if (rawHref.indexOf("specifications.html") !== -1 || rawHref.indexOf("#quick-overview") !== -1) {
+        trackEvent("specs_page_click", { target: rawHref, button_text: text });
+      }
+
+      if (href.indexOf("coursera.org") !== -1) {
+        trackEvent("verification_link_click", { resource: "coursera", link_url: href });
+      } else if (href.indexOf("virustotal.com") !== -1) {
+        trackEvent("verification_link_click", { resource: "virustotal", link_url: href });
+      }
+    });
 
     // Maximum Shield: block right-click, image/video drag, copy/cut, and save/source shortcuts outside form inputs
     (function initCopyShield() {
