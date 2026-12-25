@@ -540,6 +540,81 @@ UGC_ROTATOR_ITEMS = [
         "x_hashtags": "#UGC #UGCCreator #BrandDeals",
         "youtube_hashtags": "#UGCCreator #BrandDeals #CreatorTools #UGCWorkflow #ContentCreation",
     },
+    {
+        "id": "VIRAL-01",
+        "format": "Faceless Viral Hook",
+        "angle": "POV: Stop Refreshing 20 UGC Tabs (24/7 Alerts)",
+        "board": "Viral Hook Reels Board",
+        "caption": (
+            "POV: You stopped refreshing 20 UGC tabs every morning and set up 24/7 brand deal alerts instead.\n\n"
+            "Most UGC creators don't lose deals because their videos are bad—they lose them because they saw the casting call 3 hours too late.\n\n"
+            "UGC Command Center Software (Windows 10/11) loads 34 vetted platforms, 24/7 Gmail & Telegram phone alerts, local video organizing, and free phone access via Chrome Remote Desktop. $599 once, $0/month forever.\n\n"
+            f'Comment "UGC" or check full specs: {DOMAIN}'
+        ),
+        "x_hashtags": "#UGC #UGCCreator #BrandDeals",
+        "youtube_hashtags": "#UGCCreator #BrandDeals #UGCJobs #CreatorEconomy #ContentCreation",
+    },
+    {
+        "id": "VIRAL-02",
+        "format": "Faceless Viral Hook",
+        "angle": "Still Copy-Pasting Into 20 Tabs? (1-Click Speed)",
+        "board": "Viral Hook Reels Board",
+        "caption": (
+            "If you're still copy-pasting your UGC pitch into 20 different tabs every morning, we need to talk.\n\n"
+            "Inside UGC Command Center Software (Windows 10/11):\n"
+            "• 34 vetted UGC platforms pre-loaded with pay ranges\n"
+            "• Bio + portfolio auto-copied in 1 click (just press Ctrl+V)\n"
+            "• Zero ban-risky bots & free lifetime updates\n\n"
+            f'Comment "SPEED" or visit: {DOMAIN}'
+        ),
+        "x_hashtags": "#UGCTips #UGCCreator #CreatorTools",
+        "youtube_hashtags": "#UGCCreator #UGCTips #CreatorTools #BrandDeals #UGCWork",
+    },
+    {
+        "id": "VIRAL-03",
+        "format": "Faceless Viral Hook",
+        "angle": "Unpopular Opinion: Stop Paying $29/Mo For Contracts",
+        "board": "Viral Hook Reels Board",
+        "caption": (
+            "Unpopular opinion: UGC creators shouldn't pay $29/month forever just to write a contract and send an invoice.\n\n"
+            "Every license of UGC Command Center Software includes the FREE offline Bonus Vault ($0/month forever):\n"
+            "• English & Spanish Contract Builder\n"
+            "• Offline Red-Flag Clause Scanner\n"
+            "• Brand PDF Invoice Generator + Google Calendar sync\n\n"
+            f'Comment "VAULT" or compare specs: {DOMAIN}'
+        ),
+        "x_hashtags": "#UGC #UGCCreator #CreatorEconomy",
+        "youtube_hashtags": "#UGCCreator #CreatorEconomy #CreatorTools #BrandDeals #UGCTips",
+    },
+    {
+        "id": "VIRAL-04",
+        "format": "Faceless Viral Hook",
+        "angle": "Save-Bait: 3 UGC Contract Traps Before You Sign",
+        "board": "Viral Hook Reels Board",
+        "caption": (
+            "Save this before you sign your next UGC brand deal — watch for these 3 contract traps:\n"
+            "1. 'In perpetuity' usage rights with $0 ongoing fee\n"
+            "2. AI voice & likeness cloning buried in fine print\n"
+            "3. Slow Net-60 or Net-90 payment terms\n\n"
+            "Catch all 3 offline in seconds with the FREE Bonus Vault inside UGC Command Center Software (0/70 clean on VirusTotal, owned by Google).\n\n"
+            f'Comment "SAFE" or visit: {DOMAIN}'
+        ),
+        "x_hashtags": "#UGCTips #UGCCreator #BrandDeals",
+        "youtube_hashtags": "#UGCCreator #UGCTips #BrandDeals #PaidCollabs #CreatorTools",
+    },
+    {
+        "id": "VIRAL-05",
+        "format": "Faceless Viral Hook",
+        "angle": "Bilingual EN/ES + Mini UGC Agency Advantage",
+        "board": "Viral Hook Reels Board",
+        "caption": (
+            "Most UGC creators fight over the exact same English briefs—while bilingual English/Spanish & agency deals are wide open.\n\n"
+            "UGC Command Center Software (Windows 10/11) lets you switch English & Spanish in 1 click (software, contracts & invoices)—and gives you full freedom to run solo or run your own mini UGC agency from one hub.\n\n"
+            f'Comment "AGENCY" or see full specs: {DOMAIN}'
+        ),
+        "x_hashtags": "#UGC #BilingualCreator #UGCCreator",
+        "youtube_hashtags": "#UGCCreator #BilingualCreator #BrandDeals #CreatorEconomy #UGCJobs",
+    },
 ]
 
 
@@ -568,7 +643,8 @@ def select_item(override_post_id: str = "", now_utc: datetime | None = None, sch
             days_since_epoch -= 1
     else:
         slot = 0 if hour < 8 else (1 if hour < 17 else 2)
-    idx = (days_since_epoch * 3 + slot) % len(UGC_ROTATOR_ITEMS)
+    ROTATOR_OFFSET = 36  # Calibrated so 2026-12-25 20:17 UTC stays on MOTION-14, then plays VIRAL-01..05 next.
+    idx = (days_since_epoch * 3 + slot + ROTATOR_OFFSET) % len(UGC_ROTATOR_ITEMS)
     return UGC_ROTATOR_ITEMS[idx]
 
 
