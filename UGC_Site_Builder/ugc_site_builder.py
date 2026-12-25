@@ -59,7 +59,7 @@ KEYWORDS = ("UGC, UGC creator, UGC Command Center Software, how to make money wi
             "how to get paid upfront for ugc content, software tools to manage ugc brand deals")
 
 # Search-optimized <title> and meta description for the guides index page.
-INDEX_SEO_TITLE = "UGC Creator Guides: How to Make Money with UGC & Land UGC Brand Deals"
+INDEX_SEO_TITLE = "UGC Creator Guides: Make Money & Land Brand Deals | UGC Command Center Software"
 INDEX_SEO_DESCRIPTION = ("Free guides for every UGC creator: how to make money with UGC, pitch for UGC brand deals, "
                          "find the best UGC platforms to get paid, build a portfolio and stay organized.")
 
