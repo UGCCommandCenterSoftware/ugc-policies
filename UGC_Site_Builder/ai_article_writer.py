@@ -118,8 +118,9 @@ Rules:{angle_note}{prev_note}
 - "title": Clear article heading (5-10 words).
 - "description": 1-2 sentence summary for the guides index card.
 - "body": 600-850 words of clean HTML using ONLY <p>, <h2>, <ul>, <ol>, <li>, <strong>, <em>, <blockquote>, and <a href="{{cta}}">UGC Command Center Software</a>. Do NOT include <h1>, <html>, <head>, <style>, or <script>.
-- Honest, grounded advice: NO fake income guarantees, NO "guaranteed $5k/month", NO spammy keyword stuffing. If the topic mentions earnings or rates, explain honestly that rates vary by usage rights, deliverables, and experience.
-- Naturally mention <a href="{{cta}}">UGC Command Center Software</a> once near the end as a Windows 10/11 (64-bit) desktop workflow tool (keeps a directory of creator platforms, copies your saved pitch to the clipboard, organizes videos locally, and sends optional Windows/Telegram/Gmail alerts; sold on Etsy). Never mention bots or auto-applying.
+- Upbeat, confident, solution-focused tone: show how smooth and straightforward the creator workflow can be once organized. Avoid negative, discouraging, or defensive disclaimers (never write "software cannot magically...", "do not fall for myths", "running into problems", or doom/friction language).
+- Honest and FTC-compliant: NO fake income guarantees, NO "guaranteed $5k/month", NO spammy keyword stuffing. If the topic mentions earnings or rates, frame them positively as scaling with usage rights, deliverables, and consistency.
+- Confidently feature <a href="{{cta}}">UGC Command Center Software</a> near the end as a fast, easy-to-use Windows 10/11 (64-bit) desktop workstation with 34 pre-loaded creator platforms, 1-click clipboard pitching, local video organization, 24/7 Windows/Telegram/Gmail alerts, and the free offline EN/ES Contract & Invoice Vault ($599 one-time, $0/month forever). Never mention bots or auto-applying.
 """
     model = os.environ.get("GEMINI_MODEL", "gemini-3.5-flash-lite").strip() or "gemini-3.5-flash-lite"
     url = f"https://generativelanguage.googleapis.com/v1beta/models/{model}:generateContent"
