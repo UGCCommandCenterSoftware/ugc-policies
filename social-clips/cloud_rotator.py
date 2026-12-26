@@ -527,10 +527,10 @@ UGC_ROTATOR_ITEMS = [
     {
         "id": "MOTION-14",
         "format": "Animated Motion Reel",
-        "angle": "5-Step UGC Creator Workflow (Alerts to Paid Invoice)",
-        "board": "5-Step Overview Slides Board",
+        "angle": "4-Step UGC Creator Workflow (5 Overview Slides)",
+        "board": "5 Overview Slides Board",
         "caption": (
-            "Stop pitching UGC tabs by hand. Here's the complete 5-step workflow inside UGC Command Center Software:\n"
+            "Stop pitching UGC tabs by hand. Here's the complete 4-step workflow inside UGC Command Center Software:\n"
             "1. 24/7 Live Brand Alerts (Windows, Telegram & Gmail)\n"
             "2. Pitch 15X Faster with 1-click bio copy & local video organizer\n"
             "3. Offline Contract Builder, Red-Flag Scanner, PDF Invoices & Google Calendar sync\n"
