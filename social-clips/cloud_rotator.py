@@ -23,7 +23,7 @@ UGC_ROTATOR_ITEMS = [
     {
         "id": "FULL-01",
         "format": "Full Caption",
-        "angle": "Speed-to-Pitch",
+        "angle": "How to Get UGC Brand Deals Fast (24/7 Alerts Across 34 Platforms)",
         "board": "24/7 Alerts Board",
         "caption": (
             "Most UGC creators don't lose brand deals because their videos are bad—they lose them "
@@ -32,13 +32,13 @@ UGC_ROTATOR_ITEMS = [
             "Gmail & Telegram alerts, and lets you pitch 15x faster in 1 click.\n\n"
             f"Own it for life ($599 one-time, $0/month): {DOMAIN}"
         ),
-        "x_hashtags": "#UGC #UGCCreator #BrandDeals",
-        "youtube_hashtags": "#UGCCreator #BrandDeals #CreatorEconomy #ContentCreation #UGCJobs",
+        "x_hashtags": "#UGCCreator #UGCSoftware #UGCBrandDeals",
+        "youtube_hashtags": "#UGCCreator #UGCJobsRemote #UGCSoftware #UGCPlatforms #UGCPitching #UGCBrandDeals",
     },
     {
         "id": "MOTION-01",
         "format": "Animated Motion Reel",
-        "angle": "34 UGC Platforms Pre-Loaded",
+        "angle": "Best UGC Platforms to Get Paid — 34 Vetted Creator Networks",
         "board": "34 Platforms Board",
         "caption": (
             "No searching. No spreadsheet clutter. All 34 vetted creator platforms and agencies—#paid, Aspire, "
@@ -46,13 +46,13 @@ UGC_ROTATOR_ITEMS = [
             "with upfront pay ranges ($100–$1,000+) and links to tens of thousands of brands.\n\n"
             f"One-time $599 license, $0/month forever: {DOMAIN}"
         ),
-        "x_hashtags": "#UGC #UGCCreator #BrandDeals",
-        "youtube_hashtags": "#UGCCreator #BrandDeals #UGCJobs #CreatorEconomy #ContentCreation",
+        "x_hashtags": "#UGCCreator #BestUGCPlatforms #UGCSoftware",
+        "youtube_hashtags": "#UGCCreator #BestUGCPlatforms #UGCForBeginners #UGCSoftware #UGCPitching #UGCBrandDeals",
     },
     {
         "id": "FULL-02",
         "format": "Full Caption",
-        "angle": "Subscription Fatigue",
+        "angle": "Software Tools to Manage UGC Brand Deals ($0/Month Forever)",
         "board": "Price Comparison / ROI Board",
         "caption": (
             "Stop paying $14 to $100+ every single month for creator SaaS, contracts, or invoicing apps you never own.\n\n"
@@ -60,25 +60,25 @@ UGC_ROTATOR_ITEMS = [
             "AND the FREE offline Creator Contract & Invoice Vault Bonus ($0/mo forever vs. DUPAY & Bonsai).\n\n"
             f"Get lifetime access: {DOMAIN}"
         ),
-        "x_hashtags": "#CreatorEconomy #UGCTips #CreatorTools",
-        "youtube_hashtags": "#UGCCreator #CreatorEconomy #CreatorTools #UGCTips #BrandDeals",
+        "x_hashtags": "#UGCCreator #UGCSoftware #UGCContract",
+        "youtube_hashtags": "#UGCCreator #UGCForBeginners #UGCSoftware #UGCContract #UGCCreatorTools #UGCBrandDeals",
     },
     {
         "id": "BOOM-01",
         "format": "Motion Boom Clip",
-        "angle": "Capture the $71.7B UGC Boom (Blue)",
+        "angle": "How to Make Money With UGC in the $122B Creator Economy",
         "board": "UGC Creator Boom Motion Board",
         "caption": (
             "Individual creators are projected to make up $71.7B of the $122.37B UGC market by 2035 (+29.8% annual growth).\n\n"
             f"Organize your workflow and pitch 15x faster across 34 platforms with UGC Command Center Software ($599 one-time, $0/mo + FREE Contract & Invoice Vault Bonus): {DOMAIN}"
         ),
-        "x_hashtags": "#UGC #UGCCreator #BrandDeals",
-        "youtube_hashtags": "#UGCCreator #BrandDeals #CreatorEconomy #ContentCreation #UGCJobs",
+        "x_hashtags": "#UGCCreator #HowToMakeMoneyWithUGC #UGCSoftware",
+        "youtube_hashtags": "#UGCCreator #HowToMakeMoneyWithUGC #UGCForBeginners #UGCWithNoFollowers #UGCSoftware #UGCBrandDeals",
     },
     {
         "id": "FULL-03",
         "format": "Full Caption",
-        "angle": "2-4 Video ROI Math",
+        "angle": "How Much Do UGC Creators Make? 2-4 Video ROI Breakdown",
         "board": "ROI Math Board",
         "caption": (
             "At $150–$300 per UGC video, landing just 2 to 4 brand deals pays for UGC Command Center "
@@ -86,26 +86,26 @@ UGC_ROTATOR_ITEMS = [
             "Every deal after that is 100% yours—no monthly fees eating into your creator income.\n\n"
             f"See the full breakdown: {DOMAIN}"
         ),
-        "x_hashtags": "#UGCWork #PaidCollabs #UGCPortfolio",
-        "youtube_hashtags": "#UGCCreator #UGCWork #PaidCollabs #BrandDeals #ContentCreator",
+        "x_hashtags": "#UGCCreator #HowToMakeMoneyWithUGC #UGCBrandDeals",
+        "youtube_hashtags": "#UGCCreator #HowToMakeMoneyWithUGC #UGCForBeginners #UGCSoftware #UGCCreatorTools #UGCBrandDeals",
     },
     {
         "id": "MOTION-09",
         "format": "Animated Motion Reel",
-        "angle": "No Followers Needed to Get Paid",
+        "angle": "How to Get Paid for UGC Without Followers (Beginner Blueprint)",
         "board": "UGC Creator Boom Motion Board",
         "caption": (
             "No followers needed to get paid as a UGC creator. The global UGC market is growing from "
             "$11.69B to $122.37B by 2035—and brands pay everyday creators for authentic product videos.\n\n"
             f"Own UGC Command Center Software forever ($599 once, $0/month, free updates): {DOMAIN}"
         ),
-        "x_hashtags": "#UGC #UGCCreator #BrandDeals",
-        "youtube_hashtags": "#UGCCreator #BrandDeals #CreatorEconomy #UGCJobs #ContentCreation",
+        "x_hashtags": "#UGCCreator #HowToStartUGC #UGCWithNoFollowers",
+        "youtube_hashtags": "#UGCCreator #HowToStartUGC #UGCForBeginners #UGCWithNoFollowers #UGCSideHustle #UGCBrandDeals",
     },
     {
         "id": "MOTION-02",
         "format": "Animated Motion Reel",
-        "angle": "3 UGC Contract Red Flags + Offline Scanner",
+        "angle": "UGC Contract Template & 3 Usage Rights Traps to Check First",
         "board": "Bonus Contract Vault Board",
         "caption": (
             "Before signing your next brand deal, watch for these 3 UGC contract traps:\n"
@@ -115,13 +115,13 @@ UGC_ROTATOR_ITEMS = [
             "UGC Command Center Software includes a FREE offline Red-Flag Contract Scanner & Contract Builder (EN & ES):\n"
             f"{DOMAIN}"
         ),
-        "x_hashtags": "#UGCTips #UGCCreator #BrandDeals",
-        "youtube_hashtags": "#UGCCreator #UGCTips #BrandDeals #CreatorTools #ContentCreation",
+        "x_hashtags": "#UGCCreator #UGCContract #UGCCreatorTools",
+        "youtube_hashtags": "#UGCCreator #UGCForBeginners #UGCSoftware #UGCContract #UGCCreatorTools #UGCBrandDeals",
     },
     {
         "id": "FULL-04",
         "format": "Full Caption",
-        "angle": "34 Platforms in One Place",
+        "angle": "Highest Paying UGC Platforms — 34 Creator Networks in One App",
         "board": "34 Platforms Board",
         "caption": (
             "Tired of refreshing 15 tabs every morning just to hunt for UGC gigs?\n\n"
@@ -129,25 +129,25 @@ UGC_ROTATOR_ITEMS = [
             "reaching tens of thousands of active brands—from one 64-bit Windows command center.\n\n"
             f"One-time $599 license. No recurring bills: {DOMAIN}"
         ),
-        "x_hashtags": "#BrandDeals #UGCOpportunities #ContentCreator",
-        "youtube_hashtags": "#UGCOpportunities #BrandDeals #UGCCreator #UGCJobs #CreatorEconomy",
+        "x_hashtags": "#UGCCreator #BestUGCPlatforms #UGCSoftware",
+        "youtube_hashtags": "#UGCCreator #BestUGCPlatforms #UGCJobsRemote #UGCSoftware #UGCPitching #UGCBrandDeals",
     },
     {
         "id": "BOOM-02",
         "format": "Motion Boom Clip",
-        "angle": "Unified Multi-Network Pipeline (Red)",
+        "angle": "Best Apps to Find UGC Brand Deals Without 20 Browser Tabs",
         "board": "UGC Creator Boom Motion Board",
         "caption": (
             "Stop juggling scattered spreadsheets and browser tabs. Connect to 34 vetted creator networks in one Windows workstation.\n\n"
             f"Pitch 15x faster with UGC Command Center Software ($599 once, $0/mo + FREE Bonus Contract & Invoice Vault): {DOMAIN}"
         ),
-        "x_hashtags": "#UGCCreator #BrandDeals #CreatorTools",
-        "youtube_hashtags": "#UGCCreator #BrandDeals #UGCWork #CreatorTools #CreatorEconomy",
+        "x_hashtags": "#UGCCreator #BestUGCPlatforms #UGCSoftware",
+        "youtube_hashtags": "#UGCCreator #BestUGCPlatforms #UGCForBeginners #UGCSoftware #UGCPitching #UGCBrandDeals",
     },
     {
         "id": "FULL-05",
         "format": "Full Caption",
-        "angle": "Instant Gmail & Telegram Alerts",
+        "angle": "UGC Jobs Remote — Instant 24/7 Gmail & Telegram Deal Alerts",
         "board": "24/7 Alerts Board",
         "caption": (
             "Brands pick from the first wave of pitches. If you're checking your inbox manually, you're "
@@ -156,13 +156,13 @@ UGC_ROTATOR_ITEMS = [
             "clipboard pitching so you respond before the crowd.\n\n"
             f"Check it out: {DOMAIN}"
         ),
-        "x_hashtags": "#UGC #UGCCreator #UGCCommunity",
-        "youtube_hashtags": "#UGCCreator #UGCCommunity #BrandDeals #UGCTips #ContentCreation",
+        "x_hashtags": "#UGCCreator #UGCJobsRemote #UGCSoftware",
+        "youtube_hashtags": "#UGCCreator #UGCJobsRemote #UGCForBeginners #UGCSoftware #UGCPitching #UGCBrandDeals",
     },
     {
         "id": "MOTION-03",
         "format": "Animated Motion Reel",
-        "angle": "How to Pitch UGC Brands (3 Steps)",
+        "angle": "How to Pitch Brands for UGC (3-Step Pitching Framework)",
         "board": "Pitching Tips Board",
         "caption": (
             "3 steps to get your UGC pitch noticed today:\n"
@@ -172,13 +172,13 @@ UGC_ROTATOR_ITEMS = [
             "UGC Command Center Software delivers 24/7 brand alerts and 1-click clipboard pitching so you beat the crowd:\n"
             f"{DOMAIN}"
         ),
-        "x_hashtags": "#UGCTips #BrandDeals #UGCCreator",
-        "youtube_hashtags": "#UGCCreator #UGCTips #BrandDeals #UGCWork #CreatorEconomy",
+        "x_hashtags": "#UGCCreator #UGCPitching #UGCForBeginners",
+        "youtube_hashtags": "#UGCCreator #HowToStartUGC #UGCForBeginners #UGCSoftware #UGCPitching #UGCBrandDeals",
     },
     {
         "id": "FULL-06",
         "format": "Full Caption",
-        "angle": "Upgrade Over Free Trackers",
+        "angle": "UGC Creator Workflow Tools & Management (Active Deal Engine)",
         "board": "Workflow / Compatibility Board",
         "caption": (
             "Free mobile trackers and web notes only organize deals you already found yourself.\n\n"
@@ -187,25 +187,25 @@ UGC_ROTATOR_ITEMS = [
             "spreadsheets, QuickBooks, or mobile tracker.\n\n"
             f"Learn more: {DOMAIN}"
         ),
-        "x_hashtags": "#CreatorEconomy #UGCTips #CreatorTools",
-        "youtube_hashtags": "#CreatorTools #UGCCreator #CreatorEconomy #BrandDeals #UGCWork",
+        "x_hashtags": "#UGCCreator #UGCSoftware #UGCCreatorTools",
+        "youtube_hashtags": "#UGCCreator #UGCForBeginners #UGCSoftware #UGCCreatorTools #BestUGCPlatforms #UGCBrandDeals",
     },
     {
         "id": "BOOM-03",
         "format": "Motion Boom Clip",
-        "angle": "Automated Asset & File Cabinet (Yellow)",
+        "angle": "How to Invoice Brands for UGC Work & Organize Videos Offline",
         "board": "UGC Creator Boom Motion Board",
         "caption": (
             "Zero cloud waiting—organize local .mp4 clips, trigger 24/7 Gmail & Telegram alerts, and export 1-click CSVs straight into protected contracts & PDF invoices.\n\n"
             f"See UGC Command Center Software in action: {DOMAIN}"
         ),
-        "x_hashtags": "#UGCWork #PaidCollabs #UGCTips",
-        "youtube_hashtags": "#UGCCreator #UGCWork #PaidCollabs #CreatorTools #ContentCreation",
+        "x_hashtags": "#UGCCreator #UGCContract #UGCCreatorTools",
+        "youtube_hashtags": "#UGCCreator #UGCForBeginners #UGCSoftware #UGCContract #UGCCreatorTools #UGCBrandDeals",
     },
     {
         "id": "FULL-07",
         "format": "Full Caption",
-        "angle": "Local File Cabinet & CSV Export",
+        "angle": "UGC Creator Business Setup — Local Video Vault, CSV & Invoices",
         "board": "Features Board",
         "caption": (
             "Running a real UGC business means managing clips, contracts, red-flag checks, and brand invoices.\n\n"
@@ -213,13 +213,13 @@ UGC_ROTATOR_ITEMS = [
             "Creator Contract & Invoice Vault (EN & ES, 5 protection clauses + red-flag scanner).\n\n"
             f"$599 once. Yours forever: {DOMAIN}"
         ),
-        "x_hashtags": "#UGCWork #PaidCollabs #UGCPortfolio",
-        "youtube_hashtags": "#UGCWork #UGCCreator #CreatorTools #ContentCreator #PaidCollabs",
+        "x_hashtags": "#UGCCreator #UGCContract #UGCSoftware",
+        "youtube_hashtags": "#UGCCreator #UGCForBeginners #UGCSoftware #UGCContract #UGCCreatorTools #UGCBrandDeals",
     },
     {
         "id": "MOTION-10",
         "format": "Animated Motion Reel",
-        "angle": "1-Click Pitching — 15X Faster",
+        "angle": "How to Automate UGC Client Outreach & Pitch 15X Faster",
         "board": "Features Board",
         "caption": (
             "No cloud uploads. Just Ctrl+V and submit.\n\n"
@@ -227,13 +227,13 @@ UGC_ROTATOR_ITEMS = [
             "clipboard auto-copy, and local video pitching on Windows.\n\n"
             f"$599 once. $0/month. Free lifetime updates: {DOMAIN}"
         ),
-        "x_hashtags": "#UGC #UGCCreator #BrandDeals",
-        "youtube_hashtags": "#UGCCreator #BrandDeals #UGCTips #CreatorTools #ContentCreation",
+        "x_hashtags": "#UGCCreator #UGCPitching #UGCSoftware",
+        "youtube_hashtags": "#UGCCreator #UGCJobsRemote #UGCForBeginners #UGCSoftware #UGCPitching #UGCBrandDeals",
     },
     {
         "id": "FULL-08",
         "format": "Full Caption",
-        "angle": "Feature Bullet Summary",
+        "angle": "How to Become a UGC Creator — All-in-One Windows Software",
         "board": "Main Launch Flyer Board",
         "caption": (
             "• 34 UGC platforms & agencies + 24/7 Gmail & Telegram alerts.\n"
@@ -242,13 +242,13 @@ UGC_ROTATOR_ITEMS = [
             "• $599 one-time lifetime license ($0/mo forever).\n\n"
             f"Built for working Windows creators: {DOMAIN}"
         ),
-        "x_hashtags": "#UGC #UGCCreator #UGCCommunity",
-        "youtube_hashtags": "#UGCCreator #BrandDeals #CreatorEconomy #ContentCreation #UGCJobs",
+        "x_hashtags": "#UGCCreator #UGCForBeginners #UGCSoftware",
+        "youtube_hashtags": "#UGCCreator #HowToMakeMoneyWithUGC #UGCForBeginners #UGCSoftware #BestUGCPlatforms #UGCBrandDeals",
     },
     {
         "id": "MOTION-04",
         "format": "Animated Motion Reel",
-        "angle": "Stop Paying Monthly Fees ($599 Lifetime)",
+        "angle": "UGC Platform Fees Comparison — Own Your Tools at $0/Month",
         "board": "Price Comparison / ROI Board",
         "caption": (
             "Why keep renting creator software when you can own it forever?\n\n"
@@ -256,97 +256,97 @@ UGC_ROTATOR_ITEMS = [
             "AND the FREE offline Contract & Invoice Vault—$599 one-time, $0/month forever.\n\n"
             f"Check it out: {DOMAIN}"
         ),
-        "x_hashtags": "#CreatorEconomy #CreatorTools #UGCCreator",
-        "youtube_hashtags": "#UGCCreator #CreatorTools #CreatorEconomy #BrandDeals #UGCTips",
+        "x_hashtags": "#UGCCreator #UGCSoftware #UGCCreatorTools",
+        "youtube_hashtags": "#UGCCreator #UGCForBeginners #UGCSoftware #UGCContract #UGCCreatorTools #UGCBrandDeals",
     },
     {
         "id": "BOOM-04",
         "format": "Motion Boom Clip",
-        "angle": "Zero Admin Chaos + 15X Speed (Orange)",
+        "angle": "How to Scale a UGC Side Hustle to Full Time (15X Pitch Speed)",
         "board": "UGC Creator Boom Motion Board",
         "caption": (
             "Zero admin chaos: auto-copy your Bio + Portfolio in 1 click, pitch 15x faster, and protect every deal with our FREE offline EN/ES Contract & Invoice Vault.\n\n"
             f"Own UGC Command Center Software for life: {DOMAIN}"
         ),
-        "x_hashtags": "#UGCOpportunities #BrandDeals #CreatorEconomy",
-        "youtube_hashtags": "#UGCCreator #BrandDeals #UGCTips #CreatorEconomy #UGCJobs",
+        "x_hashtags": "#UGCCreator #UGCPitching #UGCSoftware",
+        "youtube_hashtags": "#UGCCreator #UGCSideHustle #UGCForBeginners #UGCSoftware #UGCPitching #UGCBrandDeals",
     },
     {
         "id": "SHORT-01",
         "format": "Short One-Liner",
-        "angle": "24/7 Alerts Across 34 Platforms",
+        "angle": "Remote UGC Creator Jobs — 24/7 Alerts Across 34 Platforms",
         "board": "24/7 Alerts Board",
         "caption": (
             "Stop refreshing 20 tabs for brand deals—get 24/7 Gmail & Telegram alerts across 34 UGC "
             f"platforms in 1 click: {DOMAIN}"
         ),
-        "x_hashtags": "#UGC #UGCCreator #BrandDeals",
-        "youtube_hashtags": "#UGCCreator #BrandDeals #UGCJobs #CreatorEconomy #ContentCreation",
+        "x_hashtags": "#UGCCreator #BestUGCPlatforms #UGCSoftware",
+        "youtube_hashtags": "#UGCCreator #BestUGCPlatforms #UGCJobsRemote #UGCSoftware #UGCPitching #UGCBrandDeals",
     },
     {
         "id": "SHORT-02",
         "format": "Short One-Liner",
-        "angle": "2-Video Payback Math",
+        "angle": "UGC Creator Salary & Payback Math (2 Videos Cover Lifetime)",
         "board": "ROI Math Board",
         "caption": (
             "Two $300 UGC videos pay for your entire lifetime software license. $0/month forever after "
             f"that: {DOMAIN}"
         ),
-        "x_hashtags": "#UGCWork #PaidCollabs #UGCPortfolio",
-        "youtube_hashtags": "#UGCWork #PaidCollabs #UGCCreator #BrandDeals #CreatorEconomy",
+        "x_hashtags": "#UGCCreator #UGCSideHustle #UGCSoftware",
+        "youtube_hashtags": "#UGCCreator #HowToMakeMoneyWithUGC #UGCSideHustle #UGCSoftware #UGCCreatorTools #UGCBrandDeals",
     },
     {
         "id": "SHORT-03",
         "format": "Short One-Liner",
-        "angle": "15x Faster 1-Click Pitching",
+        "angle": "UGC Brand Deal Email Template & 1-Click Clipboard Pitching",
         "board": "Features Board",
         "caption": (
             "Brands hire from the first wave of pitches. Pitch 15x faster with 1-click clipboard copy "
             f"on Windows: {DOMAIN}"
         ),
-        "x_hashtags": "#BrandDeals #UGCOpportunities #ContentCreator",
-        "youtube_hashtags": "#BrandDeals #UGCTips #UGCCreator #ContentCreator #UGCJobs",
+        "x_hashtags": "#UGCCreator #UGCPitching #UGCBrandDeals",
+        "youtube_hashtags": "#UGCCreator #UGCJobsRemote #UGCForBeginners #UGCSoftware #UGCPitching #UGCBrandDeals",
     },
     {
         "id": "MOTION-05",
         "format": "Animated Motion Reel",
-        "angle": "Stop Refreshing 20 Tabs a Day",
+        "angle": "UGC Creator Jobs for Beginners Work From Home (24/7 Alerts)",
         "board": "24/7 Alerts Board",
         "caption": (
             "Stop refreshing 20 tabs a day hunting for UGC gigs.\n\n"
             "Let UGC Command Center Software's 3-layer alerts—Native Windows Toast, Telegram phone alerts, and 24/7 Cloud Gmail Watcher—"
             f"bring brand deals straight to you: {DOMAIN}"
         ),
-        "x_hashtags": "#UGC #UGCCreator #BrandDeals",
-        "youtube_hashtags": "#UGCCreator #BrandDeals #UGCJobs #CreatorTools #ContentCreation",
+        "x_hashtags": "#UGCCreator #UGCJobsRemote #UGCSoftware",
+        "youtube_hashtags": "#UGCCreator #UGCJobsRemote #UGCForBeginners #UGCSoftware #BestUGCPlatforms #UGCBrandDeals",
     },
     {
         "id": "BOOM-05",
         "format": "Motion Boom Clip",
-        "angle": "29.8% Annual Market Growth (Purple)",
+        "angle": "UGC Side Hustle — Capture 29.8% Annual Creator Market Growth",
         "board": "UGC Creator Boom Motion Board",
         "caption": (
             "Brands are shifting ad budgets toward everyday creators at 29.8% annual growth. Treat your workflow like a business with UGC Command Center Software ($599 one-time, $0/mo): "
             f"{DOMAIN}"
         ),
-        "x_hashtags": "#UGC #CreatorEconomy #BrandDeals",
-        "youtube_hashtags": "#UGCCreator #CreatorEconomy #BrandDeals #ContentCreation #UGCJobs",
+        "x_hashtags": "#UGCCreator #HowToMakeMoneyWithUGC #UGCSideHustle",
+        "youtube_hashtags": "#UGCCreator #HowToMakeMoneyWithUGC #UGCSideHustle #UGCForBeginners #UGCSoftware #UGCBrandDeals",
     },
     {
         "id": "SHORT-04",
         "format": "Short One-Liner",
-        "angle": "No Monthly SaaS Bills",
+        "angle": "Best UGC Software Without Monthly Fees ($0/Mo Contract Vault)",
         "board": "Price Comparison / ROI Board",
         "caption": (
             f"Why pay $14–$29/mo to DUPAY or $99/mo for creator SaaS when UGC Command Center Software includes your Contract & Invoice Vault at $0/mo? {DOMAIN}"
         ),
-        "x_hashtags": "#CreatorEconomy #UGCTips #CreatorTools",
-        "youtube_hashtags": "#CreatorTools #CreatorEconomy #UGCCreator #UGCTips #BrandDeals",
+        "x_hashtags": "#UGCCreator #UGCContract #UGCSoftware",
+        "youtube_hashtags": "#UGCCreator #UGCForBeginners #UGCSoftware #UGCContract #UGCCreatorTools #UGCBrandDeals",
     },
     {
         "id": "MOTION-11",
         "format": "Animated Motion Reel",
-        "angle": "Free Included Bonus — Contract & Invoice Vault",
+        "angle": "UGC Contract Template for Getting Paid & PDF Invoice Vault",
         "board": "Bonus Contract Vault Board",
         "caption": (
             "Included FREE with UGC Command Center Software ($0/month forever vs. $14–$29/mo tools):\n"
@@ -355,36 +355,36 @@ UGC_ROTATOR_ITEMS = [
             "• PDF Invoice Generator & Google Calendar Sync\n\n"
             f"Protect every brand deal you land: {DOMAIN}"
         ),
-        "x_hashtags": "#UGC #UGCCreator #CreatorTools",
-        "youtube_hashtags": "#UGCCreator #CreatorTools #BrandDeals #PaidCollabs #UGCTips",
+        "x_hashtags": "#UGCCreator #UGCContract #UGCCreatorTools",
+        "youtube_hashtags": "#UGCCreator #UGCForBeginners #UGCSoftware #UGCContract #UGCCreatorTools #UGCBrandDeals",
     },
     {
         "id": "SHORT-05",
         "format": "Short One-Liner",
-        "angle": "Active Engine vs Passive Tracker",
+        "angle": "How to Find High Ticket UGC Clients With 24/7 Live Alerts",
         "board": "Workflow / Compatibility Board",
         "caption": (
             "Passive trackers only log deals you already found. Start getting instant 24/7 alerts when "
             f"new gigs drop: {DOMAIN}"
         ),
-        "x_hashtags": "#UGC #UGCCreator #UGCCommunity",
-        "youtube_hashtags": "#UGCCreator #UGCCommunity #CreatorTools #BrandDeals #UGCWork",
+        "x_hashtags": "#UGCCreator #UGCCreatorTools #UGCSoftware",
+        "youtube_hashtags": "#UGCCreator #UGCJobsRemote #UGCForBeginners #UGCSoftware #BestUGCPlatforms #UGCBrandDeals",
     },
     {
         "id": "SHORT-06",
         "format": "Short One-Liner",
-        "angle": "34 Pre-Loaded Platforms",
+        "angle": "Best UGC Platforms to Get Paid — 34 Pre-Loaded Creator Boards",
         "board": "34 Platforms Board",
         "caption": (
             f"34 creator platforms and agencies pre-loaded into one native 64-bit Windows workstation: {DOMAIN}"
         ),
-        "x_hashtags": "#BrandDeals #UGCOpportunities #ContentCreator",
-        "youtube_hashtags": "#UGCOpportunities #BrandDeals #UGCCreator #UGCJobs #ContentCreation",
+        "x_hashtags": "#UGCCreator #BestUGCPlatforms #UGCForBeginners",
+        "youtube_hashtags": "#UGCCreator #BestUGCPlatforms #HowToStartUGC #UGCForBeginners #UGCSoftware #UGCBrandDeals",
     },
     {
         "id": "MOTION-06",
         "format": "Animated Motion Reel",
-        "angle": "24/7 Deal Alert System (PC Off Mode)",
+        "angle": "Remote UGC Jobs Paying Daily — 24/7 Deal Alert System",
         "board": "24/7 Alerts Board",
         "caption": (
             "Your 24/7 UGC deal alert system works even when your PC is turned off:\n"
@@ -393,47 +393,47 @@ UGC_ROTATOR_ITEMS = [
             "3. Cloud Gmail Watcher\n\n"
             f"Built right into UGC Command Center Software ($599 once, $0/mo): {DOMAIN}"
         ),
-        "x_hashtags": "#UGCOpportunities #UGCCreator #CreatorTools",
-        "youtube_hashtags": "#UGCCreator #BrandDeals #CreatorTools #UGCJobs #ContentCreation",
+        "x_hashtags": "#UGCCreator #UGCJobsRemote #UGCSoftware",
+        "youtube_hashtags": "#UGCCreator #UGCJobsRemote #UGCForBeginners #UGCSoftware #BestUGCPlatforms #UGCBrandDeals",
     },
     {
         "id": "BOOM-06",
         "format": "Motion Boom Clip",
-        "angle": "Own Your Workflow Forever (Indigo)",
+        "angle": "How to Get Recurring Monthly Income With UGC (Own Your Hub)",
         "board": "UGC Creator Boom Motion Board",
         "caption": (
             "Stop renting templates for $14–$99/month. Own UGC Command Center Software + the bilingual EN/ES Creator Contract & Invoice Vault for life: "
             f"{DOMAIN}"
         ),
-        "x_hashtags": "#CreatorTools #UGCCreator #UGCTips",
-        "youtube_hashtags": "#CreatorTools #UGCCreator #BrandDeals #CreatorEconomy #UGCWork",
+        "x_hashtags": "#UGCCreator #UGCSoftware #UGCContract",
+        "youtube_hashtags": "#UGCCreator #UGCForBeginners #UGCSoftware #UGCContract #UGCCreatorTools #UGCBrandDeals",
     },
     {
         "id": "SHORT-07",
         "format": "Short One-Liner",
-        "angle": "Local Video Cabinet & CSV Export",
+        "angle": "UGC Creator Portfolio & Local File Cabinet With 1-Click CSV",
         "board": "Features Board",
         "caption": (
             f"Organize raw UGC clips locally, export 1-click CSVs, and generate protected contracts & PDF invoices offline at $0/mo: {DOMAIN}"
         ),
-        "x_hashtags": "#UGCWork #PaidCollabs #UGCPortfolio",
-        "youtube_hashtags": "#UGCWork #CreatorTools #UGCCreator #ContentCreator #PaidCollabs",
+        "x_hashtags": "#UGCCreator #UGCContract #UGCCreatorTools",
+        "youtube_hashtags": "#UGCCreator #UGCForBeginners #UGCSoftware #UGCContract #UGCCreatorTools #UGCBrandDeals",
     },
     {
         "id": "SHORT-08",
         "format": "Short One-Liner",
-        "angle": "Built for Full-Time Creators",
+        "angle": "UGC Video Creator Salary & Full-Time Workflow (Zero Monthly Fees)",
         "board": "Main Launch Flyer Board",
         "caption": (
             f"Built for full-time UGC creators tired of recurring monthly software bills: {DOMAIN}"
         ),
-        "x_hashtags": "#CreatorEconomy #UGCTips #CreatorTools",
-        "youtube_hashtags": "#UGCCreator #CreatorEconomy #UGCWork #BrandDeals #ContentCreation",
+        "x_hashtags": "#UGCCreator #UGCSideHustle #UGCSoftware",
+        "youtube_hashtags": "#UGCCreator #UGCSideHustle #HowToMakeMoneyWithUGC #UGCSoftware #UGCCreatorTools #UGCBrandDeals",
     },
     {
         "id": "MOTION-12",
         "format": "Animated Motion Reel",
-        "angle": "Set It Up Once, Pitch Forever",
+        "angle": "How to Start UGC With No Experience — Set Up Once, Pitch Daily",
         "board": "Main Launch Flyer Board",
         "caption": (
             "Set it up once. Pitch forever.\n\n"
@@ -441,13 +441,13 @@ UGC_ROTATOR_ITEMS = [
             "EN & ES PDF User Manuals, and our 60-Day Platform Maintenance Guarantee.\n\n"
             f"$599 once. $0/month. Free lifetime updates: {DOMAIN}"
         ),
-        "x_hashtags": "#UGC #UGCCreator #BrandDeals",
-        "youtube_hashtags": "#UGCCreator #BrandDeals #CreatorTools #UGCWork #ContentCreation",
+        "x_hashtags": "#UGCCreator #UGCSideHustle #UGCSoftware",
+        "youtube_hashtags": "#UGCCreator #HowToStartUGC #UGCSideHustle #UGCForBeginners #UGCSoftware #UGCBrandDeals",
     },
     {
         "id": "MOTION-07",
         "format": "Animated Motion Reel",
-        "angle": "Free Offline Bonus Vault Included",
+        "angle": "How to Charge Usage Rights for UGC & Invoice Brands Offline",
         "board": "Bonus Contract Vault Board",
         "caption": (
             "Included FREE with every UGC Command Center Software lifetime license (Windows 10/11, EN & ES):\n"
@@ -457,48 +457,48 @@ UGC_ROTATOR_ITEMS = [
             "• 1-Click Google Calendar & .ics Sync\n\n"
             f"Zero monthly fees forever: {DOMAIN}"
         ),
-        "x_hashtags": "#UGC #UGCCreator #CreatorTools",
-        "youtube_hashtags": "#UGCCreator #CreatorTools #BrandDeals #PaidCollabs #CreatorEconomy",
+        "x_hashtags": "#UGCCreator #UGCContract #UGCSoftware",
+        "youtube_hashtags": "#UGCCreator #UGCForBeginners #UGCSoftware #UGCContract #UGCCreatorTools #UGCBrandDeals",
     },
     {
         "id": "SHORT-09",
         "format": "Short One-Liner",
-        "angle": "Never Miss a Casting Call",
+        "angle": "How to Get Retainers as a UGC Creator — Never Miss a Casting",
         "board": "24/7 Alerts Board",
         "caption": (
             "Never miss a casting call because you checked your email late—automate your deal alerts "
             f"24/7: {DOMAIN}"
         ),
-        "x_hashtags": "#UGC #UGCCreator #UGCCommunity",
-        "youtube_hashtags": "#UGCCreator #UGCJobs #BrandDeals #UGCTips #ContentCreation",
+        "x_hashtags": "#UGCCreator #UGCJobsRemote #UGCPitching",
+        "youtube_hashtags": "#UGCCreator #UGCJobsRemote #HowToStartUGC #UGCForBeginners #UGCSoftware #UGCBrandDeals",
     },
     {
         "id": "SHORT-10",
         "format": "Short One-Liner",
-        "angle": "One-Time Lifetime License",
+        "angle": "UGC Creator Rates & Pricing Guide — $599 Lifetime Software",
         "board": "Main Launch Flyer Board",
         "caption": (
             f"One-time $599 license + FREE offline Contract & Invoice Vault Bonus ($0/mo forever). Built to land more brand deals: {DOMAIN}"
         ),
-        "x_hashtags": "#UGC #UGCCreator #BrandDeals",
-        "youtube_hashtags": "#UGCCreator #BrandDeals #CreatorEconomy #ContentCreation #UGCJobs",
+        "x_hashtags": "#UGCCreator #HowToMakeMoneyWithUGC #UGCSoftware",
+        "youtube_hashtags": "#UGCCreator #HowToMakeMoneyWithUGC #UGCForBeginners #UGCSoftware #UGCCreatorTools #UGCBrandDeals",
     },
     {
         "id": "BOOM-07",
         "format": "Motion Boom Clip",
-        "angle": "UGC Creator Boom Master Showcase (Green)",
+        "angle": "UGC Creator Beginner Blueprint — 34 Agencies & 24/7 Alerts",
         "board": "UGC Creator Boom Motion Board",
         "caption": (
             "34 pre-loaded agencies, 24/7 Gmail & Telegram alerts, 15x faster pitching, and a FREE offline Contract & Invoice Vault—all inside UGC Command Center Software: "
             f"{DOMAIN}"
         ),
-        "x_hashtags": "#UGC #UGCCreator #BrandDeals",
-        "youtube_hashtags": "#UGCCreator #BrandDeals #CreatorEconomy #UGCJobs #ContentCreator",
+        "x_hashtags": "#UGCCreator #BestUGCPlatforms #UGCSoftware",
+        "youtube_hashtags": "#UGCCreator #BestUGCPlatforms #HowToMakeMoneyWithUGC #UGCForBeginners #UGCSoftware #UGCBrandDeals",
     },
     {
         "id": "MOTION-08",
         "format": "Animated Motion Reel",
-        "angle": "Pitch 15X Faster (Zero Admin Chaos)",
+        "angle": "UGC Agency Pitching Script & 1-Click Outreach Workflow",
         "board": "Features Board",
         "caption": (
             "How UGC Command Center Software saves hours every morning:\n"
@@ -507,13 +507,13 @@ UGC_ROTATOR_ITEMS = [
             "3. Fast Built-In Tracking with zero messy browser tabs\n\n"
             f"1-click pitching. Zero admin chaos: {DOMAIN}"
         ),
-        "x_hashtags": "#UGC #UGCCreator #BrandDeals",
-        "youtube_hashtags": "#UGCCreator #BrandDeals #UGCWork #CreatorTools #ContentCreation",
+        "x_hashtags": "#UGCCreator #UGCPitching #UGCSoftware",
+        "youtube_hashtags": "#UGCCreator #UGCSideHustle #UGCForBeginners #UGCSoftware #UGCPitching #UGCBrandDeals",
     },
     {
         "id": "MOTION-13",
         "format": "Animated Motion Reel",
-        "angle": "Global UGC — Bilingual English & Spanish in 1 Click",
+        "angle": "How to Get International Brand Deals as a UGC Creator (EN/ES)",
         "board": "Global Bilingual Board",
         "caption": (
             "Switch English & Spanish in 1 click—built for global UGC creators.\n\n"
@@ -521,13 +521,13 @@ UGC_ROTATOR_ITEMS = [
             "and access UGC Command Center Software from your phone via Chrome Remote Desktop (free).\n\n"
             f"$599 once. $0/month. Own it forever: {DOMAIN}"
         ),
-        "x_hashtags": "#UGC #UGCCreator #BilingualCreator",
-        "youtube_hashtags": "#UGCCreator #BrandDeals #CreatorEconomy #UGCJobs #ContentCreation",
+        "x_hashtags": "#UGCCreator #BilingualCreator #UGCSoftware",
+        "youtube_hashtags": "#UGCCreator #BilingualCreator #UGCJobsRemote #UGCForBeginners #UGCSoftware #UGCBrandDeals",
     },
     {
         "id": "MOTION-14",
         "format": "Animated Motion Reel",
-        "angle": "4-Step UGC Creator Workflow (5 Overview Slides)",
+        "angle": "How to Become a UGC Creator — 4-Step Workflow (5 Slides)",
         "board": "5 Overview Slides Board",
         "caption": (
             "Stop pitching UGC tabs by hand. Here's the complete 4-step workflow inside UGC Command Center Software:\n"
@@ -537,13 +537,13 @@ UGC_ROTATOR_ITEMS = [
             "4. Free mobile access from your phone via Chrome Remote Desktop\n\n"
             f"$599 once. $0/month forever: {DOMAIN}"
         ),
-        "x_hashtags": "#UGC #UGCCreator #BrandDeals",
-        "youtube_hashtags": "#UGCCreator #BrandDeals #CreatorTools #UGCWorkflow #ContentCreation",
+        "x_hashtags": "#UGCCreator #HowToStartUGC #UGCSideHustle",
+        "youtube_hashtags": "#UGCCreator #HowToStartUGC #UGCSideHustle #UGCForBeginners #UGCWithNoFollowers #UGCSoftware",
     },
     {
         "id": "VIRAL-01",
         "format": "Faceless Viral Hook",
-        "angle": "POV: Stop Refreshing 20 UGC Tabs (24/7 Alerts)",
+        "angle": "How to Make Money With UGC — 24/7 Brand Deal Alerts on PC",
         "board": "Viral Hook Reels Board",
         "caption": (
             "POV: You stopped refreshing 20 UGC tabs every morning and set up 24/7 brand deal alerts instead.\n\n"
@@ -551,13 +551,13 @@ UGC_ROTATOR_ITEMS = [
             "UGC Command Center Software (Windows 10/11) loads 34 vetted platforms, 24/7 Gmail & Telegram phone alerts, local video organizing, and free phone access via Chrome Remote Desktop. $599 once, $0/month forever.\n\n"
             f'Comment "UGC" or check full specs: {DOMAIN}'
         ),
-        "x_hashtags": "#UGC #UGCCreator #BrandDeals",
-        "youtube_hashtags": "#UGCCreator #BrandDeals #UGCJobs #CreatorEconomy #ContentCreation",
+        "x_hashtags": "#UGCCreator #UGCJobsRemote #UGCSoftware",
+        "youtube_hashtags": "#UGCCreator #UGCJobsRemote #UGCForBeginners #UGCSoftware #BestUGCPlatforms #UGCBrandDeals",
     },
     {
         "id": "VIRAL-02",
         "format": "Faceless Viral Hook",
-        "angle": "Still Copy-Pasting Into 20 Tabs? (1-Click Speed)",
+        "angle": "How to Make Money as a Faceless UGC Creator (1-Click Pitching)",
         "board": "Viral Hook Reels Board",
         "caption": (
             "If you're still copy-pasting your UGC pitch into 20 different tabs every morning, we need to talk.\n\n"
@@ -567,13 +567,13 @@ UGC_ROTATOR_ITEMS = [
             "• Zero ban-risky bots & free lifetime updates\n\n"
             f'Comment "SPEED" or visit: {DOMAIN}'
         ),
-        "x_hashtags": "#UGCTips #UGCCreator #CreatorTools",
-        "youtube_hashtags": "#UGCCreator #UGCTips #CreatorTools #BrandDeals #UGCWork",
+        "x_hashtags": "#UGCCreator #UGCPitching #UGCCreatorTools",
+        "youtube_hashtags": "#UGCCreator #UGCForBeginners #UGCSoftware #BestUGCPlatforms #UGCPitching #UGCBrandDeals",
     },
     {
         "id": "VIRAL-03",
         "format": "Faceless Viral Hook",
-        "angle": "Unpopular Opinion: Stop Paying $29/Mo For Contracts",
+        "angle": "How to Get Paid Upfront for UGC Content (Offline Contract Vault)",
         "board": "Viral Hook Reels Board",
         "caption": (
             "Unpopular opinion: UGC creators shouldn't pay $29/month forever just to write a contract and send an invoice.\n\n"
@@ -583,13 +583,13 @@ UGC_ROTATOR_ITEMS = [
             "• Brand PDF Invoice Generator + Google Calendar sync\n\n"
             f'Comment "VAULT" or compare specs: {DOMAIN}'
         ),
-        "x_hashtags": "#UGC #UGCCreator #CreatorEconomy",
-        "youtube_hashtags": "#UGCCreator #CreatorEconomy #CreatorTools #BrandDeals #UGCTips",
+        "x_hashtags": "#UGCCreator #UGCContract #UGCSoftware",
+        "youtube_hashtags": "#UGCCreator #UGCForBeginners #UGCSoftware #UGCContract #UGCCreatorTools #UGCBrandDeals",
     },
     {
         "id": "VIRAL-04",
         "format": "Faceless Viral Hook",
-        "angle": "Save-Bait: 3 UGC Contract Traps Before You Sign",
+        "angle": "UGC Licensing Fees & Usage Rights Pricing — 3 Contract Traps",
         "board": "Viral Hook Reels Board",
         "caption": (
             "Save this before you sign your next UGC brand deal — watch for these 3 contract traps:\n"
@@ -599,21 +599,21 @@ UGC_ROTATOR_ITEMS = [
             "Catch all 3 offline in seconds with the FREE Bonus Vault inside UGC Command Center Software (0/70 clean on VirusTotal, owned by Google).\n\n"
             f'Comment "SAFE" or visit: {DOMAIN}'
         ),
-        "x_hashtags": "#UGCTips #UGCCreator #BrandDeals",
-        "youtube_hashtags": "#UGCCreator #UGCTips #BrandDeals #PaidCollabs #CreatorTools",
+        "x_hashtags": "#UGCCreator #UGCContract #UGCForBeginners",
+        "youtube_hashtags": "#UGCCreator #UGCForBeginners #UGCSoftware #UGCContract #UGCCreatorTools #UGCBrandDeals",
     },
     {
         "id": "VIRAL-05",
         "format": "Faceless Viral Hook",
-        "angle": "Bilingual EN/ES + Mini UGC Agency Advantage",
+        "angle": "How to Scale a UGC Side Hustle Into a Bilingual Mini Agency",
         "board": "Viral Hook Reels Board",
         "caption": (
             "Most UGC creators fight over the exact same English briefs—while bilingual English/Spanish & agency deals are wide open.\n\n"
             "UGC Command Center Software (Windows 10/11) lets you switch English & Spanish in 1 click (software, contracts & invoices)—and gives you full freedom to run solo or run your own mini UGC agency from one hub.\n\n"
             f'Comment "AGENCY" or see full specs: {DOMAIN}'
         ),
-        "x_hashtags": "#UGC #BilingualCreator #UGCCreator",
-        "youtube_hashtags": "#UGCCreator #BilingualCreator #BrandDeals #CreatorEconomy #UGCJobs",
+        "x_hashtags": "#UGCCreator #BilingualCreator #UGCAgency",
+        "youtube_hashtags": "#UGCCreator #BilingualCreator #HowToMakeMoneyWithUGC #UGCSoftware #UGCAgency #UGCBrandDeals",
     },
 ]
 
