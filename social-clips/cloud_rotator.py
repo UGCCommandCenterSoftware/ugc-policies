@@ -615,6 +615,21 @@ UGC_ROTATOR_ITEMS = [
         "x_hashtags": "#UGCCreator #BilingualCreator #UGCAgency",
         "youtube_hashtags": "#UGCCreator #BilingualCreator #HowToMakeMoneyWithUGC #UGCSoftware #UGCAgency #UGCBrandDeals",
     },
+    {
+        "id": "VIRAL-06",
+        "format": "Faceless Viral Hook",
+        "angle": "How to Get UGC Brand Deals Fast — Why First-Wave Pitches Win",
+        "board": "Viral Hook Reels Board",
+        "caption": (
+            "The UGC pitch numbers nobody tells new creators:\n"
+            "• Cold email replies: ~5%–15%\n"
+            "• Active UGC platforms (open paid briefs): ~10%–30%+ acceptance — especially when you pitch in the FIRST WAVE.\n\n"
+            "UGC Command Center Software (Windows 10/11) puts you first in line with 34 pre-loaded platforms, 24/7 Windows/Telegram/Gmail alerts, 1-click pitching (15x faster), and the FREE offline EN/ES Contract & Invoice Vault ($599 once, $0/month forever).\n\n"
+            f'Comment "WAVE" or see full specs: {DOMAIN}'
+        ),
+        "x_hashtags": "#UGCCreator #UGCBrandDeals #UGCSoftware",
+        "youtube_hashtags": "#UGCCreator #UGCBrandDeals #BestUGCPlatforms #HowToStartUGC #UGCForBeginners #UGCSoftware",
+    },
 ]
 
 
