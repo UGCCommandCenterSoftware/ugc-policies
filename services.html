@@ -57,6 +57,28 @@ a { color: #0369a1; }
 .btn-submit:hover { filter: brightness(1.08); }
 .success-banner { display: none; background: #ecfdf5; border: 2px solid #10b981; color: #064e3b; border-radius: 10px; padding: 16px 18px; margin-bottom: 20px; font-weight: 600; }
 .success-banner.show { display: block; }
+.slider-shell { max-width: 780px; margin: 14px auto 24px; }
+.slider-viewport { overflow: hidden; border-radius: 12px; border: 1px solid #cbd5e1; background: #f8fafc; box-shadow: 0 4px 16px rgba(11,15,25,.07); touch-action: pan-y; }
+.slider-track { display: flex; transition: transform .35s cubic-bezier(.4,0,.2,1); will-change: transform; align-items: stretch; }
+.slide { flex: 0 0 100%; min-width: 100%; padding: 18px; box-sizing: border-box; display: flex; flex-direction: column; justify-content: space-between; }
+.slide-title { font-size: 16.5px; font-weight: 800; color: #0b0f19; text-align: center; margin: 0 0 10px; }
+.slide img { width: 100%; height: auto; max-height: 460px; object-fit: contain; display: block; margin: 0 auto; border-radius: 8px; border: 1px solid #cbd5e1; background: #fff; }
+.doc-preview { background: #fff; border: 1px solid #cbd5e1; border-top: 4px solid #0f2942; border-radius: 10px; padding: 18px 20px; font-size: 14.5px; line-height: 1.5; color: #1e293b; }
+.doc-preview h3 { margin: 0 0 2px; font-size: 18px; color: #0f2942; }
+.doc-preview .subline { font-size: 13.5px; font-weight: 700; color: #0284c7; margin: 0 0 10px; }
+.doc-preview ul { margin: 6px 0 10px 18px; padding: 0; }
+.doc-preview li { margin: 4px 0; }
+.dl-row { display: flex; gap: 10px; justify-content: center; flex-wrap: wrap; margin-top: 12px; }
+.btn-dl { display: inline-block; background: #0f2942; color: #fff; text-decoration: none; font-weight: 700; font-size: 14px; padding: 9px 16px; border-radius: 8px; }
+.btn-dl:hover { background: #0369a1; color: #fff; }
+.btn-dl.green { background: #0f766e; }
+.slider-controls { display: flex; align-items: center; justify-content: center; gap: 12px; flex-wrap: wrap; margin-top: 12px; }
+.slider-nav { background: #fff; color: #0b0f19; border: 1px solid #cbd5e1; border-radius: 999px; padding: 7px 15px; font-size: 14px; font-weight: 700; cursor: pointer; }
+.slider-nav:hover { background: #f1f5f9; }
+.slider-dots { display: flex; align-items: center; gap: 8px; }
+.slider-dot { width: 10px; height: 10px; border-radius: 50%; border: 0; padding: 0; background: #cbd5e1; cursor: pointer; }
+.slider-dot.active { background: #0f766e; transform: scale(1.25); }
+.slider-counter { width: 100%; text-align: center; font-size: 13px; font-weight: 600; color: #64748b; }
 footer { max-width: 880px; margin: 0 auto; padding: 20px; color: #64748b; font-size: 15px; text-align: center; }
 @media (max-width: 720px) {
   .svc-grid, .form-grid { grid-template-columns: 1fr; }
@@ -138,6 +160,77 @@ footer { max-width: 880px; margin: 0 auto; padding: 20px; color: #64748b; font-s
     <strong>Clear, Safe Engagement Terms:</strong> All GCP Security Health Checks are strictly read-only, point-in-time diagnostic assessments delivered &ldquo;as-is&rdquo; for your engineering team to review and verify before making any changes. Zero production modifications, zero auto-remediation, and strict confidentiality on all metadata.
   </div>
 
+  <h2>Resume, Service Agreement &amp; Live Production Proof (Swipe to View)</h2>
+  <div class="slider-shell" id="portfolio-slider">
+    <div class="slider-viewport" id="p-viewport">
+      <div class="slider-track" id="p-track">
+        <div class="slide">
+          <div class="slide-title">1. Ben Royal &mdash; 1-Page ATS Resume (Cloud Security &amp; AI Automation)</div>
+          <div class="doc-preview">
+            <h3>BEN ROYAL</h3>
+            <div class="subline">Cloud Security &amp; AI Automation Specialist &nbsp;|&nbsp; Python &amp; Google Cloud (GCP)</div>
+            <p style="margin:0 0 8px;"><strong>Credentials:</strong> Google AI Professional (<code>4S8SOJCQVPBB</code>) &middot; Google Cloud Digital Leader (<code>LLOXHESG0GJ9</code>) &middot; Google Cloud Cybersecurity &amp; Gemini for Developers <em>(In Progress, NYSDOL / Coursera)</em></p>
+            <ul>
+              <li><strong>Read-Only GCP Cloud Security Posture Scanner (2026):</strong> Python, Cloud Asset Inventory, optional SCC, least-privilege Terraform IAM, CIS controls, PII sanitizer, state diffing &amp; HTML/PDF diagnostic reports.</li>
+              <li><strong>UGC Command Center Software &amp; Automated Growth Engine (2026):</strong> Bilingual EN/ES Windows desktop app, GitHub Actions + Gemini API daily SEO guides, 45-clip multi-channel rotator &amp; GA4 tracking.</li>
+              <li><strong>Multi-Entity Business Control Panel (2026):</strong> Python desktop operations dashboard with local JSON persistence &amp; CSV export.</li>
+            </ul>
+            <div class="dl-row">
+              <a class="btn-dl" href="Ben_Royal_Cloud_Security_AI_Automation_Resume.pdf" target="_blank" rel="noopener">&#128196; Open / Download 1-Page Resume (PDF)</a>
+            </div>
+          </div>
+        </div>
+
+        <div class="slide">
+          <div class="slide-title">2. 1-Page Read-Only Client Service Agreement (As-Is Diagnostic Terms)</div>
+          <div class="doc-preview" style="border-top-color:#0f766e;">
+            <h3>Read-Only Cloud Security Assessment &amp; Consulting Agreement</h3>
+            <div class="subline" style="color:#0f766e;">Safe &ldquo;Home Inspector&rdquo; Engagement Terms &middot; New York Governing Law</div>
+            <ul>
+              <li><strong>Strictly Read-Only Scope:</strong> Least-privilege IAM metadata roles only &mdash; zero production modifications or auto-remediation.</li>
+              <li><strong>&ldquo;As-Is&rdquo; Point-in-Time Snapshot:</strong> Clear diagnostic report for your engineering team to independently review, test, and verify.</li>
+              <li><strong>7-Day Engineering Q&amp;A Window:</strong> Direct email clarification for your engineer on any report finding at no extra charge.</li>
+              <li><strong>Final Sale &amp; Liability Capped at Fees Paid:</strong> Transparent fixed-fee terms with strict confidentiality and metadata cleanup.</li>
+            </ul>
+            <div class="dl-row">
+              <a class="btn-dl green" href="Ben_Royal_Client_Service_Agreement_1Page.pdf" target="_blank" rel="noopener">&#128196; Open / Download 1-Page Agreement (PDF)</a>
+            </div>
+          </div>
+        </div>
+
+        <div class="slide">
+          <div class="slide-title">3. Live Production Pipeline: Webhook &rarr; Etsy Orders &amp; Multi-Channel Social Rotator</div>
+          <img src="portfolio-make-pipeline.jpg" alt="Live Make.com automation pipeline routing webhooks to Google Sheets, Gmail, Google Drive, Instagram Reels, YouTube Shorts, and Facebook Pages with green success runs" loading="lazy">
+          <p style="text-align:center;font-size:13.5px;color:#475569;margin:8px 0 0;">Live daily production runs (green Success logs): Custom Webhook &rarr; Router &rarr; Etsy License Fulfillment + IG/YouTube/Facebook Publishing.</p>
+        </div>
+
+        <div class="slide">
+          <div class="slide-title">4. Live Automated License Key Recovery &amp; HWID Reset Workflow</div>
+          <img src="portfolio-make-license.jpg" alt="Live Make.com License Key Recovery and HWID Reset webhook automation connected to Google Sheets and Gmail" loading="lazy">
+          <p style="text-align:center;font-size:13.5px;color:#475569;margin:8px 0 0;">Zero-touch customer support automation handling lost license key resends and hardware ID resets in seconds.</p>
+        </div>
+
+        <div class="slide">
+          <div class="slide-title">5. Live GitHub Actions CI/CD &mdash; 202 Green Automated Workflow Runs</div>
+          <img src="portfolio-github-actions.jpg" alt="GitHub Actions dashboard showing 202 successful automated workflow runs for AI guide publishing, 3x daily social rotation, and automated site deployments" loading="lazy">
+          <p style="text-align:center;font-size:13.5px;color:#475569;margin:8px 0 0;">202 consecutive green CI/CD runs powering automated daily AI content generation, 3x daily social posting, and continuous site deployments.</p>
+        </div>
+      </div>
+    </div>
+    <div class="slider-controls">
+      <button type="button" class="slider-nav" id="p-prev">&lsaquo; Prev</button>
+      <div class="slider-dots" id="p-dots">
+        <button type="button" class="slider-dot active" data-slide="0" aria-label="Slide 1: Resume"></button>
+        <button type="button" class="slider-dot" data-slide="1" aria-label="Slide 2: Client Agreement"></button>
+        <button type="button" class="slider-dot" data-slide="2" aria-label="Slide 3: Make.com Multi-Channel Pipeline"></button>
+        <button type="button" class="slider-dot" data-slide="3" aria-label="Slide 4: License Recovery Automation"></button>
+        <button type="button" class="slider-dot" data-slide="4" aria-label="Slide 5: GitHub Actions 202 Runs"></button>
+      </div>
+      <button type="button" class="slider-nav" id="p-next">Next &rsaquo;</button>
+      <span class="slider-counter" id="p-counter">Slide 1 of 5</span>
+    </div>
+  </div>
+
   <section class="form-shell" id="project-intake">
     <h2>Submit Your Project Brief (Before We Hop on a Call)</h2>
     <p>Tell me what you need built or checked below so I can review your exact setup first and email you back a clear written proposal and next steps.</p>
@@ -209,6 +302,34 @@ if (window.location.search.indexOf("submitted=1") !== -1) {
     gtag("event", "consulting_brief_submitted", { event_category: "consulting", event_label: "services_intake_form" });
   }
 }
+(function () {
+  var track = document.getElementById("p-track");
+  var vp = document.getElementById("p-viewport");
+  var prev = document.getElementById("p-prev");
+  var next = document.getElementById("p-next");
+  var counter = document.getElementById("p-counter");
+  var dots = document.querySelectorAll("#p-dots .slider-dot");
+  if (!track || !dots.length) return;
+  var idx = 0, total = dots.length, startX = null;
+  function go(n) {
+    idx = (n + total) % total;
+    track.style.transform = "translateX(-" + (idx * 100) + "%)";
+    for (var i = 0; i < total; i++) dots[i].classList.toggle("active", i === idx);
+    if (counter) counter.textContent = "Slide " + (idx + 1) + " of " + total;
+  }
+  prev.addEventListener("click", function () { go(idx - 1); });
+  next.addEventListener("click", function () { go(idx + 1); });
+  for (var i = 0; i < total; i++) {
+    (function (n) { dots[n].addEventListener("click", function () { go(n); }); })(i);
+  }
+  vp.addEventListener("touchstart", function (e) { startX = e.touches && e.touches[0] ? e.touches[0].clientX : null; }, { passive: true });
+  vp.addEventListener("touchend", function (e) {
+    if (startX === null) return;
+    var dx = startX - (e.changedTouches && e.changedTouches[0] ? e.changedTouches[0].clientX : startX);
+    if (Math.abs(dx) > 40) go(dx > 0 ? idx + 1 : idx - 1);
+    startX = null;
+  }, { passive: true });
+})();
 </script>
 </body>
 </html>
