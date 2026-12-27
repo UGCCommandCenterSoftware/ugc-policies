@@ -434,6 +434,63 @@ footer { max-width: 880px; margin: 0 auto; padding: 20px; color: #64748b; font-s
     </div>
   </div>
 
+  <h2>Shipped Software Showcase: Multi-Entity Business Control Panel (6 Slides)</h2>
+  <p style="font-size:15.5px;margin:0 0 12px;color:#334155;">Custom-architected Windows desktop hub built with Python, Flask, and isolated Chromium containers to manage multiple businesses, local SEO, social automation, and webhooks from one dashboard:</p>
+  <div class="slider-shell" id="bcp-slider">
+    <div class="slider-viewport" id="b-viewport">
+      <div class="slider-track" id="b-track">
+        <div class="slide">
+          <div class="slide-title">1. Google Business Profile (GBP) Workspace &amp; Review Responder</div>
+          <img src="portfolio-bcp-01-gbp.jpg" alt="Business Control Panel Google Business Profile workspace with isolated Chromium container launcher, GBP post creator, and review responder assistant" loading="lazy">
+          <p style="text-align:center;font-size:14px;color:#475569;margin:9px 0 0;">Launches each business&rsquo;s Google Business Profile inside its own session-isolated Chromium container (<code>--user-data-dir</code>), with a built-in GBP Post Creator and 1-click Review Responder Assistant.</p>
+        </div>
+
+        <div class="slide">
+          <div class="slide-title">2. Multi-Platform Social Hub (14 Sandboxed Channels) &amp; Daily Caption Rotator</div>
+          <img src="portfolio-bcp-02-social-hub.jpg" alt="Business Control Panel Multi-Platform Social Hub with 14 sandboxed platform launchers and Perpetual Daily Infographic and Caption Rotator" loading="lazy">
+          <p style="text-align:center;font-size:14px;color:#475569;margin:9px 0 0;">1-click isolated launchers for Facebook, LinkedIn, YouTube Studio, Instagram, TikTok, Pinterest, Threads, Buffer, X, Etsy, GitHub, GA4, and Search Console&mdash;paired with an automated daily caption and infographic rotator.</p>
+        </div>
+
+        <div class="slide">
+          <div class="slide-title">3. Multi-Platform Broadcast Composer &amp; Make / Zapier / n8n Webhook Engine</div>
+          <img src="portfolio-bcp-03-webhook-broadcast.jpg" alt="Business Control Panel Multi-Platform Broadcast Composer and Webhook Automation Settings with Make.com integration and auto-scheduled MP4 clip generation" loading="lazy">
+          <p style="text-align:center;font-size:14px;color:#475569;margin:9px 0 0;">Distributes announcements across selected social channels through configurable Make.com, Zapier, or n8n webhooks with automated <code>.MP4</code> video generation, test pings, and dispatch logging.</p>
+        </div>
+
+        <div class="slide">
+          <div class="slide-title">4. Technical SEO &amp; Indexing Engine (robots.txt, sitemap.xml &amp; JSON-LD Schema)</div>
+          <img src="portfolio-bcp-04-seo-engine.jpg" alt="Business Control Panel SEO and Indexing Engine generating dynamic robots.txt, sitemap.xml, and LocalBusiness JSON-LD schema" loading="lazy">
+          <p style="text-align:center;font-size:14px;color:#475569;margin:9px 0 0;">Automatically generates Googlebot/Bingbot-optimized <code>robots.txt</code> rules, formatted <code>sitemap.xml</code> files, and LocalBusiness JSON-LD structured markup with 1-click copy and download.</p>
+        </div>
+
+        <div class="slide">
+          <div class="slide-title">5. Local SEO Profile Optimizer &amp; Keyword Vault</div>
+          <img src="portfolio-bcp-05-local-seo-bios.jpg" alt="Business Control Panel Local SEO Profile Optimization with 750-char, 250-char, and 100-char bios plus primary, secondary, and long-tail keyword sets" loading="lazy">
+          <p style="text-align:center;font-size:14px;color:#475569;margin:9px 0 0;">Stores character-counted 750-char, 250-char, and 100-char business descriptions alongside primary, regional, and long-tail search keyword vaults for fast 1-click clipboard publishing.</p>
+        </div>
+
+        <div class="slide">
+          <div class="slide-title">6. Container Sandboxing &amp; Discrete Profile Isolation Monitor</div>
+          <img src="portfolio-bcp-06-sandboxing.jpg" alt="Business Control Panel Container Sandboxing and Discrete Profile Monitor showing isolated entity storage directories and cookie separation" loading="lazy">
+          <p style="text-align:center;font-size:14px;color:#475569;margin:9px 0 0;">Audits isolated <code>--user-data-dir</code> storage per business entity to guarantee 100% cookie and OAuth token separation&mdash;eliminating cross-account contamination with 1-click Explorer access and cache resets.</p>
+        </div>
+      </div>
+    </div>
+    <div class="slider-controls">
+      <button type="button" class="slider-nav" id="b-prev">&lsaquo; Prev</button>
+      <div class="slider-dots" id="b-dots">
+        <button type="button" class="slider-dot active" data-slide="0" aria-label="Slide 1: GBP Workspace"></button>
+        <button type="button" class="slider-dot" data-slide="1" aria-label="Slide 2: Multi-Platform Social Hub"></button>
+        <button type="button" class="slider-dot" data-slide="2" aria-label="Slide 3: Broadcast Composer & Webhooks"></button>
+        <button type="button" class="slider-dot" data-slide="3" aria-label="Slide 4: SEO & Indexing Engine"></button>
+        <button type="button" class="slider-dot" data-slide="4" aria-label="Slide 5: Local SEO & Bio Templates"></button>
+        <button type="button" class="slider-dot" data-slide="5" aria-label="Slide 6: Container Sandboxing Monitor"></button>
+      </div>
+      <button type="button" class="slider-nav" id="b-next">Next &rsaquo;</button>
+      <span class="slider-counter" id="b-counter">Slide 1 of 6</span>
+    </div>
+  </div>
+
   <h2>High-Impact Cloud &amp; Automation Projects I Deliver</h2>
   <ul style="margin:8px 0 22px;padding-left:22px;font-size:16px;">
     <li><strong>Reduce Zapier &amp; Make.com Costs with Custom Python:</strong> Migrate high-volume webhooks and multi-step Zaps into a lean serverless <strong>Python + Google Cloud Run</strong> pipeline you own outright.</li>
@@ -518,32 +575,36 @@ if (window.location.search.indexOf("submitted=1") !== -1) {
   }
 }
 (function () {
-  var track = document.getElementById("p-track");
-  var vp = document.getElementById("p-viewport");
-  var prev = document.getElementById("p-prev");
-  var next = document.getElementById("p-next");
-  var counter = document.getElementById("p-counter");
-  var dots = document.querySelectorAll("#p-dots .slider-dot");
-  if (!track || !dots.length) return;
-  var idx = 0, total = dots.length, startX = null;
-  function go(n) {
-    idx = (n + total) % total;
-    track.style.transform = "translateX(-" + (idx * 100) + "%)";
-    for (var i = 0; i < total; i++) dots[i].classList.toggle("active", i === idx);
-    if (counter) counter.textContent = "Slide " + (idx + 1) + " of " + total;
+  function initSlider(trackId, vpId, prevId, nextId, counterId, dotsSelector) {
+    var track = document.getElementById(trackId);
+    var vp = document.getElementById(vpId);
+    var prev = document.getElementById(prevId);
+    var next = document.getElementById(nextId);
+    var counter = document.getElementById(counterId);
+    var dots = document.querySelectorAll(dotsSelector);
+    if (!track || !dots.length) return;
+    var idx = 0, total = dots.length, startX = null;
+    function go(n) {
+      idx = (n + total) % total;
+      track.style.transform = "translateX(-" + (idx * 100) + "%)";
+      for (var i = 0; i < total; i++) dots[i].classList.toggle("active", i === idx);
+      if (counter) counter.textContent = "Slide " + (idx + 1) + " of " + total;
+    }
+    prev.addEventListener("click", function () { go(idx - 1); });
+    next.addEventListener("click", function () { go(idx + 1); });
+    for (var i = 0; i < total; i++) {
+      (function (n) { dots[n].addEventListener("click", function () { go(n); }); })(i);
+    }
+    vp.addEventListener("touchstart", function (e) { startX = e.touches && e.touches[0] ? e.touches[0].clientX : null; }, { passive: true });
+    vp.addEventListener("touchend", function (e) {
+      if (startX === null) return;
+      var dx = startX - (e.changedTouches && e.changedTouches[0] ? e.changedTouches[0].clientX : startX);
+      if (Math.abs(dx) > 40) go(dx > 0 ? idx + 1 : idx - 1);
+      startX = null;
+    }, { passive: true });
   }
-  prev.addEventListener("click", function () { go(idx - 1); });
-  next.addEventListener("click", function () { go(idx + 1); });
-  for (var i = 0; i < total; i++) {
-    (function (n) { dots[n].addEventListener("click", function () { go(n); }); })(i);
-  }
-  vp.addEventListener("touchstart", function (e) { startX = e.touches && e.touches[0] ? e.touches[0].clientX : null; }, { passive: true });
-  vp.addEventListener("touchend", function (e) {
-    if (startX === null) return;
-    var dx = startX - (e.changedTouches && e.changedTouches[0] ? e.changedTouches[0].clientX : startX);
-    if (Math.abs(dx) > 40) go(dx > 0 ? idx + 1 : idx - 1);
-    startX = null;
-  }, { passive: true });
+  initSlider("p-track", "p-viewport", "p-prev", "p-next", "p-counter", "#p-dots .slider-dot");
+  initSlider("b-track", "b-viewport", "b-prev", "b-next", "b-counter", "#b-dots .slider-dot");
 })();
 </script>
 </body>
