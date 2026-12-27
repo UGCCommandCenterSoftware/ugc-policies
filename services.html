@@ -89,6 +89,14 @@ a { color: #0369a1; }
 .cmp-table th { background: #0f172a; color: #f8fafc; font-size: 13.5px; text-transform: uppercase; letter-spacing: .4px; }
 .cmp-table tr.highlight td { background: #ecfdf5; font-weight: 700; color: #064e3b; border-top: 2px solid #10b981; border-bottom: 2px solid #10b981; }
 .cmp-table tr:last-child td { border-bottom: none; }
+.faq-wrap { margin: 14px 0 26px; }
+.faq-item { background: #f8fafc; border: 1px solid #cbd5e1; border-radius: 10px; margin-bottom: 10px; overflow: hidden; }
+.faq-item summary { list-style: none; cursor: pointer; padding: 14px 16px; font-weight: 800; font-size: 15.5px; color: #0b0f19; display: flex; justify-content: space-between; align-items: center; gap: 12px; }
+.faq-item summary::-webkit-details-marker { display: none; }
+.faq-item summary::after { content: "+"; font-size: 20px; font-weight: 700; color: #0ea5e9; line-height: 1; }
+.faq-item[open] summary::after { content: "\2212"; }
+.faq-item summary:hover { color: #0369a1; }
+.faq-body { padding: 0 16px 15px; font-size: 15px; color: #334155; border-top: 1px solid #e2e8f0; padding-top: 11px; line-height: 1.6; }
 .form-shell { background: #0b0f19; color: #f8fafc; border-radius: 14px; padding: 24px 24px 26px; margin: 22px 0 26px; }
 .form-shell h2 { color: #fff; border-bottom-color: #0ea5e9; margin-top: 0; }
 .form-shell p { color: #cbd5e1; font-size: 15.5px; margin: 0 0 16px; }
@@ -243,6 +251,34 @@ footer { max-width: 880px; margin: 0 auto; padding: 20px; color: #64748b; font-s
   <div class="note-box">
     <strong>Independent, 100% Read-Only Diagnostics:</strong> Just like a licensed home inspector, I never touch or modify your live production systems. You receive a clear, prioritized checklist for your developer to implement&mdash;ensuring zero risk of accidental downtime and a completely unbiased verification re-scan once your team applies the fixes.
     <br><span style="font-size:13.5px;color:#475569;display:inline-block;margin-top:6px;">All GCP Security Audits are point-in-time diagnostic assessments delivered &ldquo;as-is&rdquo; under strict confidentiality with zero auto-remediation.</span>
+  </div>
+
+  <h2>Frequently Asked Questions</h2>
+  <div class="faq-wrap">
+    <details class="faq-item" open>
+      <summary>How do you access our Google Cloud environment safely?</summary>
+      <div class="faq-body">You grant a dedicated, strictly read-only IAM service account using a standard Terraform snippet or Google Cloud Console guide provided during onboarding (<code>roles/iam.securityReviewer</code> and <code>roles/cloudasset.viewer</code> &mdash; never broad Owner, Editor, or Viewer roles). Because the permissions are 100% read-only metadata roles, it is technically impossible for the scanner to modify settings, delete resources, or disrupt production.</div>
+    </details>
+    <details class="faq-item">
+      <summary>Can you see our customer data, database records, or private files?</summary>
+      <div class="faq-body">No. The scanner inspects configuration metadata only&mdash;such as firewall rules, IAM permission bindings, bucket visibility flags, service account key age, and audit logging settings. It never reads the contents of your Cloud Storage files, BigQuery rows, or Cloud SQL tables. All scan outputs also pass through an automated PII sanitization step that strips or masks sensitive identifiers before your report is generated.</div>
+    </details>
+    <details class="faq-item">
+      <summary>Do you fix the security issues for us?</summary>
+      <div class="faq-body">No&mdash;and that is intentional. Just like an independent licensed home inspector, I stay strictly on the diagnostic side so you never have to worry about an outside party modifying live production infrastructure. You receive a clear, prioritized checklist with exact console steps and CLI commands so your internal developer or agency can apply the fixes safely.</div>
+    </details>
+    <details class="faq-item">
+      <summary>How does the complimentary 30-day verification re-scan work?</summary>
+      <div class="faq-body">Once you receive your initial $500 audit report, your engineer has 30 days to apply the recommended fixes. Whenever your team is ready, simply reply to confirm the changes are complete. I re-run the read-only scan, compare the before-and-after JSON diff, and send you a clean Verification Report confirming which issues are resolved. Once verified, you can revoke the temporary read-only IAM access immediately (unless you choose monthly monitoring).</div>
+    </details>
+    <details class="faq-item">
+      <summary>How is the $500/month monitoring different from the $500 one-time audit?</summary>
+      <div class="faq-body">Both use the exact same comprehensive Google Cloud posture scan. The <strong>$500 one-time audit</strong> gives you an initial baseline report plus 1 verification re-scan within 30 days. The <strong>$500/month option</strong> runs an automated read-only check every 30 days that flags any new configuration drift&mdash;such as a newly opened firewall port or public bucket during a future deployment&mdash;with zero long-term contract (cancel anytime).</div>
+    </details>
+    <details class="faq-item">
+      <summary>How long does it take to get our initial report?</summary>
+      <div class="faq-body">Once read-only IAM access is confirmed, the automated scan and manual review are typically delivered within <strong>24 to 48 hours</strong> (1&ndash;2 business days), followed by a 30-minute walkthrough call and 7 days of email Q&amp;A for your engineer.</div>
+    </details>
   </div>
 
   <h2>Resume, Service Agreement &amp; Live Production Proof (Swipe to View)</h2>
