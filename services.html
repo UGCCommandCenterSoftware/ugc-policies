@@ -83,6 +83,12 @@ a { color: #0369a1; }
 .svc-card ul { margin: 8px 0 14px; padding-left: 20px; font-size: 15.5px; }
 .svc-card li { margin: 6px 0; }
 .note-box { background: #f0f9ff; border: 1px solid #bae6fd; border-left: 4px solid #0ea5e9; border-radius: 8px; padding: 14px 16px; font-size: 15px; margin: 18px 0 24px; color: #1e293b; }
+.cmp-wrap { overflow-x: auto; margin: 14px 0 24px; border: 1px solid #cbd5e1; border-radius: 12px; }
+.cmp-table { width: 100%; border-collapse: collapse; font-size: 14.5px; background: #fff; }
+.cmp-table th, .cmp-table td { text-align: left; padding: 11px 13px; border-bottom: 1px solid #e2e8f0; }
+.cmp-table th { background: #0f172a; color: #f8fafc; font-size: 13.5px; text-transform: uppercase; letter-spacing: .4px; }
+.cmp-table tr.highlight td { background: #ecfdf5; font-weight: 700; color: #064e3b; border-top: 2px solid #10b981; border-bottom: 2px solid #10b981; }
+.cmp-table tr:last-child td { border-bottom: none; }
 .form-shell { background: #0b0f19; color: #f8fafc; border-radius: 14px; padding: 24px 24px 26px; margin: 22px 0 26px; }
 .form-shell h2 { color: #fff; border-bottom-color: #0ea5e9; margin-top: 0; }
 .form-shell p { color: #cbd5e1; font-size: 15.5px; margin: 0 0 16px; }
@@ -193,6 +199,46 @@ footer { max-width: 880px; margin: 0 auto; padding: 20px; color: #64748b; font-s
       </div>
       <a href="#project-intake" style="font-weight:800;color:#0369a1;text-decoration:none;">Request a Custom Quote &darr;</a>
     </div>
+  </div>
+
+  <h2>How My Fixed-Fee GCP Health Check Compares</h2>
+  <div class="cmp-wrap">
+    <table class="cmp-table">
+      <thead>
+        <tr>
+          <th>Provider Type</th>
+          <th>Typical Cost</th>
+          <th>Turnaround</th>
+          <th>Best Fit</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>Enterprise Audit / Big Security Firm</strong></td>
+          <td>$15,000 &ndash; $50,000+</td>
+          <td>4 &ndash; 8 weeks</td>
+          <td>Formal SOC 2 / ISO / Penetration Testing</td>
+        </tr>
+        <tr>
+          <td><strong>Boutique Cloud Security Agency</strong></td>
+          <td>$5,000 &ndash; $15,000 ($200&ndash;$350/hr)</td>
+          <td>1 &ndash; 3 weeks</td>
+          <td>Multi-cloud corporate engagements</td>
+        </tr>
+        <tr>
+          <td><strong>Independent GCP Security Consultant</strong></td>
+          <td>$1,000 &ndash; $3,000 ($100&ndash;$175/hr)</td>
+          <td>3 &ndash; 7 days</td>
+          <td>Custom hourly architecture &amp; review</td>
+        </tr>
+        <tr class="highlight">
+          <td>Ben Royal &mdash; Read-Only GCP Health Check</td>
+          <td>$299 Starter / $500 Full Project</td>
+          <td>24 &ndash; 48 hours</td>
+          <td>Fast, read-only CIS posture check + HTML/PDF report &amp; 7-day engineer Q&amp;A</td>
+        </tr>
+      </tbody>
+    </table>
   </div>
 
   <div class="note-box">
