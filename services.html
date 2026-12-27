@@ -151,9 +151,7 @@ footer { max-width: 880px; margin: 0 auto; padding: 20px; color: #64748b; font-s
 </header>
 
 <main>
-  <div id="submittedBanner" class="success-banner">
-    &#9989; Thank you! Your project brief has been sent directly to <strong>Ben Royal (benroyal.support@gmail.com)</strong>. I will review your setup and email you back a clear written proposal and next steps.
-  </div>
+  <div id="submittedBanner" class="success-banner" aria-live="polite" hidden></div>
 
   <h1>Ben Royal &mdash; Google Cloud Security &amp; AI Automation Consultant</h1>
   <p class="meta">Systems Architect &amp; Creator of <strong>UGC Command Center Software</strong> &middot; Remote &amp; Westchester / NYC Metro</p>
@@ -391,7 +389,11 @@ footer { max-width: 880px; margin: 0 auto; padding: 20px; color: #64748b; font-s
 <script>
 if (window.location.search.indexOf("submitted=1") !== -1) {
   var b = document.getElementById("submittedBanner");
-  if (b) b.classList.add("show");
+  if (b) {
+    b.innerHTML = "&#9989; Thank you! Your project brief has been sent directly to <strong>Ben Royal (benroyal.support@gmail.com)</strong>. I will review your setup and email you back a clear written proposal and next steps.";
+    b.hidden = false;
+    b.classList.add("show");
+  }
   if (typeof gtag === "function") {
     gtag("event", "consulting_brief_submitted", { event_category: "consulting", event_label: "services_intake_form" });
   }
