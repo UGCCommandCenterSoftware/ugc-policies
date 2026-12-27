@@ -89,6 +89,10 @@ a { color: #0369a1; }
 .cmp-table th { background: #0f172a; color: #f8fafc; font-size: 13.5px; text-transform: uppercase; letter-spacing: .4px; }
 .cmp-table tr.highlight td { background: #ecfdf5; font-weight: 700; color: #064e3b; border-top: 2px solid #10b981; border-bottom: 2px solid #10b981; }
 .cmp-table tr:last-child td { border-bottom: none; }
+.diff-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin: 14px 0 24px; }
+.diff-card { background: #f8fafc; border: 1px solid #cbd5e1; border-left: 4px solid #0f766e; border-radius: 10px; padding: 15px 16px; }
+.diff-card strong { display: block; color: #0b0f19; font-size: 15.5px; margin-bottom: 4px; }
+.diff-card p { margin: 0; font-size: 14.5px; color: #334155; line-height: 1.55; }
 .faq-wrap { margin: 14px 0 26px; }
 .faq-item { background: #f8fafc; border: 1px solid #cbd5e1; border-radius: 10px; margin-bottom: 10px; overflow: hidden; }
 .faq-item summary { list-style: none; cursor: pointer; padding: 14px 16px; font-weight: 800; font-size: 15.5px; color: #0b0f19; display: flex; justify-content: space-between; align-items: center; gap: 12px; }
@@ -134,7 +138,7 @@ a { color: #0369a1; }
 .slider-counter { width: 100%; text-align: center; font-size: 13px; font-weight: 600; color: #64748b; }
 footer { max-width: 880px; margin: 0 auto; padding: 20px; color: #64748b; font-size: 15px; text-align: center; }
 @media (max-width: 720px) {
-  .svc-grid, .form-grid { grid-template-columns: 1fr; }
+  .svc-grid, .form-grid, .diff-grid { grid-template-columns: 1fr; }
   h1 { font-size: 26px; }
   .bar a.brand img { height: auto; max-height: 115px; }
 }
@@ -243,6 +247,60 @@ footer { max-width: 880px; margin: 0 auto; padding: 20px; color: #64748b; font-s
           <td>$500 Flat (or $500/mo Monthly Monitoring)</td>
           <td>2 &ndash; 3 business days (within 72 hours)</td>
           <td>Fast, read-only CIS posture audit delivered as a plain-English HTML/PDF report, 1 verification re-scan (30 days) &amp; 7-day email Q&amp;A</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h2>Why Small Teams Choose This Over $60K+/yr Enterprise Tools &amp; Native Consoles</h2>
+  <p style="font-size:15.5px;margin:0 0 12px;color:#334155;"><em>&ldquo;Doesn&rsquo;t Google Cloud already have built-in security tools?&rdquo;</em> Yes&mdash;and here is the exact gap this read-only audit fills for startups and small businesses:</p>
+  <div class="diff-grid">
+    <div class="diff-card">
+      <strong>1. Predictable $500 Flat Pricing</strong>
+      <p>Enterprise CSPM platforms (like Wiz or Orca) start at $60,000+/year, and Google Security Command Center Premium is consumption-based. You get a focused GCP posture audit at one predictable $500 flat fee.</p>
+    </div>
+    <div class="diff-card">
+      <strong>2. Complementary Cloud Configuration Layer</strong>
+      <p>Code scanners check application code; this audit checks live Google Cloud configuration. Even clean, patched code can still sit behind an exposed Cloud Storage bucket, open firewall, or over-privileged IAM key.</p>
+    </div>
+    <div class="diff-card">
+      <strong>3. Plain-English Priority (Zero Alert Fatigue)</strong>
+      <p>Native enterprise consoles generate high alert volume designed for dedicated security teams. You receive a clear, prioritized plain-English PDF checklist built for founders and developers to act on immediately.</p>
+    </div>
+    <div class="diff-card">
+      <strong>4. 100% Read-Only &ldquo;Home Inspector&rdquo; Safety</strong>
+      <p>Operates strictly with read-only metadata IAM roles (<code>roles/iam.securityReviewer</code> &amp; <code>roles/cloudasset.viewer</code>). Zero changes to production, zero downtime risk, and an unbiased verification re-scan.</p>
+    </div>
+  </div>
+
+  <div class="cmp-wrap">
+    <table class="cmp-table">
+      <thead>
+        <tr>
+          <th>Tool / Service</th>
+          <th>Primary Focus</th>
+          <th>Pricing Model</th>
+          <th>Best For</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr class="highlight">
+          <td>Ben Royal &mdash; Read-Only GCP Security Audit</td>
+          <td>Live GCP configuration (IAM, Cloud Storage, firewalls, stale keys, audit logs)</td>
+          <td>$500 flat one-time (or $500/mo optional monitoring)</td>
+          <td>Small businesses &amp; startups without a dedicated security team wanting an affordable, plain-English diagnostic</td>
+        </tr>
+        <tr>
+          <td><strong>Google Security Command Center (SCC)</strong></td>
+          <td>Native GCP security hub (posture, threat detection, compliance)</td>
+          <td>Standard is free; Premium/Enterprise are consumption-based</td>
+          <td>Organizations with existing cloud security engineers managing alert volume</td>
+        </tr>
+        <tr>
+          <td><strong>Google CodeMender</strong></td>
+          <td>AI-powered application source code security agent (find-verify-patch loop)</td>
+          <td>Preview / consumption-based token pricing</td>
+          <td>Enterprise AppSec teams with a large source-code vulnerability backlog</td>
         </tr>
       </tbody>
     </table>
