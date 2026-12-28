@@ -217,7 +217,7 @@ footer { max-width: 880px; margin: 0 auto; padding: 20px; color: #64748b; font-s
         <p style="font-size:15px;margin:0 0 8px;">Safe &ldquo;Home Inspector&rdquo; GCP security assessment &amp; IAM posture review with <strong>zero production changes</strong>.</p>
         <ul>
           <li>Full <strong>GCP IAM audit &amp; Google Cloud misconfiguration review</strong>: public Cloud Storage buckets, open <code>0.0.0.0/0</code> SSH/RDP firewalls, stale service account keys (&gt;90 days), primitive IAM roles &amp; Cloud Audit Logs &mdash; <a href="#faq-what-we-scan" class="js-open-scan-faq" style="font-weight:700;color:#0f766e;">Not sure what these mean? See layman&rsquo;s terms &darr;</a></li>
-          <li>Least-privilege metadata access only (<code>roles/iam.securityReviewer</code> + <code>roles/cloudasset.viewer</code>)</li>
+          <li>Least-privilege metadata access only (<code>roles/iam.securityReviewer</code> + <code>roles/cloudasset.viewer</code>, plus optional <code>roles/securitycenter.viewer</code>)</li>
           <li><strong>CIS benchmark audit (GCP)</strong> HTML &amp; PDF Diagnostic Report written in layman&rsquo;s terms with prioritized fixes your engineer can verify and apply</li>
           <li><strong>$500 Flat One-Time Audit:</strong> Includes initial scan + <strong>1 Free Verification Re-Scan (within 30 days)</strong> after your engineer applies fixes, plus 7-day Q&amp;A</li>
           <li><strong>Optional Monthly Drift Monitoring ($500/month, cancel anytime):</strong> Automated monthly read-only scan + &ldquo;New Findings Since Last Scan&rdquo; diff report</li>
@@ -299,7 +299,7 @@ footer { max-width: 880px; margin: 0 auto; padding: 20px; color: #64748b; font-s
     </div>
     <div class="diff-card">
       <strong>4. 100% Read-Only &ldquo;Home Inspector&rdquo; Safety</strong>
-      <p>Operates strictly with read-only metadata IAM roles (<code>roles/iam.securityReviewer</code> &amp; <code>roles/cloudasset.viewer</code>). Zero changes to production, zero downtime risk, and an unbiased verification re-scan.</p>
+      <p>Operates strictly with read-only metadata IAM roles (<code>roles/iam.securityReviewer</code>, <code>roles/cloudasset.viewer</code> &amp; optional <code>roles/securitycenter.viewer</code>). Zero changes to production, zero downtime risk, and an unbiased verification re-scan.</p>
     </div>
   </div>
 
@@ -373,7 +373,7 @@ footer { max-width: 880px; margin: 0 auto; padding: 20px; color: #64748b; font-s
     </details>
     <details class="faq-item">
       <summary>How do you access our Google Cloud environment safely?</summary>
-      <div class="faq-body">You grant a dedicated, strictly read-only IAM service account using a standard Terraform snippet or Google Cloud Console guide provided during onboarding (<code>roles/iam.securityReviewer</code> and <code>roles/cloudasset.viewer</code> &mdash; never broad Owner, Editor, or Viewer roles). Because the permissions are 100% read-only metadata roles, it is technically impossible for the scanner to modify settings, delete resources, or disrupt production.</div>
+      <div class="faq-body">You grant a dedicated, strictly read-only IAM service account using a standard Terraform snippet or Google Cloud Console guide provided during onboarding (<code>roles/iam.securityReviewer</code>, <code>roles/cloudasset.viewer</code>, and optional <code>roles/securitycenter.viewer</code> &mdash; never broad Owner, Editor, or Viewer roles). Because the permissions are 100% read-only metadata roles, it is technically impossible for the scanner to modify settings, delete resources, or disrupt production.</div>
     </details>
     <details class="faq-item">
       <summary>Can you see our customer data, database records, or private files?</summary>
