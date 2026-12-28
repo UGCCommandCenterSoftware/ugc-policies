@@ -383,6 +383,45 @@ footer { max-width: 880px; margin: 0 auto; padding: 20px; color: #64748b; font-s
     </details>
   </div>
 
+  <h2>Live Preview: Read-Only GCP Security Scanner, Sample Report &amp; Outreach Tools (3 Slides)</h2>
+  <p style="font-size:15.5px;margin:0 0 12px;color:#334155;">See the exact Read-Only GCP Security Posture Scanner dashboard, the plain-English CIS-mapped Diagnostic Report delivered to clients, and the standalone Outreach Command Helper:</p>
+  <div class="slider-shell" id="gcp-slider">
+    <div class="slider-viewport" id="g-viewport">
+      <div class="slider-track" id="g-track">
+        <div class="slide">
+          <div class="slide-title">1. Read-Only GCP Security Posture Scanner Dashboard</div>
+          <img src="portfolio-gcp-scanner-ui.jpg" alt="Ben Royal Read-Only GCP Security Posture Scanner dashboard inspecting IAM, Cloud Storage, Firewalls, Service Account Keys, and Audit Logs with zero write access" loading="lazy">
+          <p style="text-align:center;font-size:14px;color:#475569;margin:9px 0 0;">&ldquo;Home Inspector&rdquo; GCP security engine&mdash;runs least-privilege read-only metadata scans (CIS GCP mapped) with automated PII sanitization and before-and-after state diffing.</p>
+        </div>
+
+        <div class="slide">
+          <div class="slide-title">2. Branded Client Diagnostic Report (Executive Score &amp; Prioritized Fix Checklist)</div>
+          <img src="portfolio-gcp-diagnostic-report.jpg" alt="Sample Read-Only GCP Security Diagnostic Report showing 16/100 Security Posture Score, 2 Critical, 4 High, 2 Medium CIS-mapped findings and plain-English fix steps" loading="lazy">
+          <p style="text-align:center;font-size:14px;color:#475569;margin:9px 0 0;">Delivered electronically as both HTML &amp; PDF within 2&ndash;3 business days&mdash;complete with Posture Score, New vs. Prior diff counts, and exact fix steps for your developer.</p>
+          <div class="dl-row">
+            <a class="btn-dl green" href="Sample_Client_Diagnostic_Report.pdf" target="_blank" rel="noopener">&#128196; Open / Download Sample Diagnostic Report (PDF)</a>
+          </div>
+        </div>
+
+        <div class="slide">
+          <div class="slide-title">3. 1-Click Job &amp; Freelance Proposal Command Helper (Zero-Server HTML/JS App)</div>
+          <img src="portfolio-command-helper.jpg" alt="Ben Royal 1-Click Job and Freelance Proposal Command Helper with 8 pre-loaded boards and Daily 5-Slot Boolean and Startup Google X-Ray Launcher" loading="lazy">
+          <p style="text-align:center;font-size:14px;color:#475569;margin:9px 0 0;">Standalone offline HTML/JS productivity app featuring 8 pre-loaded boards, 5-slot Boolean &amp; Google X-Ray startup ATS launchers, live pitch personalization, 1-click clipboard workflows, and CSV tracking.</p>
+        </div>
+      </div>
+    </div>
+    <div class="slider-controls">
+      <button type="button" class="slider-nav" id="g-prev">&lsaquo; Prev</button>
+      <div class="slider-dots" id="g-dots">
+        <button type="button" class="slider-dot active" data-slide="0" aria-label="Slide 1: GCP Security Scanner Dashboard"></button>
+        <button type="button" class="slider-dot" data-slide="1" aria-label="Slide 2: Sample Diagnostic Report"></button>
+        <button type="button" class="slider-dot" data-slide="2" aria-label="Slide 3: Outreach Command Helper"></button>
+      </div>
+      <button type="button" class="slider-nav" id="g-next">Next &rsaquo;</button>
+      <span class="slider-counter" id="g-counter">Slide 1 of 3</span>
+    </div>
+  </div>
+
   <h2>Resume, Service Agreement &amp; Live Production Proof (Swipe to View)</h2>
   <div class="slider-shell" id="portfolio-slider">
     <div class="slider-viewport" id="p-viewport">
@@ -624,6 +663,7 @@ if (window.location.search.indexOf("submitted=1") !== -1) {
       startX = null;
     }, { passive: true });
   }
+  initSlider("g-track", "g-viewport", "g-prev", "g-next", "g-counter", "#g-dots .slider-dot");
   initSlider("p-track", "p-viewport", "p-prev", "p-next", "p-counter", "#p-dots .slider-dot");
   initSlider("b-track", "b-viewport", "b-prev", "b-next", "b-counter", "#b-dots .slider-dot");
 })();
