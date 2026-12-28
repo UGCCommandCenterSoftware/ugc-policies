@@ -124,16 +124,20 @@ a { color: #0369a1; }
 .slider-track { display: flex; transition: transform .35s cubic-bezier(.4,0,.2,1); will-change: transform; align-items: stretch; }
 .slide { flex: 0 0 100%; min-width: 100%; padding: 18px; box-sizing: border-box; display: flex; flex-direction: column; justify-content: space-between; }
 .slide-title { font-size: 16.5px; font-weight: 800; color: #0b0f19; text-align: center; margin: 0 0 10px; }
-.slide img { width: 100%; height: auto; max-height: 460px; object-fit: contain; display: block; margin: 0 auto; border-radius: 8px; border: 1px solid #cbd5e1; background: #fff; cursor: zoom-in; transition: transform .15s ease, box-shadow .15s ease; }
-.slide img:hover { transform: scale(1.01); box-shadow: 0 6px 20px rgba(15,23,42,.15); }
-.zoom-hint { display: inline-flex; align-items: center; justify-content: center; gap: 5px; margin: 8px auto 0; padding: 5px 13px; border-radius: 999px; border: 1px solid #bae6fd; background: #f0f9ff; color: #0369a1; font-size: 12.5px; font-weight: 700; cursor: zoom-in; font-family: inherit; transition: background .15s, color .15s; }
-.zoom-hint:hover { background: #0ea5e9; color: #fff; border-color: #0ea5e9; }
-.img-lightbox { position: fixed; inset: 0; background: rgba(7,13,26,.92); display: none; align-items: center; justify-content: center; flex-direction: column; padding: 24px; z-index: 9999; cursor: zoom-out; }
-.img-lightbox.open { display: flex; }
-.img-lightbox img { max-width: 96vw; max-height: 86vh; width: auto; height: auto; border-radius: 10px; box-shadow: 0 20px 60px rgba(0,0,0,.6); border: 1px solid #334155; background: #0b1120; cursor: default; }
-.img-lightbox-cap { color: #e2e8f0; font-size: 14.5px; font-weight: 700; margin-top: 12px; text-align: center; max-width: 90vw; }
-.img-lightbox-close { position: fixed; top: 16px; right: 20px; background: #0f172a; color: #fff; border: 1px solid #475569; border-radius: 999px; width: 42px; height: 42px; font-size: 24px; line-height: 1; cursor: pointer; display: flex; align-items: center; justify-content: center; }
-.img-lightbox-close:hover { background: #0ea5e9; color: #052e23; border-color: #38bdf8; }
+.shot-trigger { position: relative; display: block; width: 100%; padding: 0; border: 2px solid #cbd5e1; border-radius: 10px; overflow: hidden; background: #fff; cursor: zoom-in; text-align: left; }
+.shot-trigger:hover, .shot-trigger:focus-visible { border-color: #0ea5e9; outline: none; }
+.shot-badge { position: absolute; right: 10px; bottom: 10px; background: rgba(11,15,25,.88); color: #f8fafc; padding: 5px 11px; border-radius: 999px; font-size: 12.5px; font-weight: 700; pointer-events: none; }
+.slide img { width: 100%; height: auto; max-height: 460px; object-fit: contain; display: block; margin: 0 auto; border-radius: 8px; background: #fff; }
+.lightbox { display: none; position: fixed; inset: 0; z-index: 9999; background: rgba(11,15,25,.94); flex-direction: column; padding: 14px; }
+.lightbox.open { display: flex; }
+.lb-bar { display: flex; justify-content: flex-end; gap: 10px; margin-bottom: 10px; flex-wrap: wrap; }
+.lb-btn { background: #1e293b; color: #f8fafc; border: 1px solid #475569; border-radius: 8px; padding: 8px 14px; font-size: 15px; font-weight: 700; cursor: pointer; }
+.lb-btn:hover { background: #334155; }
+.lb-stage { flex: 1; overflow: auto; -webkit-overflow-scrolling: touch; display: flex; align-items: center; justify-content: center; }
+.lb-stage img { max-width: 100%; max-height: 100%; object-fit: contain; border-radius: 6px; cursor: zoom-in; background: #fff; }
+.lightbox.zoomed .lb-stage { align-items: flex-start; justify-content: flex-start; }
+.lightbox.zoomed .lb-stage img { max-width: none; max-height: none; width: var(--lb-zoom-w, 1820px); height: auto; cursor: zoom-out; }
+.lb-caption { color: #cbd5e1; text-align: center; font-size: 14px; margin: 10px 0 0; }
 .doc-preview { background: #fff; border: 1px solid #cbd5e1; border-top: 4px solid #0f2942; border-radius: 10px; padding: 18px 20px; font-size: 14.5px; line-height: 1.5; color: #1e293b; }
 .doc-preview h3 { margin: 0 0 2px; font-size: 18px; color: #0f2942; }
 .doc-preview .subline { font-size: 13.5px; font-weight: 700; color: #0284c7; margin: 0 0 10px; }
@@ -651,10 +655,15 @@ footer { max-width: 880px; margin: 0 auto; padding: 20px; color: #64748b; font-s
   Ben Royal &mdash; Google Cloud Security Audits &amp; AI Automation Consultant &middot; Creator of UGC Command Center Software &middot; <a href="mailto:benroyal.support@gmail.com">benroyal.support@gmail.com</a>
 </footer>
 
-<div id="imgLightbox" class="img-lightbox" role="dialog" aria-modal="true" aria-label="Magnified screenshot preview">
-  <button type="button" class="img-lightbox-close" id="imgLightboxClose" aria-label="Close magnified image">&times;</button>
-  <img id="imgLightboxImg" src="" alt="">
-  <div id="imgLightboxCap" class="img-lightbox-cap"></div>
+<div class="lightbox" id="img-lightbox" role="dialog" aria-modal="true" aria-label="Enlarged Screenshot Viewer">
+  <div class="lb-bar">
+    <button type="button" class="lb-btn" id="lb-zoom-btn">&#128269; Zoom In (Full Detail)</button>
+    <button type="button" class="lb-btn" id="lb-close-btn">&times; Close (Esc)</button>
+  </div>
+  <div class="lb-stage" id="lb-stage">
+    <img src="" id="lb-img" alt="Enlarged preview">
+  </div>
+  <p class="lb-caption" id="lb-caption"></p>
 </div>
 
 <script>
@@ -694,42 +703,66 @@ if (window.location.search.indexOf("submitted=1") !== -1) {
     vp.addEventListener("touchend", function (e) {
       if (startX === null) return;
       var dx = startX - (e.changedTouches && e.changedTouches[0] ? e.changedTouches[0].clientX : startX);
-      if (Math.abs(dx) > 40) go(dx > 0 ? idx + 1 : idx - 1);
+      if (Math.abs(dx) > 40) { swipedUntil = Date.now() + 400; go(dx > 0 ? idx + 1 : idx - 1); }
       startX = null;
     }, { passive: true });
   }
+  var swipedUntil = 0;
   initSlider("g-track", "g-viewport", "g-prev", "g-next", "g-counter", "#g-dots .slider-dot");
   initSlider("a-track", "a-viewport", "a-prev", "a-next", "a-counter", "#a-dots .slider-dot");
   initSlider("p-track", "p-viewport", "p-prev", "p-next", "p-counter", "#p-dots .slider-dot");
   initSlider("b-track", "b-viewport", "b-prev", "b-next", "b-counter", "#b-dots .slider-dot");
 
-  var lb = document.getElementById("imgLightbox");
-  var lbImg = document.getElementById("imgLightboxImg");
-  var lbCap = document.getElementById("imgLightboxCap");
-  var lbClose = document.getElementById("imgLightboxClose");
-  function openLb(img) {
-    if (!img || !lb) return;
+  var box = document.getElementById("img-lightbox");
+  var zoomBtn = document.getElementById("lb-zoom-btn");
+  var closeBtn = document.getElementById("lb-close-btn");
+  var stage = document.getElementById("lb-stage");
+  var lbImg = document.getElementById("lb-img");
+  var lbCaption = document.getElementById("lb-caption");
+  var lastTrigger = null;
+
+  function setZoomed(flag) {
+    box.classList.toggle("zoomed", flag);
+    zoomBtn.textContent = flag ? "Fit to Screen" : "\uD83D\uDD0D Zoom In (Full Detail)";
+    if (flag && stage) { stage.scrollTop = 0; stage.scrollLeft = 0; }
+  }
+  function closeBox() {
+    box.classList.remove("open");
+    setZoomed(false);
+    if (lastTrigger) lastTrigger.focus();
+  }
+  document.querySelectorAll(".slide img").forEach(function (img) {
     var slide = img.closest(".slide");
     var titleEl = slide ? slide.querySelector(".slide-title") : null;
-    lbImg.src = img.currentSrc || img.src;
-    lbImg.alt = img.alt || "";
-    lbCap.textContent = titleEl ? titleEl.textContent : (img.alt || "");
-    lb.classList.add("open");
-  }
-  function closeLb() { lb.classList.remove("open"); lbImg.src = ""; }
-  document.querySelectorAll(".slide img").forEach(function (img) {
-    img.title = "Click to magnify full screen";
+    var caption = titleEl ? titleEl.textContent : (img.alt || "Enlarged preview");
     var btn = document.createElement("button");
     btn.type = "button";
-    btn.className = "zoom-hint";
-    btn.innerHTML = "&#128269; Click to Magnify Full Screen";
-    img.insertAdjacentElement("afterend", btn);
-    img.addEventListener("click", function () { openLb(img); });
-    btn.addEventListener("click", function () { openLb(img); });
+    btn.className = "shot-trigger";
+    btn.setAttribute("aria-label", "Magnify " + caption);
+    img.parentNode.insertBefore(btn, img);
+    btn.appendChild(img);
+    var badge = document.createElement("span");
+    badge.className = "shot-badge";
+    badge.innerHTML = "&#128269; Click to Magnify";
+    btn.appendChild(badge);
+    btn.addEventListener("click", function () {
+      if (Date.now() < swipedUntil) return;
+      lastTrigger = btn;
+      lbImg.src = img.getAttribute("src");
+      lbImg.alt = img.getAttribute("alt") || caption;
+      box.style.setProperty("--lb-zoom-w", Math.max(img.naturalWidth || 1820, 1400) + "px");
+      if (lbCaption) lbCaption.textContent = caption;
+      if (stage) { stage.scrollTop = 0; stage.scrollLeft = 0; }
+      box.classList.add("open");
+      setZoomed(false);
+      closeBtn.focus();
+    });
   });
-  lbClose.addEventListener("click", closeLb);
-  lb.addEventListener("click", function (e) { if (e.target === lb) closeLb(); });
-  document.addEventListener("keydown", function (e) { if (e.key === "Escape" && lb.classList.contains("open")) closeLb(); });
+  zoomBtn.addEventListener("click", function () { setZoomed(!box.classList.contains("zoomed")); });
+  lbImg.addEventListener("click", function (e) { e.stopPropagation(); setZoomed(!box.classList.contains("zoomed")); });
+  closeBtn.addEventListener("click", closeBox);
+  box.addEventListener("click", function (e) { if (e.target === box || e.target === stage) closeBox(); });
+  document.addEventListener("keydown", function (e) { if (e.key === "Escape" && box.classList.contains("open")) closeBox(); });
 })();
 </script>
 </body>
