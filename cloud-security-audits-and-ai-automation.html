@@ -98,12 +98,14 @@ a { color: #0369a1; }
 .diff-card { background: #f8fafc; border: 1px solid #cbd5e1; border-left: 4px solid #0f766e; border-radius: 10px; padding: 15px 16px; }
 .diff-card strong { display: block; color: #0b0f19; font-size: 15.5px; margin-bottom: 4px; }
 .diff-card p { margin: 0; font-size: 14.5px; color: #334155; line-height: 1.55; }
-.scanner-cmp-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; margin: 14px 0 24px; }
+.scanner-cmp-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin: 14px 0 24px; }
 .scanner-box { background: #f8fafc; border: 1px solid #cbd5e1; border-top: 4px solid #64748b; border-radius: 12px; padding: 16px; display: flex; flex-direction: column; gap: 8px; }
 .scanner-box.mine { background: #ecfdf5; border-color: #10b981; border-top: 4px solid #0f766e; box-shadow: 0 4px 14px rgba(16,185,129,.12); }
 .scanner-tag { display: inline-block; align-self: flex-start; font-size: 11.5px; font-weight: 800; text-transform: uppercase; letter-spacing: .5px; padding: 3px 9px; border-radius: 999px; background: #e2e8f0; color: #334155; }
 .scanner-box.mine .scanner-tag { background: #0f766e; color: #fff; }
-.scanner-box h3 { margin: 2px 0 2px; font-size: 16.5px; color: #0b0f19; line-height: 1.3; }
+.scanner-box h3 { margin: 2px 0 0; font-size: 16.5px; color: #0b0f19; line-height: 1.3; }
+.scanner-price { font-size: 15px; font-weight: 800; color: #0369a1; margin: 0 0 2px; }
+.scanner-box.mine .scanner-price { color: #0f766e; }
 .scanner-box ul { margin: 0; padding-left: 18px; font-size: 14px; color: #334155; line-height: 1.5; }
 .scanner-box li { margin: 5px 0; }
 .scanner-box.mine li { color: #064e3b; }
@@ -305,33 +307,44 @@ footer { max-width: 880px; margin: 0 auto; padding: 20px; color: #64748b; font-s
     <div class="scanner-box mine">
       <span class="scanner-tag">Ben Royal &mdash; My Scanner</span>
       <h3>Read-Only GCP Security Audit</h3>
+      <div class="scanner-price">$500 Flat One-Time &middot; or $500/mo (Cancel Anytime)</div>
       <ul>
         <li><strong>What It Scans:</strong> Live Google Cloud configuration &mdash; IAM roles, public Cloud Storage buckets, open SSH/RDP firewalls, stale keys (&gt;90 days) &amp; Cloud Audit Logs.</li>
-        <li><strong>What Mine Does Differently:</strong> Delivers a prioritized HTML/PDF checklist written in <strong>layman&rsquo;s terms</strong>, runs 100% read-only with zero production risk, strips PII automatically, and includes a before-and-after verification re-scan (within 30 days).</li>
-        <li><strong>Pricing:</strong> $500 flat one-time (or $500/mo optional monthly drift monitoring).</li>
+        <li><strong>What Mine Does Differently:</strong> Delivers a prioritized HTML/PDF checklist written in <strong>layman&rsquo;s terms</strong>, runs 100% read-only with zero production risk, strips PII automatically, and includes a before-and-after verification re-scan (within 30 days) with no annual contract.</li>
         <li><strong>Best For:</strong> Small businesses &amp; startups without a dedicated security team.</li>
       </ul>
     </div>
 
     <div class="scanner-box">
       <span class="scanner-tag">Google Native Tool #1</span>
-      <h3>Google Security Command Center (SCC)</h3>
+      <h3>Google Security Command Center (SCC) Premium</h3>
+      <div class="scanner-price">$1,250+/mo Minimum ($15,000/yr) &middot; or ~$300&ndash;$2,000+/mo PAYG</div>
       <ul>
-        <li><strong>What It Scans:</strong> Native GCP security hub covering cloud posture, threat detection, and compliance across enterprise environments.</li>
-        <li><strong>How It Differs From Mine:</strong> Generates high volumes of raw technical alerts and requires an internal cloud security engineer to configure, filter, and prioritize.</li>
-        <li><strong>Pricing:</strong> Standard tier is free; Premium &amp; Enterprise tiers are consumption-based (costs scale with cloud usage).</li>
-        <li><strong>Best For:</strong> Mid-to-large organizations with existing security engineers.</li>
+        <li><strong>What It Scans:</strong> Native GCP security hub for cloud posture, threat detection, and compliance across enterprise environments. <em>(Standard tier is free but basic alerts only.)</em></li>
+        <li><strong>How It Differs From Mine:</strong> Generates high volumes of raw technical alerts and requires an internal cloud security engineer to configure, filter, and interpret.</li>
+        <li><strong>Best For:</strong> Mid-to-large organizations with existing in-house security engineers.</li>
       </ul>
     </div>
 
     <div class="scanner-box">
       <span class="scanner-tag">Google Native Tool #2</span>
       <h3>Google CodeMender</h3>
+      <div class="scanner-price">Variable AI Token Billing (~$100&ndash;$1,000+/mo by Codebase Size)</div>
       <ul>
-        <li><strong>What It Scans:</strong> Application <strong>source code</strong> (software code repositories), not live Google Cloud settings.</li>
-        <li><strong>How It Differs From Mine:</strong> Autonomously finds, verifies, and patches bugs inside source code &mdash; it does <strong>not</strong> check if your Cloud Storage bucket is public or your firewall port is wide open. Complementary layer to my scanner.</li>
-        <li><strong>Pricing:</strong> Preview / consumption-based token pricing.</li>
+        <li><strong>What It Scans:</strong> Application <strong>source code</strong> repositories (software code bugs), not live Google Cloud infrastructure settings.</li>
+        <li><strong>How It Differs From Mine:</strong> Autonomously finds and patches bugs inside app source code &mdash; it does <strong>not</strong> check if your Cloud Storage bucket is public, your firewall port is open, or your IAM keys are stale. Complementary layer to my scanner.</li>
         <li><strong>Best For:</strong> Enterprise AppSec teams with a large source-code vulnerability backlog.</li>
+      </ul>
+    </div>
+
+    <div class="scanner-box">
+      <span class="scanner-tag">Enterprise CSPM Platforms</span>
+      <h3>Wiz / Orca Security</h3>
+      <div class="scanner-price">$5,000+/mo ($60,000+/yr Typical Annual Contract)</div>
+      <ul>
+        <li><strong>What It Scans:</strong> Full multi-cloud enterprise infrastructure (AWS, Azure, GCP, containers, and workloads).</li>
+        <li><strong>How It Differs From Mine:</strong> Built for large corporations with dedicated security teams and enterprise budgets &mdash; expensive annual contracts that are overkill for small businesses needing a fast, flat-fee GCP checkup.</li>
+        <li><strong>Best For:</strong> Large enterprises with multi-cloud security operations teams.</li>
       </ul>
     </div>
   </div>
