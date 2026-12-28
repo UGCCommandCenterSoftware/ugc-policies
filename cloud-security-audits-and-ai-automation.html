@@ -98,6 +98,15 @@ a { color: #0369a1; }
 .diff-card { background: #f8fafc; border: 1px solid #cbd5e1; border-left: 4px solid #0f766e; border-radius: 10px; padding: 15px 16px; }
 .diff-card strong { display: block; color: #0b0f19; font-size: 15.5px; margin-bottom: 4px; }
 .diff-card p { margin: 0; font-size: 14.5px; color: #334155; line-height: 1.55; }
+.scanner-cmp-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; margin: 14px 0 24px; }
+.scanner-box { background: #f8fafc; border: 1px solid #cbd5e1; border-top: 4px solid #64748b; border-radius: 12px; padding: 16px; display: flex; flex-direction: column; gap: 8px; }
+.scanner-box.mine { background: #ecfdf5; border-color: #10b981; border-top: 4px solid #0f766e; box-shadow: 0 4px 14px rgba(16,185,129,.12); }
+.scanner-tag { display: inline-block; align-self: flex-start; font-size: 11.5px; font-weight: 800; text-transform: uppercase; letter-spacing: .5px; padding: 3px 9px; border-radius: 999px; background: #e2e8f0; color: #334155; }
+.scanner-box.mine .scanner-tag { background: #0f766e; color: #fff; }
+.scanner-box h3 { margin: 2px 0 2px; font-size: 16.5px; color: #0b0f19; line-height: 1.3; }
+.scanner-box ul { margin: 0; padding-left: 18px; font-size: 14px; color: #334155; line-height: 1.5; }
+.scanner-box li { margin: 5px 0; }
+.scanner-box.mine li { color: #064e3b; }
 .faq-wrap { margin: 14px 0 26px; }
 .faq-item { background: #f8fafc; border: 1px solid #cbd5e1; border-radius: 10px; margin-bottom: 10px; overflow: hidden; }
 .faq-item summary { list-style: none; cursor: pointer; padding: 14px 16px; font-weight: 800; font-size: 15.5px; color: #0b0f19; display: flex; justify-content: space-between; align-items: center; gap: 12px; }
@@ -156,7 +165,7 @@ a { color: #0369a1; }
 .slider-counter { width: 100%; text-align: center; font-size: 13px; font-weight: 600; color: #64748b; }
 footer { max-width: 880px; margin: 0 auto; padding: 20px; color: #64748b; font-size: 15px; text-align: center; }
 @media (max-width: 720px) {
-  .svc-grid, .form-grid, .diff-grid { grid-template-columns: 1fr; }
+  .svc-grid, .form-grid, .diff-grid, .scanner-cmp-grid { grid-template-columns: 1fr; }
   h1 { font-size: 26px; }
   .bar a.brand img { height: auto; max-height: 115px; }
 }
@@ -292,37 +301,39 @@ footer { max-width: 880px; margin: 0 auto; padding: 20px; color: #64748b; font-s
     </div>
   </div>
 
-  <div class="cmp-wrap">
-    <table class="cmp-table">
-      <thead>
-        <tr>
-          <th>Tool / Service</th>
-          <th>Primary Focus</th>
-          <th>Pricing Model</th>
-          <th>Best For</th>
-        </tr>
-      </thead>
-      <tbody>
-        <tr class="highlight">
-          <td>Ben Royal &mdash; Read-Only GCP Security Audit</td>
-          <td>Live GCP configuration (IAM, Cloud Storage, firewalls, stale keys, audit logs)</td>
-          <td>$500 flat one-time (or $500/mo optional monitoring)</td>
-          <td>Small businesses &amp; startups without a dedicated security team wanting an affordable diagnostic written in layman&rsquo;s terms</td>
-        </tr>
-        <tr>
-          <td><strong>Google Security Command Center (SCC)</strong></td>
-          <td>Native GCP security hub (posture, threat detection, compliance)</td>
-          <td>Standard is free; Premium/Enterprise are consumption-based</td>
-          <td>Organizations with existing cloud security engineers managing alert volume</td>
-        </tr>
-        <tr>
-          <td><strong>Google CodeMender</strong></td>
-          <td>AI-powered application source code security agent (find-verify-patch loop)</td>
-          <td>Preview / consumption-based token pricing</td>
-          <td>Enterprise AppSec teams with a large source-code vulnerability backlog</td>
-        </tr>
-      </tbody>
-    </table>
+  <div class="scanner-cmp-grid">
+    <div class="scanner-box mine">
+      <span class="scanner-tag">Ben Royal &mdash; My Scanner</span>
+      <h3>Read-Only GCP Security Audit</h3>
+      <ul>
+        <li><strong>What It Scans:</strong> Live Google Cloud configuration &mdash; IAM roles, public Cloud Storage buckets, open SSH/RDP firewalls, stale keys (&gt;90 days) &amp; Cloud Audit Logs.</li>
+        <li><strong>What Mine Does Differently:</strong> Delivers a prioritized HTML/PDF checklist written in <strong>layman&rsquo;s terms</strong>, runs 100% read-only with zero production risk, strips PII automatically, and includes a before-and-after verification re-scan (within 30 days).</li>
+        <li><strong>Pricing:</strong> $500 flat one-time (or $500/mo optional monthly drift monitoring).</li>
+        <li><strong>Best For:</strong> Small businesses &amp; startups without a dedicated security team.</li>
+      </ul>
+    </div>
+
+    <div class="scanner-box">
+      <span class="scanner-tag">Google Native Tool #1</span>
+      <h3>Google Security Command Center (SCC)</h3>
+      <ul>
+        <li><strong>What It Scans:</strong> Native GCP security hub covering cloud posture, threat detection, and compliance across enterprise environments.</li>
+        <li><strong>How It Differs From Mine:</strong> Generates high volumes of raw technical alerts and requires an internal cloud security engineer to configure, filter, and prioritize.</li>
+        <li><strong>Pricing:</strong> Standard tier is free; Premium &amp; Enterprise tiers are consumption-based (costs scale with cloud usage).</li>
+        <li><strong>Best For:</strong> Mid-to-large organizations with existing security engineers.</li>
+      </ul>
+    </div>
+
+    <div class="scanner-box">
+      <span class="scanner-tag">Google Native Tool #2</span>
+      <h3>Google CodeMender</h3>
+      <ul>
+        <li><strong>What It Scans:</strong> Application <strong>source code</strong> (software code repositories), not live Google Cloud settings.</li>
+        <li><strong>How It Differs From Mine:</strong> Autonomously finds, verifies, and patches bugs inside source code &mdash; it does <strong>not</strong> check if your Cloud Storage bucket is public or your firewall port is wide open. Complementary layer to my scanner.</li>
+        <li><strong>Pricing:</strong> Preview / consumption-based token pricing.</li>
+        <li><strong>Best For:</strong> Enterprise AppSec teams with a large source-code vulnerability backlog.</li>
+      </ul>
+    </div>
   </div>
 
   <div class="note-box">
