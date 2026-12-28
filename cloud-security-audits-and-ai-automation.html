@@ -234,6 +234,7 @@ footer { max-width: 880px; margin: 0 auto; padding: 20px; color: #64748b; font-s
         <ul>
           <li><strong>Custom Make.com &amp; Zapier Builds &amp; Fixes:</strong> Webhooks, routers, error handlers, lead routing, order fulfillment, Google Sheets, Gmail, Slack, and CRM syncing</li>
           <li><strong>Gemini &amp; AI Workflow Automation:</strong> Automated email triage, AI summaries, lead qualification, and content/social publishing pipelines</li>
+          <li><strong>Optional Google Cloud Run Upgrade (~$0&ndash;$1/mo Always Free Tier):</strong> Want to cut $100&ndash;$500+/mo Zapier or Make.com bills? Migrate high-volume workflows to owned Python on Google Cloud Run + Cloud Scheduler + Secret Manager &mdash; <a href="#freetier-slider" style="font-weight:700;color:#0369a1;">See what Always Free Tier includes in layman&rsquo;s terms &darr;</a></li>
           <li><strong>60-Day Workmanship Guarantee:</strong> Free fixes for anything in your original build within 60 days (all sales final; no refunds). After 60 days, any service call or repair is a flat <strong>$150 per fix</strong></li>
           <li>Clean documentation and handover notes written in layman&rsquo;s terms so your team owns everything 100%</li>
         </ul>
@@ -404,8 +405,8 @@ footer { max-width: 880px; margin: 0 auto; padding: 20px; color: #64748b; font-s
       <div class="faq-body">Custom webhooks, multi-step routers, error handlers, automated lead routing, order &amp; license fulfillment, Google Sheets/Drive/Gmail automations, CRM syncing, and multi-channel social media publishing&mdash;built cleanly inside your own Make.com or Zapier account so your team can see and control every step visually.</div>
     </details>
     <details class="faq-item">
-      <summary>Can you optimize our existing Make.com or Zapier scenarios to stop wasting monthly operations/tasks?</summary>
-      <div class="faq-body">Yes! Many messy Zaps and Make scenarios burn 2&times;&ndash;5&times; more monthly tasks/credits than necessary due to poor filters, missing routers, or polling loops. I audit and streamline your scenarios so they run faster, stop breaking, and cut your monthly Make.com or Zapier bill.</div>
+      <summary>Can you optimize our existing Make.com or Zapier scenarios&mdash;or move them to Google Cloud Run to cut monthly fees?</summary>
+      <div class="faq-body">Yes! Many messy Zaps and Make scenarios burn 2&times;&ndash;5&times; more monthly tasks/credits than necessary, so I can streamline them directly inside Make.com/Zapier&mdash;<strong>or</strong>, for high-volume workflows costing $100&ndash;$500+/month, optionally rebuild them in owned Python on <strong>Google Cloud Run + Cloud Scheduler + Secret Manager</strong> (~$0&ndash;$1/mo Always Free Tier).<br><span style="color:#475569;display:inline-block;margin-top:6px;"><em>In layman&rsquo;s terms:</em> Google gives every account <strong>2,000,000 free triggers/month</strong> (65,000+/day), <strong>50 free compute hours/month</strong> (90,000+ completed automations), <strong>3 free automatic alarm clocks</strong> (Cloud Scheduler), and a <strong>locked digital safe for 6 API keys</strong> (Secret Manager)&mdash;so most small businesses run tens of thousands of leads, emails, and CRM updates every month for <strong>$0 to $1/month</strong>.</span></div>
     </details>
     <details class="faq-item">
       <summary>Who owns the Make.com / Zapier scenarios and API keys when the project is complete?</summary>
@@ -486,6 +487,76 @@ footer { max-width: 880px; margin: 0 auto; padding: 20px; color: #64748b; font-s
       </div>
       <button type="button" class="slider-nav" id="a-next">Next &rsaquo;</button>
       <span class="slider-counter" id="a-counter">Slide 1 of 3</span>
+    </div>
+  </div>
+
+  <h2>Optional Upgrade: What &ldquo;~$0&ndash;$1/mo Google Cloud Always Free Tier&rdquo; Actually Means (In Layman&rsquo;s Terms &mdash; 4 Slides)</h2>
+  <p style="font-size:15.5px;margin:0 0 12px;color:#334155;">Swipe through this quick 4-slide guide to see exactly what Google Cloud gives your business for free every month (never expires after a trial) if you choose the optional upgrade to move high-volume Make.com or Zapier workflows into owned Python:</p>
+  <div class="slider-shell" id="freetier-slider">
+    <div class="slider-viewport" id="f-viewport">
+      <div class="slider-track" id="f-track">
+        <div class="slide">
+          <div class="slide-title">1. The Bottom Line: Replacing $100&ndash;$500+/mo Zapier &amp; Make Bills</div>
+          <div class="doc-preview" style="border-top-color:#0ea5e9;">
+            <h3>Why We Say &ldquo;~$0&ndash;$1/Month&rdquo; on Google Cloud</h3>
+            <div class="subline">Permanent Always Free Allowance &middot; Does Not Expire After a 90-Day Trial</div>
+            <p style="margin:0 0 10px;"><strong>In layman&rsquo;s terms:</strong> Google Cloud&rsquo;s Always Free Tier gives your business enough cloud power every single month to run <strong>tens of thousands of automated leads, emails, webhooks, and CRM updates for $0 to $1/month</strong>&mdash;the exact same workload that costs <strong>$100&ndash;$500+/month</strong> on Zapier or Make.com.</p>
+            <ul>
+              <li><strong>Zero idle cost:</strong> Unlike a traditional server you rent 24/7, Google Cloud Run sleeps at <strong>$0</strong> when nothing is happening and wakes up for 1&ndash;2 seconds only when a webhook or timer fires.</li>
+              <li><strong>Why &ldquo;~$0&ndash;$1/mo&rdquo; instead of strictly $0?</strong> Most small businesses stay 100% inside the free allowance (<strong>$0.00/mo</strong>). Even if you add extra scheduled timers or tiny outbound data transfers, the bill is usually just pennies (<strong>$0.10&ndash;$1.00/mo</strong>).</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="slide">
+          <div class="slide-title">2. Google Cloud Run: 2,000,000 Free Triggers &amp; 50 Free Compute Hours / Month</div>
+          <div class="doc-preview" style="border-top-color:#0f766e;">
+            <h3>The Engine That Runs Your Python &amp; AI Automations</h3>
+            <div class="subline" style="color:#0f766e;">2,000,000 Requests/Mo + 180,000 vCPU-Seconds + 360,000 GiB-Seconds FREE</div>
+            <ul>
+              <li><strong>2,000,000 requests/month FREE:</strong><br><span style="color:#475569;"><em>In layman&rsquo;s terms:</em> Your automation can trigger <strong>65,000+ times every single day</strong> (~45 times per minute, 24/7) for <strong>$0</strong>. A typical startup handles 50 to 500 leads, orders, or emails a day&mdash;using <strong>less than 1%</strong> of the free limit.</span></li>
+              <li><strong>180,000 vCPU-seconds/month FREE:</strong><br><span style="color:#475569;"><em>In layman&rsquo;s terms:</em> That equals <strong>50 full hours</strong> of non-stop computer processing every month for <strong>$0</strong>. Because a single automation run (reading a form, calling Gemini AI, updating Google Sheets/CRM, sending an email) takes just <strong>1&ndash;2 seconds</strong>, you get <strong>90,000+ completed automations every month for free</strong>.</span></li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="slide">
+          <div class="slide-title">3. Cloud Scheduler, Secret Manager &amp; Free Cloud Storage</div>
+          <div class="doc-preview" style="border-top-color:#0284c7;">
+            <h3>Automatic Timers, Locked API Safe &amp; Free Data Storage</h3>
+            <div class="subline">Everything Included Inside Google Cloud&rsquo;s Always Free Tier</div>
+            <ul>
+              <li><strong>Cloud Scheduler &mdash; 3 Scheduled Jobs/Month FREE:</strong><br><span style="color:#475569;"><em>In layman&rsquo;s terms:</em> <strong>3 automatic alarm clocks</strong> (e.g., &ldquo;send daily report at 8 AM,&rdquo; &ldquo;sync leads every hour,&rdquo; &ldquo;publish social post daily&rdquo;) for <strong>$0</strong>. Need a 4th or 5th alarm clock? Just <strong>$0.10/month each</strong>.</span></li>
+              <li><strong>Secret Manager &mdash; 6 Active Secrets + 10,000 Access Calls/Month FREE:</strong><br><span style="color:#475569;"><em>In layman&rsquo;s terms:</em> A <strong>locked digital safe</strong> holding up to <strong>6 private passwords/API keys</strong> (Gmail, Stripe, CRM, Gemini, webhooks) that your scripts can unlock <strong>~330 times a day for $0</strong> (extra secrets are <strong>$0.06/month</strong>).</span></li>
+              <li><strong>Bonus Free Storage &amp; Logs:</strong> <strong>5 GB Cloud Storage</strong> + <strong>10 GB BigQuery &amp; 1 TB queries/month FREE</strong> for saving logs, backups, and reports.</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="slide">
+          <div class="slide-title">4. Make.com vs. Zapier vs. Owned Python on Google Cloud Run</div>
+          <div class="doc-preview" style="border-top-color:#0f2942;">
+            <h3>Which Option Is Right for Your Business?</h3>
+            <div class="subline">Visual No-Code (Make/Zapier) + Optional Owned Python Upgrades</div>
+            <ul>
+              <li><strong>Zapier (Quick 2&ndash;3 Step Prototypes):</strong> Easy to start, but charges <strong>per step</strong>&mdash;high-volume multi-step workflows quickly jump to <strong>$69&ndash;$500+/month</strong> (&ldquo;The Zapier Tax&rdquo;).</li>
+              <li><strong>Make.com (Visual No-Code Canvas):</strong> Includes <strong>1,000 free credits/month</strong> (paid starter plans ~$9&ndash;$21+/mo). Great for visual scenarios&mdash;and my primary fast-turnaround build platform.</li>
+              <li><strong>Optional Upgrade &mdash; Owned Python on Google Cloud Run (~$0&ndash;$1/mo):</strong> Best when you outgrow monthly Zapier/Make fees and want <strong>100% code ownership</strong> with tens of thousands of monthly runs inside Google&rsquo;s Always Free Tier.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="slider-controls">
+      <button type="button" class="slider-nav" id="f-prev">&lsaquo; Prev</button>
+      <div class="slider-dots" id="f-dots">
+        <button type="button" class="slider-dot active" data-slide="0" aria-label="Slide 1: Always Free Tier Overview"></button>
+        <button type="button" class="slider-dot" data-slide="1" aria-label="Slide 2: Cloud Run 2M Requests & 50 Hours"></button>
+        <button type="button" class="slider-dot" data-slide="2" aria-label="Slide 3: Scheduler, Secret Manager & Storage"></button>
+        <button type="button" class="slider-dot" data-slide="3" aria-label="Slide 4: Make vs Zapier vs Cloud Run"></button>
+      </div>
+      <button type="button" class="slider-nav" id="f-next">Next &rsaquo;</button>
+      <span class="slider-counter" id="f-counter">Slide 1 of 4</span>
     </div>
   </div>
 
@@ -735,6 +806,7 @@ if (window.location.search.indexOf("submitted=1") !== -1) {
   var swipedUntil = 0;
   initSlider("g-track", "g-viewport", "g-prev", "g-next", "g-counter", "#g-dots .slider-dot");
   initSlider("a-track", "a-viewport", "a-prev", "a-next", "a-counter", "#a-dots .slider-dot");
+  initSlider("f-track", "f-viewport", "f-prev", "f-next", "f-counter", "#f-dots .slider-dot");
   initSlider("p-track", "p-viewport", "p-prev", "p-next", "p-counter", "#p-dots .slider-dot");
   initSlider("b-track", "b-viewport", "b-prev", "b-next", "b-counter", "#b-dots .slider-dot");
 
