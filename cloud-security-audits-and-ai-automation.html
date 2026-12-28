@@ -216,7 +216,7 @@ footer { max-width: 880px; margin: 0 auto; padding: 20px; color: #64748b; font-s
         <div class="price">$500 Flat One-Time &middot; $500/mo Optional Monthly Monitoring</div>
         <p style="font-size:15px;margin:0 0 8px;">Safe &ldquo;Home Inspector&rdquo; GCP security assessment &amp; IAM posture review with <strong>zero production changes</strong>.</p>
         <ul>
-          <li>Full <strong>GCP IAM audit &amp; Google Cloud misconfiguration review</strong>: public Cloud Storage buckets, open <code>0.0.0.0/0</code> SSH/RDP firewalls, stale service account keys (&gt;90 days), primitive IAM roles &amp; Cloud Audit Logs</li>
+          <li>Full <strong>GCP IAM audit &amp; Google Cloud misconfiguration review</strong>: public Cloud Storage buckets, open <code>0.0.0.0/0</code> SSH/RDP firewalls, stale service account keys (&gt;90 days), primitive IAM roles &amp; Cloud Audit Logs &mdash; <a href="#faq-what-we-scan" class="js-open-scan-faq" style="font-weight:700;color:#0f766e;">Not sure what these mean? See layman&rsquo;s terms &darr;</a></li>
           <li>Least-privilege metadata access only (<code>roles/iam.securityReviewer</code> + <code>roles/cloudasset.viewer</code>)</li>
           <li><strong>CIS benchmark audit (GCP)</strong> HTML &amp; PDF Diagnostic Report written in layman&rsquo;s terms with prioritized fixes your engineer can verify and apply</li>
           <li><strong>$500 Flat One-Time Audit:</strong> Includes initial scan + <strong>1 Free Verification Re-Scan (within 30 days)</strong> after your engineer applies fixes, plus 7-day Q&amp;A</li>
@@ -309,7 +309,7 @@ footer { max-width: 880px; margin: 0 auto; padding: 20px; color: #64748b; font-s
       <h3>Read-Only GCP Security Audit</h3>
       <div class="scanner-price">$500 Flat One-Time &middot; or $500/mo (Cancel Anytime)</div>
       <ul>
-        <li><strong>What It Scans:</strong> Live Google Cloud configuration &mdash; IAM roles, public Cloud Storage buckets, open SSH/RDP firewalls, stale keys (&gt;90 days) &amp; Cloud Audit Logs.</li>
+        <li><strong>What It Scans:</strong> Live Google Cloud configuration &mdash; IAM roles, public Cloud Storage buckets, open SSH/RDP firewalls, stale keys (&gt;90 days) &amp; Cloud Audit Logs. <a href="#faq-what-we-scan" class="js-open-scan-faq" style="display:inline-block;margin-top:4px;font-weight:800;color:#0f766e;text-decoration:underline;">Not sure what these terms mean? Click here for layman&rsquo;s terms &darr;</a></li>
         <li><strong>What Mine Does Differently:</strong> Delivers a prioritized HTML/PDF checklist written in <strong>layman&rsquo;s terms</strong>, runs 100% read-only with zero production risk, strips PII automatically, and includes a before-and-after verification re-scan (within 30 days) with no annual contract.</li>
         <li><strong>Best For:</strong> Small businesses &amp; startups without a dedicated security team.</li>
       </ul>
@@ -357,7 +357,7 @@ footer { max-width: 880px; margin: 0 auto; padding: 20px; color: #64748b; font-s
   <h2>Frequently Asked Questions</h2>
   <h3 style="margin:14px 0 10px;font-size:18px;color:#0f766e;">Ben Royal &mdash; Read-Only GCP Health Check FAQs</h3>
   <div class="faq-wrap">
-    <details class="faq-item">
+    <details class="faq-item" id="faq-what-we-scan">
       <summary>What exactly does the Read-Only GCP Health Check scan (IAM, Cloud Storage, Firewalls, Stale Keys &amp; Audit Logs)?</summary>
       <div class="faq-body">
         The scanner runs 7 CIS-mapped, strictly read-only metadata checks across 5 critical Google Cloud areas&mdash;plus automated PII sanitization and before-and-after drift diffing:
@@ -788,6 +788,16 @@ if (window.location.search.indexOf("submitted=1") !== -1) {
   closeBtn.addEventListener("click", closeBox);
   box.addEventListener("click", function (e) { if (e.target === box || e.target === stage) closeBox(); });
   document.addEventListener("keydown", function (e) { if (e.key === "Escape" && box.classList.contains("open")) closeBox(); });
+
+  document.querySelectorAll(".js-open-scan-faq").forEach(function (link) {
+    link.addEventListener("click", function (e) {
+      var faq = document.getElementById("faq-what-we-scan");
+      if (!faq) return;
+      e.preventDefault();
+      faq.open = true;
+      faq.scrollIntoView({ behavior: "smooth", block: "start" });
+    });
+  });
 })();
 </script>
 </body>
