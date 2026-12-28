@@ -317,8 +317,23 @@ footer { max-width: 880px; margin: 0 auto; padding: 20px; color: #64748b; font-s
   </div>
 
   <h2>Frequently Asked Questions</h2>
+  <h3 style="margin:14px 0 10px;font-size:18px;color:#0f766e;">Ben Royal &mdash; Read-Only GCP Health Check FAQs</h3>
   <div class="faq-wrap">
     <details class="faq-item" open>
+      <summary>What exactly does the Read-Only GCP Health Check scan (IAM, Cloud Storage, Firewalls, Stale Keys &amp; Audit Logs)?</summary>
+      <div class="faq-body">
+        The scanner runs 7 CIS-mapped, strictly read-only metadata checks across 5 critical Google Cloud areas&mdash;plus automated PII sanitization and before-and-after drift diffing:
+        <ul style="margin:8px 0 8px 18px;padding:0;">
+          <li><strong>Cloud Storage (CIS GCP 5.1 &amp; 5.2):</strong> Flags any Cloud Storage bucket exposed to the public internet (<code>allUsers</code> / <code>allAuthenticatedUsers</code> &mdash; <strong>CRITICAL</strong>) or missing Uniform Bucket-Level Access (<strong>MEDIUM</strong>) so private files, uploads, and backups stay locked down.</li>
+          <li><strong>Firewalls (CIS GCP 3.6 &amp; 3.7):</strong> Flags any VPC firewall rule leaving SSH (Port 22 &mdash; <strong>HIGH</strong>) or Windows RDP (Port 3389 &mdash; <strong>CRITICAL</strong>) open to <code>0.0.0.0/0</code> (the entire internet) instead of restricted IAP/VPN access.</li>
+          <li><strong>IAM Permissions (CIS GCP 1.5):</strong> Flags automated Service Accounts holding overly broad legacy <code>Owner</code> or <code>Editor</code> roles (<strong>HIGH</strong>) instead of scoped least-privilege roles.</li>
+          <li><strong>Stale Service Account Keys (CIS GCP 1.4):</strong> Flags user-managed Service Account JSON keys older than 90 days (<strong>HIGH</strong>) so forgotten keys can be rotated or removed.</li>
+          <li><strong>Cloud Audit Logs (CIS GCP 2.1):</strong> Checks whether Data Access Audit Logging (<code>ADMIN_READ</code>, <code>DATA_READ</code>, <code>DATA_WRITE</code>) is enabled (<strong>MEDIUM</strong>) so your team has full visibility if an incident occurs.</li>
+        </ul>
+        Every scan is <strong>100% read-only</strong> (never opens customer files or alters settings), runs through an <strong>automated PII/token sanitizer</strong>, and includes a <strong>before-and-after state diff engine</strong> to verify resolved items on your 30-day re-scan or monthly monitoring.
+      </div>
+    </details>
+    <details class="faq-item">
       <summary>How do you access our Google Cloud environment safely?</summary>
       <div class="faq-body">You grant a dedicated, strictly read-only IAM service account using a standard Terraform snippet or Google Cloud Console guide provided during onboarding (<code>roles/iam.securityReviewer</code> and <code>roles/cloudasset.viewer</code> &mdash; never broad Owner, Editor, or Viewer roles). Because the permissions are 100% read-only metadata roles, it is technically impossible for the scanner to modify settings, delete resources, or disrupt production.</div>
     </details>
