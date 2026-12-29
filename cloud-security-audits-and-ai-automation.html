@@ -231,7 +231,7 @@ footer { max-width: 880px; margin: 0 auto; padding: 20px; color: #64748b; font-s
       <div>
         <h3>Make.com AI Workflow Automation &amp; Zapier-to-Make Migrations</h3>
         <div class="price">$150 Repair &middot; $750 Starter &middot; $1,500 Multi-App</div>
-        <p style="font-size:15px;margin:0 0 8px;">100% flat-fee packages&mdash;zero hourly surprises or sliding quotes. Every build includes clean handover notes in layman&rsquo;s terms and a <strong>60-day workmanship guarantee</strong> (all sales final) &mdash; <a href="#faq-make-terms" class="js-open-make-faq" style="font-weight:700;color:#0369a1;">Not sure what scenarios, modules (circles), or apps mean? See layman&rsquo;s terms &darr;</a></p>
+        <p style="font-size:15px;margin:0 0 8px;">100% flat-fee packages&mdash;zero hourly surprises or sliding quotes. Every build includes clean handover notes in layman&rsquo;s terms and a <strong>60-day workmanship guarantee</strong> (all sales final) &mdash; <a href="#faq-make-terms" class="js-open-make-faq" style="font-weight:700;color:#0369a1;text-decoration:underline;">Not sure what scenarios, modules (circles), or apps mean? Click here to understand this more &darr;</a></p>
         <ul>
           <li><strong>Make.com Repair Service Call &mdash; $150 Flat:</strong> Fix <strong>1 existing broken Make.com scenario</strong>, webhook, or error handler cleanly inside your account <em>(repair only &mdash; not a brand-new build)</em>.</li>
           <li><strong>Starter Make.com Build OR Zapier-to-Make Migration &mdash; $750 Flat:</strong> <strong>1 Make.com scenario total</strong> <em>(either 1 brand-new scenario OR migrating 1 existing Zapier workflow into Make)</em> &mdash; <strong>up to 10 modules (workflow steps) &amp; up to 4 connected apps</strong> (e.g., Forms, Google Sheets, Gmail, Google Calendar, Slack, or CRM) + optional Gemini AI step &amp; error handling.</li>
@@ -954,18 +954,30 @@ if (window.location.search.indexOf("submitted=1") !== -1) {
   var pkgSelect = document.getElementById("service_type");
   var pkgHint = document.getElementById("package-details-hint");
   var pkgDescriptions = [
-    "100% read-only GCP posture scan (IAM, Storage, Firewalls, Stale Keys &amp; Audit Logs), HTML &amp; PDF diagnostic report in layman&rsquo;s terms within 72 hours, 1 free verification re-scan (within 30 days) &amp; 7-day email Q&amp;A.",
-    "Automated monthly read-only GCP drift scan + before-and-after difference report + automatic email alerts to up to 3 recipients (e.g., owner, engineer &amp; IT) whenever a new open hole appears (audit alerts only; cancel anytime).",
-    "Fix 1 existing broken Make.com scenario, webhook, expired connection, or error handler inside your account (repair only &mdash; not a brand-new build; all sales final).",
-    "1 Make.com scenario total (either 1 brand-new scenario OR migrating 1 existing Zapier workflow into Make) &mdash; up to 10 modules (workflow steps/circles) &amp; up to 4 connected apps (e.g., Forms, Sheets, Gmail, Calendar, CRM) + optional Gemini AI step, handover notes &amp; 60-day workmanship guarantee.",
-    "Up to 3 connected Make.com scenarios &mdash; up to 25 modules (workflow steps/circles) total &amp; up to 8 connected apps with routers, webhooks, Gemini AI / MCP tools, Google Calendar scheduling, social posting, fulfillment &amp; CRM sync + handover notes &amp; 60-day workmanship guarantee (extra scenarios quoted on contract)."
+    "100% read-only GCP posture scan (IAM, Storage, Firewalls, Stale Keys &amp; Audit Logs), HTML &amp; PDF diagnostic report in layman&rsquo;s terms within 72 hours, 1 free verification re-scan (within 30 days) &amp; 7-day email Q&amp;A. <a href=\"#faq-what-we-scan\" class=\"js-open-scan-faq\" style=\"color:#7dd3fc;font-weight:700;text-decoration:underline;\">Click here to understand this more &uarr;</a>",
+    "Automated monthly read-only GCP drift scan + before-and-after difference report + automatic email alerts to up to 3 recipients (e.g., owner, engineer &amp; IT) whenever a new open hole appears (audit alerts only; cancel anytime). <a href=\"#faq-what-we-scan\" class=\"js-open-scan-faq\" style=\"color:#7dd3fc;font-weight:700;text-decoration:underline;\">Click here to understand this more &uarr;</a>",
+    "Fix 1 existing broken Make.com scenario, webhook, expired connection, or error handler inside your account (repair only &mdash; not a brand-new build; all sales final). <a href=\"#faq-make-terms\" class=\"js-open-make-faq\" style=\"color:#7dd3fc;font-weight:700;text-decoration:underline;\">Click here to understand this more &uarr;</a>",
+    "1 Make.com scenario total (either 1 brand-new scenario OR migrating 1 existing Zapier workflow into Make) &mdash; up to 10 modules (workflow steps/circles) &amp; up to 4 connected apps (e.g., Forms, Sheets, Gmail, Calendar, CRM) + optional Gemini AI step, handover notes &amp; 60-day workmanship guarantee. <a href=\"#faq-make-terms\" class=\"js-open-make-faq\" style=\"color:#7dd3fc;font-weight:700;text-decoration:underline;\">Click here to understand this more &uarr;</a>",
+    "Up to 3 connected Make.com scenarios &mdash; up to 25 modules (workflow steps/circles) total &amp; up to 8 connected apps with routers, webhooks, Gemini AI / MCP tools, Google Calendar scheduling, social posting, fulfillment &amp; CRM sync + handover notes &amp; 60-day workmanship guarantee (extra scenarios quoted on contract). <a href=\"#faq-make-terms\" class=\"js-open-make-faq\" style=\"color:#7dd3fc;font-weight:700;text-decoration:underline;\">Click here to understand this more &uarr;</a>"
   ];
   if (pkgSelect && pkgHint) {
-    pkgSelect.addEventListener("change", function () {
+    function renderPkgHint() {
       var desc = pkgDescriptions[pkgSelect.selectedIndex] || pkgDescriptions[0];
       pkgHint.innerHTML = "<strong style=\"color:#6ee7b7;\">Included in this package:</strong> " + desc;
-    });
+    }
+    pkgSelect.addEventListener("change", renderPkgHint);
+    renderPkgHint();
   }
+  document.addEventListener("click", function (e) {
+    var link = e.target.closest(".js-open-scan-faq, .js-open-make-faq");
+    if (!link) return;
+    var targetId = link.classList.contains("js-open-make-faq") ? "faq-make-terms" : "faq-what-we-scan";
+    var faq = document.getElementById(targetId);
+    if (!faq) return;
+    e.preventDefault();
+    faq.open = true;
+    faq.scrollIntoView({ behavior: "smooth", block: "start" });
+  });
 })();
 </script>
 </body>
