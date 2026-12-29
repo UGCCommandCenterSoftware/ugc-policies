@@ -1,0 +1,1067 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Ben Royal — 1-Click Job &amp; Freelance Proposal Command Helper</title>
+<style>
+  :root {
+    --bg:#070d1a; --panel:#0f172a; --panel2:#13203b; --line:#1e293b;
+    --ink:#f8fafc; --muted:#94a3b8; --sky:#0ea5e9; --sky2:#7dd3fc;
+    --green:#10b981; --amber:#f59e0b; --purple:#a855f7;
+  }
+  * { box-sizing:border-box; }
+  body { margin:0; font-family:-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif; background:var(--bg); color:var(--ink); line-height:1.5; }
+  .wrap { max-width:1120px; margin:0 auto; padding:20px 16px 64px; }
+
+  .hero { background:linear-gradient(135deg,#0b162c 0%,#0f2e4a 100%); border:1px solid #1e3a5f; border-radius:14px; padding:20px 22px; margin-bottom:14px; display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:14px; }
+  .eyebrow { color:var(--sky2); font-size:11.5px; font-weight:800; letter-spacing:1.1px; text-transform:uppercase; }
+  h1 { margin:4px 0 4px; font-size:23px; }
+  .sub { margin:0; color:#cbd5e1; font-size:13.5px; max-width:680px; }
+  .hero-right { display:flex; align-items:center; gap:10px; flex-wrap:wrap; }
+  .goal-badge { background:rgba(16,185,129,.16); border:1px solid var(--green); color:#6ee7b7; border-radius:10px; padding:9px 15px; text-align:center; min-width:138px; }
+  .goal-badge strong { display:block; font-size:21px; color:#fff; }
+
+  .quick-bar { background:var(--panel); border:1px solid #243654; border-radius:12px; padding:11px 14px; margin-bottom:14px; display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:10px; }
+  .quick-pills { display:flex; align-items:center; gap:7px; flex-wrap:wrap; }
+  .qpill { background:#162440; border:1px solid #2c436b; color:#e2e8f0; border-radius:8px; padding:6px 11px; font-size:12px; font-weight:700; cursor:pointer; transition:all .14s; }
+  .qpill:hover { border-color:var(--sky); background:#1c3056; color:#fff; }
+  .layout-toggle { display:flex; align-items:center; gap:8px; font-size:12px; color:#cbd5e1; flex-wrap:wrap; }
+  .layout-toggle select { width:auto; padding:6px 10px; font-size:12px; font-weight:700; }
+
+  .personalizer { background:var(--panel); border:1px solid var(--line); border-radius:12px; padding:14px 16px; margin-bottom:18px; display:grid; grid-template-columns:1fr 1fr auto; gap:12px; align-items:end; }
+  label { display:block; font-size:12px; font-weight:700; color:#cbd5e1; margin-bottom:4px; }
+  input, select, textarea { width:100%; padding:9px 11px; border-radius:8px; border:1px solid #334155; background:#091122; color:var(--ink); font-size:13.5px; font-family:inherit; }
+  textarea { min-height:118px; resize:vertical; line-height:1.45; }
+
+  .sec-head { display:flex; justify-content:space-between; align-items:baseline; flex-wrap:wrap; gap:8px; border-bottom:1px solid #1e3a5f; padding-bottom:6px; margin:22px 0 12px; }
+  .sec-head h2 { margin:0; font-size:18px; color:var(--sky2); border:none; padding:0; }
+  .sec-hint { font-size:12px; color:var(--muted); }
+
+  .board-grid { display:grid; grid-template-columns:repeat(4,1fr); gap:12px; }
+  .slot-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:12px; }
+  .slot-card { background:var(--panel); border:1px solid #243b5e; border-top:3px solid var(--sky); border-radius:12px; padding:13px 14px; display:flex; flex-direction:column; justify-content:space-between; gap:9px; }
+  .slot-card.xray { border-top-color:var(--green); }
+  .slot-tag { font-size:10.5px; font-weight:800; color:var(--sky2); text-transform:uppercase; letter-spacing:.6px; }
+  .slot-card.xray .slot-tag { color:#6ee7b7; }
+  .slot-title { font-size:14.5px; font-weight:800; color:#fff; margin:2px 0; }
+  .slot-query { font-family:Consolas,monospace; font-size:11px; color:#94a3b8; background:#091122; border:1px solid #1e293b; border-radius:6px; padding:6px 8px; word-break:break-word; }
+  .slot-btns { display:flex; gap:6px; flex-wrap:wrap; }
+  .slot-btns button { flex:1; min-width:80px; border:none; border-radius:7px; padding:7px 9px; font-size:11.5px; font-weight:800; cursor:pointer; }
+  .sbtn-li { background:#0ea5e9; color:#041524; }
+  .sbtn-in { background:#2563eb; color:#fff; }
+  .sbtn-xr { background:var(--green); color:#052e23; }
+  .sbtn-cp { background:#1e293b; color:#e2e8f0; border:1px solid #334155 !important; flex:0 0 auto !important; }
+  .board-card { background:var(--panel); border:1px solid #26354d; border-radius:12px; padding:14px; display:flex; flex-direction:column; justify-content:space-between; gap:10px; transition:border-color .16s, transform .12s, box-shadow .16s; position:relative; }
+  .board-card:hover { border-color:var(--sky); transform:translateY(-2px); box-shadow:0 8px 22px rgba(2,8,23,.55); }
+  .board-card.active-board { border-color:var(--green); box-shadow:0 0 0 1px var(--green); }
+  .board-top { display:flex; justify-content:space-between; align-items:flex-start; gap:6px; }
+  .board-name { font-size:15px; font-weight:800; color:#fff; }
+  .board-sub { font-size:11.8px; color:var(--muted); margin-top:2px; }
+  .auth-pill { font-size:10.5px; font-weight:800; padding:2px 7px; border-radius:999px; cursor:pointer; user-select:none; border:1px solid #334155; background:#162238; color:#94a3b8; white-space:nowrap; }
+  .auth-pill.ready { background:rgba(16,185,129,.16); border-color:#059669; color:#6ee7b7; }
+  .board-pitch-tag { font-size:11px; color:var(--sky2); background:#111f38; border:1px solid #1e3a5f; border-radius:6px; padding:4px 8px; }
+  .board-actions { display:flex; gap:6px; align-items:center; }
+  .btn-launch { flex:1; border:none; border-radius:8px; padding:9px 10px; font-weight:800; font-size:12.5px; cursor:pointer; background:linear-gradient(135deg,#0ea5e9 0%,#0284c7 100%); color:#041524; transition:filter .15s; }
+  .btn-launch:hover { filter:brightness(1.1); }
+  .btn-login { border:1px solid #334155; border-radius:8px; padding:8px 9px; font-weight:700; font-size:11.5px; cursor:pointer; background:#162238; color:#cbd5e1; white-space:nowrap; }
+  .btn-login:hover { border-color:var(--amber); color:#fde68a; }
+
+  .cards { display:grid; grid-template-columns:1fr 1fr; gap:14px; }
+  .card { background:var(--panel); border:1px solid var(--line); border-radius:12px; padding:16px; display:flex; flex-direction:column; gap:10px; }
+  .card.full { grid-column:1 / -1; }
+  .card-head { display:flex; justify-content:space-between; align-items:flex-start; gap:10px; }
+  .card-title { font-weight:800; font-size:15px; color:#fff; }
+  .chip { font-size:11px; font-weight:700; padding:2px 8px; border-radius:999px; background:#1e293b; color:var(--sky2); white-space:nowrap; }
+  .chip-green { background:rgba(16,185,129,.18); color:#6ee7b7; }
+  .chip-amber { background:rgba(245,158,11,.18); color:#fcd34d; }
+  .btn { border:none; border-radius:8px; padding:9px 14px; font-weight:800; font-size:13px; cursor:pointer; }
+  .btn-copy { background:var(--green); color:#052e23; }
+  .btn-copy:hover { filter:brightness(1.07); }
+  .btn-blue { background:var(--sky); color:#062133; }
+  .btn-amber { background:var(--amber); color:#271602; }
+  .btn-ghost { background:#1e293b; color:#e2e8f0; border:1px solid #334155; }
+  .btn-ghost:hover { border-color:var(--sky); }
+  .btn-del { background:transparent; color:#f87171; border:1px solid #7f1d1d; padding:4px 8px; font-size:11.5px; }
+
+  .tracker-form { display:grid; grid-template-columns:1.2fr 1.2fr 0.9fr 0.8fr auto; gap:8px; margin-bottom:12px; }
+  table { width:100%; border-collapse:collapse; font-size:13px; }
+  th, td { text-align:left; padding:9px 10px; border-bottom:1px solid var(--line); }
+  th { color:var(--sky2); font-size:12px; text-transform:uppercase; letter-spacing:.4px; }
+  .table-wrap { overflow-x:auto; background:var(--panel); border:1px solid var(--line); border-radius:12px; }
+
+  /* UGC Command Center Software-Style Active Opener & Quick-Paste Modal */
+  .modal-backdrop { position:fixed; inset:0; background:rgba(3,7,18,.78); display:none; align-items:center; justify-content:center; padding:16px; z-index:900; }
+  .modal-backdrop.open { display:flex; }
+  .modal-box { background:#0d172b; border:1px solid var(--sky); border-radius:14px; max-width:680px; width:100%; padding:18px 20px; box-shadow:0 22px 50px rgba(0,0,0,.7); max-height:92vh; overflow-y:auto; }
+  .modal-head { display:flex; justify-content:space-between; align-items:center; gap:10px; margin-bottom:10px; }
+  .modal-title { font-size:17px; font-weight:800; color:#fff; }
+  .status-banner { background:rgba(16,185,129,.14); border:1px solid #059669; color:#a7f3d0; border-radius:10px; padding:10px 12px; font-size:13px; margin-bottom:12px; }
+  .switch-row { display:flex; gap:6px; flex-wrap:wrap; margin-bottom:10px; }
+  .switch-pill { font-size:11.5px; font-weight:700; padding:5px 10px; border-radius:7px; border:1px solid #2b4268; background:#14233f; color:#cbd5e1; cursor:pointer; }
+  .switch-pill.active, .switch-pill:hover { background:var(--sky); color:#041827; border-color:var(--sky); }
+  .modal-log-grid { display:grid; grid-template-columns:1.3fr 0.9fr auto; gap:8px; margin-top:12px; align-items:end; }
+
+  #toast { position:fixed; bottom:22px; right:22px; background:var(--green); color:#052e23; font-weight:800; padding:11px 18px; border-radius:10px; box-shadow:0 10px 28px rgba(0,0,0,.5); opacity:0; transform:translateY(10px); transition:opacity .18s, transform .18s; pointer-events:none; z-index:999; }
+  #toast.show { opacity:1; transform:translateY(0); }
+  footer { text-align:center; color:var(--muted); font-size:12px; margin-top:32px; }
+
+  /* Compact Side-Dock Mode when popped out narrow */
+  @media (max-width:920px) {
+    .board-grid { grid-template-columns:repeat(2,1fr); }
+    .slot-grid { grid-template-columns:1fr; }
+    .cards { grid-template-columns:1fr; }
+    .personalizer, .tracker-form, .modal-log-grid { grid-template-columns:1fr; }
+  }
+  @media (max-width:540px) {
+    .board-grid { grid-template-columns:1fr; }
+    h1 { font-size:19px; }
+  }
+</style>
+</head>
+<body>
+<noscript>
+  <div style="background:#78350f;color:#fef3c7;border-bottom:2px solid #f59e0b;padding:14px 18px;font-family:Segoe UI,sans-serif;font-size:14px;text-align:center;">
+    <strong>Notice:</strong> You are viewing this inside a static Preview tab where JavaScript is turned off.
+    To use <strong>1-Click Open + Auto-Copy + Side-by-Side Job Windows</strong>, open
+    <code>Start_Career_Command_Helper.bat</code> or open this HTML file in <strong>Google Chrome</strong>!
+  </div>
+</noscript>
+<div class="wrap">
+  <header class="hero">
+    <div>
+      <div class="eyebrow">Ben Royal &mdash; Google Cloud Security Audits &amp; AI Automation</div>
+      <h1>1-Click Job &amp; Freelance Proposal Command Helper</h1>
+      <p class="sub">Click any board below to <strong>auto-copy your matching pitch</strong> and <strong>open your logged-in job window side-by-side or behind this panel</strong> so you just press <strong>Ctrl+V</strong>.</p>
+    </div>
+    <div class="hero-right">
+      <button class="btn btn-amber" onclick="popOutSidePanel()" title="Docks this Helper on the right side of your screen while job sites open on the left!">🪟 Dock Side-by-Side Panel</button>
+      <div class="goal-badge">
+        <strong id="todayCount">0 / 5 Today</strong>
+        <span style="font-size:11.5px;">Daily Outreach Goal</span>
+      </div>
+    </div>
+  </header>
+
+  <div class="quick-bar">
+    <div class="quick-pills">
+      <span style="font-size:11.5px;font-weight:800;color:var(--sky2);text-transform:uppercase;margin-right:4px;">⚡ Instant Form Copy:</span>
+      <button class="qpill" onclick="quickCopy('benroyal.support@gmail.com','Copied Consulting Gmail!')">📧 Consulting Gmail</button>
+      <button class="qpill" onclick="quickCopy('https://ugccommandcentersoftware.com/cloud-security-audits-and-ai-automation','Copied GCP Audits & AI Portfolio URL!')">🛡️ Audits &amp; AI URL</button>
+      <button class="qpill" onclick="quickCopy('https://ugccommandcentersoftware.com/about.html','Copied Verified Certs URL!')">🎓 Certs URL</button>
+      <button class="qpill" onclick="quickCopy('Westchester County, NY (Remote / Hybrid)','Copied Location!')">📍 Location</button>
+      <button class="qpill" onclick="quickCopy('C:\\Users\\PC\\OneDrive\\Desktop\\ugc-policies\\Ben_Royal_Cloud_Security_AI_Automation\\Career_Clipboard_Helper\\Ben_Royal_Cloud_Security_AI_Automation_Resume.pdf','Copied Resume PDF Path — paste directly into Upload File box!')">📄 Resume File Path</button>
+    </div>
+    <div class="layout-toggle">
+      <span>Window Mode:</span>
+      <select id="winMode" onchange="saveWinMode()">
+        <option value="split">Side-by-Side Window (Left 65% Job Site / Right Helper)</option>
+        <option value="behind">Large Separate Window (Behind / Next to Helper)</option>
+        <option value="tab">Standard Browser Tab</option>
+      </select>
+    </div>
+  </div>
+
+  <section class="personalizer">
+    <div>
+      <label for="coName">Company / Client Name (auto-fills every pitch &amp; proposal)</label>
+      <input id="coName" placeholder="[Company/Client]" oninput="renderCards(); syncModalIfOpen();">
+    </div>
+    <div>
+      <label for="roleFocus">Role / Project Focus</label>
+      <input id="roleFocus" placeholder="AI Automation / GCP Security" oninput="renderCards(); syncModalIfOpen();">
+    </div>
+    <button class="btn btn-ghost" onclick="clearPersonalizer()">Reset Fields</button>
+  </section>
+
+  <div class="sec-head">
+    <h2>1. Job &amp; Freelance Launchpad (1-Click Open + Auto-Login Session + Auto-Copy)</h2>
+    <span class="sec-hint">Tip: Sign in once via <strong>🔑 Login</strong> &amp; check &ldquo;Keep me signed in&rdquo; in Chrome &mdash; every click after opens <strong>already logged in</strong>!</span>
+  </div>
+  <div class="board-grid" id="boardGrid">
+    <a class="board-card" style="text-decoration:none;color:inherit;" href="https://app.joinhandshake.com/stu/postings?page=1&per_page=25&query=AI%20Automation" target="_blank"><div class="board-name">Handshake</div><div class="board-sub">AI Work &amp; Remote AI Roles</div><div class="btn-launch" style="text-align:center;margin-top:8px;">🚀 Open in Chrome</div></a>
+    <a class="board-card" style="text-decoration:none;color:inherit;" href="https://www.upwork.com/nx/search/jobs/?q=google%20cloud%20security%20OR%20ai%20automation&sort=recency" target="_blank"><div class="board-name">Upwork</div><div class="board-sub">GCP Audits &amp; Make.com AI Builds</div><div class="btn-launch" style="text-align:center;margin-top:8px;">🚀 Open in Chrome</div></a>
+    <a class="board-card" style="text-decoration:none;color:inherit;" href="https://community.make.com/c/hire-a-pro/" target="_blank"><div class="board-name">Make Hire a Pro</div><div class="board-sub">Make.com Clients (Hire &amp; Offer Help)</div><div class="btn-launch" style="text-align:center;margin-top:8px;">🚀 Open in Chrome</div></a>
+    <a class="board-card" style="text-decoration:none;color:inherit;" href="https://www.fiverr.com/seller_dashboard" target="_blank"><div class="board-name">Fiverr Seller</div><div class="board-sub">$750 Scan &amp; Make.com Gigs</div><div class="btn-launch" style="text-align:center;margin-top:8px;">🚀 Open in Chrome</div></a>
+    <a class="board-card" style="text-decoration:none;color:inherit;" href="https://www.linkedin.com/jobs/search/?keywords=%22AI%20Automation%22%20OR%20%22Cloud%20Security%22&location=United%20States&f_WT=2" target="_blank"><div class="board-name">LinkedIn Jobs</div><div class="board-sub">Westchester / NY &amp; Remote</div><div class="btn-launch" style="text-align:center;margin-top:8px;">🚀 Open in Chrome</div></a>
+    <a class="board-card" style="text-decoration:none;color:inherit;" href="https://www.indeed.com/jobs?q=%22AI+Automation%22+OR+%22Google+Cloud%22&l=Remote" target="_blank"><div class="board-name">Indeed</div><div class="board-sub">Westchester &amp; Remote NY</div><div class="btn-launch" style="text-align:center;margin-top:8px;">🚀 Open in Chrome</div></a>
+    <a class="board-card" style="text-decoration:none;color:inherit;" href="https://wellfound.com/jobs" target="_blank"><div class="board-name">Wellfound</div><div class="board-sub">Startups (Skills &gt; Degrees)</div><div class="btn-launch" style="text-align:center;margin-top:8px;">🚀 Open in Chrome</div></a>
+    <a class="board-card" style="text-decoration:none;color:inherit;" href="https://www.builtinnyc.com/jobs/remote?search=AI+automation" target="_blank"><div class="board-name">Built In NYC</div><div class="board-sub">NYC Hybrid &amp; Remote Tech</div><div class="btn-launch" style="text-align:center;margin-top:8px;">🚀 Open in Chrome</div></a>
+    <a class="board-card" style="text-decoration:none;color:inherit;" href="https://www.coursera.org/my-learning" target="_blank"><div class="board-name">Coursera</div><div class="board-sub">Cybersecurity &amp; Gemini Certs</div><div class="btn-launch" style="text-align:center;margin-top:8px;">🚀 Open in Chrome</div></a>
+  </div>
+
+  <div class="sec-head">
+    <h2>1B. Daily 5-Slot Boolean &amp; Startup Google X-Ray Launcher (Past-Week Remote Roles)</h2>
+    <span class="sec-hint">Click any slot to open fresh Past-Week Remote searches &amp; auto-copy your matching pitch!</span>
+  </div>
+  <div class="slot-grid" id="slotGrid"></div>
+
+  <div class="sec-head">
+    <h2>2. 1-Click Clipboard Pitch &amp; Credential Cards</h2>
+    <span class="sec-hint">Edit any box on the fly &mdash; click Copy and press <strong>Ctrl+V</strong> in the job window</span>
+  </div>
+  <div class="cards" id="cardsGrid"></div>
+
+  <div class="sec-head">
+    <h2>3. Daily 5&ndash;10 Application &amp; Proposal Tracker (Saved Locally + CSV Export)</h2>
+    <span class="sec-hint">Automatically tracks your daily momentum &mdash; exports cleanly to Excel / Sheets</span>
+  </div>
+  <div class="card full">
+    <div class="tracker-form">
+      <input id="trPlatform" placeholder="Platform (Handshake / Upwork / LinkedIn)">
+      <input id="trCompany" placeholder="Company / Client &amp; Role">
+      <select id="trStatus">
+        <option value="Applied">Applied</option>
+        <option value="Proposal Sent">Proposal Sent</option>
+        <option value="Interview">Interview</option>
+        <option value="Won">Won</option>
+      </select>
+      <input id="trRate" placeholder="$85K-$100K / $500">
+      <button class="btn btn-blue" onclick="addEntry()">+ Log Entry</button>
+    </div>
+    <div style="display:flex;gap:10px;justify-content:flex-end;margin-bottom:10px;flex-wrap:wrap;">
+      <button class="btn btn-copy" onclick="exportCSV()">Export CSV (Excel / LibreOffice / Sheets)</button>
+      <button class="btn btn-ghost" onclick="copyTrackerSummary()">Copy Quick Stats</button>
+    </div>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr><th>Date</th><th>Platform</th><th>Company / Role</th><th>Target / Rate</th><th>Status</th><th></th></tr>
+        </thead>
+        <tbody id="trackerBody"></tbody>
+      </table>
+    </div>
+  </div>
+
+  <footer>Pure standalone HTML &bull; Ban-Safe Chrome Saved-Session Opener &bull; Saved automatically in your browser &bull; &copy; 2026 Ben Royal. All rights reserved.</footer>
+</div>
+
+<!-- UGC Command Center Software-Style Active Opener & Quick-Log Modal -->
+<div class="modal-backdrop" id="openerModal" onclick="if(event.target===this)closeOpenerModal()">
+  <div class="modal-box">
+    <div class="modal-head">
+      <div class="modal-title" id="modalBoardTitle">🚀 Opened Platform &amp; Prepared Clipboard</div>
+      <button class="btn btn-ghost" style="padding:5px 10px;font-size:12px;" onclick="closeOpenerModal()">✕ Close</button>
+    </div>
+    <div class="status-banner" id="modalStatusBanner">
+      ✅ Pitch copied to clipboard &amp; job window opened! Click into the job window and press <strong>Ctrl+V</strong>.
+    </div>
+
+    <div style="font-size:11.5px;font-weight:700;color:#cbd5e1;margin-bottom:5px;">Switch Clipboard Pitch Instantly (1 Click):</div>
+    <div class="switch-row" id="modalSwitchRow"></div>
+
+    <textarea id="modalClipboardBox" style="min-height:175px;"></textarea>
+    <div style="display:flex;gap:8px;justify-content:space-between;align-items:center;margin-top:8px;flex-wrap:wrap;">
+      <div style="display:flex;gap:6px;flex-wrap:wrap;">
+        <button class="btn btn-copy" onclick="copyFromModal()">📋 Re-Copy Edited Text</button>
+        <button class="btn btn-ghost" onclick="reopenActiveBoard(false)">🗔 Bring Job Window to Front</button>
+        <button class="btn btn-ghost" onclick="reopenActiveBoard(true)" title="Open sign-in page if your browser session expired">🔑 Sign-In Page</button>
+      </div>
+      <button class="qpill" onclick="quickCopy('C:\\Users\\PC\\OneDrive\\Desktop\\ugc-policies\\Ben_Royal_Cloud_Security_AI_Automation\\Career_Clipboard_Helper\\Ben_Royal_Cloud_Security_AI_Automation_Resume.pdf','Copied Resume PDF Path!')">📄 Copy Resume Path</button>
+    </div>
+
+    <div style="border-top:1px solid #1e3a5f;margin-top:14px;padding-top:12px;">
+      <div style="font-size:12.5px;font-weight:800;color:var(--sky2);">✅ Finished Submitting? Log It to Today&rsquo;s 5-a-Day Goal in 1 Click:</div>
+      <div class="modal-log-grid">
+        <div>
+          <label for="modalLogCo">Company / Client &amp; Role Applied To</label>
+          <input id="modalLogCo" placeholder="e.g., Acme Corp — AI Automation Engineer">
+        </div>
+        <div>
+          <label for="modalLogRate">Target Salary / Fee</label>
+          <input id="modalLogRate" placeholder="$85K-$100K / $500">
+        </div>
+        <button class="btn btn-copy" onclick="confirmModalSubmission()">✅ Mark Submitted</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div id="toast">Copied to Clipboard!</div>
+
+<script>
+const BOARDS = [
+  {
+    id: "handshake",
+    name: "Handshake",
+    sub: "AI Work & Remote AI Roles",
+    url: "https://app.joinhandshake.com/stu/postings?page=1&per_page=25&query=AI%20Automation",
+    loginUrl: "https://app.joinhandshake.com/login",
+    defaultTemplate: "w2_cover",
+    pitchLabel: "Auto-Copies: Remote W-2 Cover Note",
+    defaultStatus: "Applied",
+    defaultRate: "$85K-$100K"
+  },
+  {
+    id: "upwork",
+    name: "Upwork",
+    sub: "GCP Audits & Make.com AI Builds",
+    url: "https://www.upwork.com/nx/search/jobs/?q=google%20cloud%20security%20OR%20ai%20automation&sort=recency",
+    loginUrl: "https://www.upwork.com/ab/account-security/login",
+    defaultTemplate: "upwork_scan",
+    pitchLabel: "Auto-Copies: $750 GCP Scan Proposal",
+    defaultStatus: "Proposal Sent",
+    defaultRate: "$750 Fixed"
+  },
+  {
+    id: "make_hire_pro",
+    name: "Make Hire a Pro",
+    sub: "Make.com Clients (Hire & Offer Help)",
+    url: "https://community.make.com/c/hire-a-pro/",
+    loginUrl: "https://community.make.com/login",
+    defaultTemplate: "upwork_cloudrun",
+    pitchLabel: "Auto-Copies: Make.com & Gemini AI Pitch",
+    defaultStatus: "Proposal Sent",
+    defaultRate: "$250-$2,250 Flat"
+  },
+  {
+    id: "fiverr",
+    name: "Fiverr Seller",
+    sub: "$750 Scan & Make.com Gigs",
+    url: "https://www.fiverr.com/seller_dashboard",
+    loginUrl: "https://www.fiverr.com/login",
+    defaultTemplate: "fiverr_reply",
+    pitchLabel: "Auto-Copies: Fiverr Custom Offer Reply",
+    defaultStatus: "Proposal Sent",
+    defaultRate: "$750 Flat / $500/mo"
+  },
+  {
+    id: "linkedin",
+    name: "LinkedIn Jobs",
+    sub: "Westchester / NY & Remote",
+    url: "https://www.linkedin.com/jobs/search/?keywords=%22AI%20Automation%22%20OR%20%22Cloud%20Security%22&location=United%20States&f_WT=2",
+    loginUrl: "https://www.linkedin.com/login",
+    defaultTemplate: "w2_cover",
+    pitchLabel: "Auto-Copies: Remote W-2 Cover Note",
+    defaultStatus: "Applied",
+    defaultRate: "$85K-$100K"
+  },
+  {
+    id: "indeed",
+    name: "Indeed",
+    sub: "Westchester & Remote NY",
+    url: "https://www.indeed.com/jobs?q=%22AI+Automation%22+OR+%22Google+Cloud%22&l=Remote",
+    loginUrl: "https://secure.indeed.com/auth",
+    defaultTemplate: "w2_cover",
+    pitchLabel: "Auto-Copies: Remote W-2 Cover Note",
+    defaultStatus: "Applied",
+    defaultRate: "$80K-$95K"
+  },
+  {
+    id: "wellfound",
+    name: "Wellfound",
+    sub: "Startups (Skills > Degrees)",
+    url: "https://wellfound.com/jobs",
+    loginUrl: "https://wellfound.com/login",
+    defaultTemplate: "w2_cover",
+    pitchLabel: "Auto-Copies: Remote W-2 Cover Note",
+    defaultStatus: "Applied",
+    defaultRate: "$85K-$105K"
+  },
+  {
+    id: "builtinnyc",
+    name: "Built In NYC",
+    sub: "NYC Hybrid & Remote Tech",
+    url: "https://www.builtinnyc.com/jobs/remote?search=AI+automation",
+    loginUrl: "https://www.builtinnyc.com/login",
+    defaultTemplate: "w2_cover",
+    pitchLabel: "Auto-Copies: Remote W-2 Cover Note",
+    defaultStatus: "Applied",
+    defaultRate: "$85K-$105K"
+  },
+  {
+    id: "coursera",
+    name: "Coursera",
+    sub: "Cybersecurity & Gemini Certs",
+    url: "https://www.coursera.org/my-learning",
+    loginUrl: "https://www.coursera.org/?authMode=login",
+    defaultTemplate: "credentials_block",
+    pitchLabel: "Auto-Copies: Verified Google Certs",
+    defaultStatus: "Applied",
+    defaultRate: "Certification"
+  }
+];
+
+const TEMPLATES = [
+  {
+    id: "w2_cover",
+    shortLabel: "Dual W-2 / 1099 Cover",
+    title: "Dual-Option Cover Letter (Open to W-2 OR W-9 Ready 1099 / Fixed-Fee)",
+    badge: "W-2 + 1099 / Handshake / LinkedIn",
+    badgeClass: "",
+    full: false,
+    body: () => {
+      const co = getCo();
+      const role = getRole("Google Cloud Security & AI Automation");
+      return `Hi ${co} Hiring Team,
+
+I recently applied for your ${role} opening. I am a Google AI Professional & Google Cloud Digital Leader certified specialist (currently completing Google Cloud Cybersecurity and Gemini for Developers via NYSDOL/Coursera) who architects, ships, and secures Python automation pipelines and read-only Google Cloud posture tools.
+
+Instead of just listing skills on a resume, I ship working systems. You can review my Read-Only GCP Security Posture Scanner (Cloud Asset Inventory, optional SCC, least-privilege Terraform IAM, CIS controls, PII sanitization), Multi-Entity Business Control Panel, and automated Python/Gemini workflows directly on my portfolio page:
+https://ugccommandcentersoftware.com/cloud-security-audits-and-ai-automation
+
+Flexible Engagement Options:
+I am open to joining your team full-time (W-2), or—if you need this solved immediately without waiting through a long hiring cycle—I am W-9 ready to step in right away as a 1099 independent contractor or deliver a fixed-fee $500 read-only GCP security audit or custom AI/Python automation build.
+
+Happy to review your goals by email and send over a clear written plan (or connect briefly if you prefer).
+
+Best regards,
+Ben Royal
+Google Cloud Security & AI Automation Specialist
+https://ugccommandcentersoftware.com/cloud-security-audits-and-ai-automation
+benroyal.support@gmail.com`;
+    }
+  },
+  {
+    id: "founder_dm",
+    shortLabel: "Short Founder DM",
+    title: "Short Direct Message (LinkedIn / Founder / Engineering Lead Email)",
+    badge: "Fast 1099 & W-2 Outreach",
+    badgeClass: "chip-green",
+    full: false,
+    body: () => {
+      const co = getCo();
+      const role = getRole("AI Automation / Google Cloud");
+      return `Hi ${co} — I saw your posting for ${role} and wanted to reach out directly. I specialize in Make.com & Gemini AI workflow automation (including Zapier-to-Make.com migrations) and strictly read-only GCP security audits (Google AI Professional & Google Cloud Digital Leader certified; Cybersecurity & Gemini for Developers in progress). Whether you're hiring full-time (W-2) or want a W-9 ready 1099 specialist to knock out an initial Make.com build or $750 GCP audit right away, you can view my working tools & portfolio here: https://ugccommandcentersoftware.com/cloud-security-audits-and-ai-automation — happy to review your setup by email anytime! – Ben Royal (benroyal.support@gmail.com)`;
+    }
+  },
+  {
+    id: "upwork_scan",
+    shortLabel: "$500 GCP Scan",
+    title: "Upwork Proposal — $500 Read-Only GCP Security Health Check",
+    badge: "Freelance $500 Fixed",
+    badgeClass: "chip-green",
+    full: false,
+    body: () => {
+      const co = getCo();
+      return `Hi ${co},
+
+I can run a strictly read-only Google Cloud (GCP) Security Health Check on your environment — using the safe "Home Inspector" model with zero write access and zero risk to production.
+
+What you get for $500 fixed-fee:
+• Least-privilege metadata audit (roles/iam.securityReviewer + roles/cloudasset.viewer — never broad Owner/Editor/Viewer roles)
+• Checks for public Cloud Storage buckets, unrestricted SSH/RDP firewalls (0.0.0.0/0), stale service account keys (>90 days), primitive IAM roles, and missing Cloud Audit Logs
+• Plain-English CIS-mapped HTML + PDF Diagnostic Report delivered by email within 2–3 business days (72 hours) with prioritized fix steps your engineering team can execute right away
+• 1 complimentary verification re-scan (within 30 days) + 7 days of direct email Q&A for your engineer (100% written async delivery — no meetings required)
+
+Note: Read-only diagnostic assessment only (as-is, point-in-time snapshot). Ready to start immediately upon receiving read-only access.
+
+Ben Royal — Cloud Security & AI Automation
+Google Cloud Digital Leader & Google AI Professional Certified
+https://ugccommandcentersoftware.com/about.html`;
+    }
+  },
+  {
+    id: "upwork_cloudrun",
+    shortLabel: "Make + Gemini AI",
+    title: "Upwork Proposal — Make.com & Gemini AI Automation / Zapier-to-Make Migration",
+    badge: "Flat Fee $950 / $2,250",
+    badgeClass: "chip-green",
+    full: false,
+    body: () => {
+      const co = getCo();
+      const focus = getRole("workflow automation");
+      return `Hi ${co},
+
+I'd love to build your ${focus} system in Make.com powered by Google Gemini AI & webhooks (or migrate your expensive Zapier workflows cleanly into Make.com) so it runs 24/7 inside your own account with clean error handling and zero monthly markups.
+
+Recent systems I've architected and shipped:
+• Automated 24/7 multi-channel publishing & alert pipelines (Python, webhooks, Gmail/Telegram notifications, GitHub Actions, Gemini API)
+• Packaged Windows desktop workflow software with CSV exports and custom GA4 event tracking (https://ugccommandcentersoftware.com)
+
+I can deliver a clean, documented, least-privilege setup with handover notes so your team owns it 100%. Happy to jump on a quick call to confirm scope and timeline.
+
+Best,
+Ben Royal — Cloud Security & AI Automation
+https://ugccommandcentersoftware.com/about.html`;
+    }
+  },
+  {
+    id: "fiverr_reply",
+    shortLabel: "Fiverr Reply",
+    title: "Fiverr Buyer Inquiry / Custom Offer Reply",
+    badge: "Fiverr Quick Reply",
+    badgeClass: "chip-amber",
+    full: false,
+    body: () => {
+      const co = getCo();
+      const focus = getRole("GCP security scan / Cloud automation");
+      return `Hi ${co}! Thanks for reaching out.
+
+I can definitely help with ${focus}. I'm Google AI Professional & Google Cloud Digital Leader certified (currently completing Google Cloud Cybersecurity) and deliver clean, documented, strictly least-privilege solutions.
+
+Quick options:
+• Read-Only GCP Security Audit: $500 Flat (plain-English CIS-mapped HTML + PDF report + 1 verification re-scan within 30 days; optional $500/mo ongoing monthly monitoring)
+• Serverless Google Cloud / AI Workflow Automation: $500 Starter / $1,200 Multi-Channel Pipeline
+
+Share your target scope and timeline, and I'll send over the exact custom offer right away!
+
+— Ben Royal`;
+    }
+  },
+  {
+    id: "client_intake",
+    shortLabel: "Pre-Call Intake",
+    title: "Pre-Call Client Problem Intake Form (Send BEFORE Calling Back!)",
+    badge: "Filter & Prep First",
+    badgeClass: "chip-amber",
+    full: false,
+    body: () => {
+      const co = getCo();
+      return `Hi ${co}! Thanks for reaching out — I'd love to help with your project.
+
+Before I send over your written proposal and timeline, please reply with these 5 quick details so I can review your exact setup carefully:
+
+1. Current Stack / Tools: (e.g., Google Cloud, Make.com, Zapier, Python, Gmail, Sheets, CRM, etc.)
+2. Exact Problem / Bottleneck: What's broken, slow, or costing you too much time/money right now?
+3. Goal ("What Done Looks Like"): What exact result or deliverable do you want?
+4. Service Type & Package: ($750 Flat Read-Only GCP Cybersecurity Inspector Audit / $500/mo Ongoing Monthly Drift Monitoring / $250 Flat Make.com Repair Call / $950 Starter Make.com Build or Zapier-to-Make Migration / $2,250 Multi-App Make.com & Gemini AI System)
+5. Target Timeline & Best Email Address: Please include your email address so I can send back your clear written proposal and next steps (phone number optional).
+
+As soon as you send this over, I'll review it carefully and follow up with a clear plan and next steps!
+
+— Ben Royal
+Ben Royal — Cloud Security & AI Automation
+https://ugccommandcentersoftware.com/about.html`;
+    }
+  },
+  {
+    id: "salary_script",
+    shortLabel: "Salary Script",
+    title: "NY Salary & Consulting Rate Script",
+    badge: "Interview Script",
+    badgeClass: "chip-amber",
+    full: false,
+    body: () => {
+      const role = getRole("AI Automation / Cloud Security");
+      return `Westchester / NYC Hybrid W-2:
+"Based on the hands-on ${role} and Google Cloud systems I build — and the scope of this role — I'm targeting $85,000 to $100,000, and I'm flexible depending on the full package."
+
+Fully Remote U.S. W-2:
+"I'm targeting $75,000 to $90,000 depending on the full compensation and benefits package."
+
+Freelance / Contract Consulting:
+"My standard rate is $50 to $100/hr depending on scope, or clean flat-fee packages: $750 for Read-Only GCP Cybersecurity Inspector Audits ($500/mo optional monthly monitoring), $250 Make.com Repair Calls (up to 2 hrs), $950 Starter Make.com Builds / Zapier-to-Make Migrations, and $2,250 Multi-App Make.com & Gemini AI Systems (which also unlocks optional $50/mo read-only GCP security alerts for Google Cloud users)."`;
+    }
+  },
+  {
+    id: "credentials_block",
+    shortLabel: "Certs + Links",
+    title: "Verified Google Credentials & Live Portfolio Block",
+    badge: "Copy Anywhere",
+    badgeClass: "",
+    full: false,
+    body: () => `Ben Royal — Cloud Security & AI Automation
+• Google AI Professional Certificate (ID: 4S8SOJCQVPBB): https://coursera.org/share/b79ff9f30d8618a9b39d5dcbb1e8b0cc
+• Google Cloud Digital Leader Certificate (ID: LLOXHESG0GJ9): https://coursera.org/share/3998c702b7f12ade93e6cba519a22727
+• In Progress (Coursera / NYSDOL): Google Cloud Cybersecurity & Gemini for Developers (Google Cloud)
+• Live Portfolio & About: https://ugccommandcentersoftware.com/about.html
+• Shipped Software: https://ugccommandcentersoftware.com
+• Email: support@ugccommandcentersoftware.com`
+  },
+  {
+    id: "profile_bio",
+    shortLabel: "Headline & Bio",
+    title: "Universal Headline & Bio (Upwork / Fiverr / LinkedIn / Google Business Profile)",
+    badge: "Profile Setup",
+    badgeClass: "",
+    full: true,
+    body: () => `HEADLINE:
+Ben Royal — Google Cloud Security Audits & AI Automation | Google AI Professional & Google Cloud Digital Leader Certified | Read-Only GCP Security Audits ($500 Flat) & Serverless Cloud Workflow Automation ($0/mo Hosting)
+
+BIO:
+I help startups, agencies, and small businesses automate repetitive operations on Google Cloud (Cloud Run, Cloud Scheduler, Secret Manager, Python, APIs, Gemini AI) and protect their cloud posture through strictly read-only GCP Security Health Checks ("Cybersecurity Inspector" model — zero production changes, clear CIS-mapped HTML & PDF fix roadmaps). Verified Google AI Professional & Google Cloud Digital Leader certified (Google Cloud Cybersecurity & Gemini for Developers in progress via NYSDOL/Coursera). Creator of UGC Command Center Software (https://ugccommandcentersoftware.com).`
+  }
+];
+
+const AUTH_KEY = "ben_royal_saved_logins_v1";
+const WIN_MODE_KEY = "ben_royal_win_mode_v1";
+let activeBoardId = null;
+let activeTemplateId = "w2_cover";
+let jobWindowRef = null;
+
+function loadAuthMap() {
+  try { return JSON.parse(localStorage.getItem(AUTH_KEY) || "{}"); } catch { return {}; }
+}
+function toggleBoardAuth(boardId, ev) {
+  if (ev) ev.stopPropagation();
+  const m = loadAuthMap();
+  m[boardId] = !m[boardId];
+  localStorage.setItem(AUTH_KEY, JSON.stringify(m));
+  renderBoards();
+  showToast(m[boardId] ? "Marked Chrome Auto-Login Active!" : "Marked Sign-In Needed");
+}
+
+function loadWinMode() {
+  const saved = localStorage.getItem(WIN_MODE_KEY);
+  if (saved && document.getElementById("winMode")) {
+    document.getElementById("winMode").value = saved;
+  }
+}
+function saveWinMode() {
+  localStorage.setItem(WIN_MODE_KEY, document.getElementById("winMode").value);
+}
+
+function getCo() {
+  const v = (document.getElementById("coName").value || "").trim();
+  return v || "[Company/Client]";
+}
+function getRole(fallback) {
+  const v = (document.getElementById("roleFocus").value || "").trim();
+  return v || fallback;
+}
+function clearPersonalizer() {
+  document.getElementById("coName").value = "";
+  document.getElementById("roleFocus").value = "";
+  renderCards();
+  syncModalIfOpen();
+}
+
+function writeClipboardSyncOrAsync(text) {
+  const fallback = () => {
+    try {
+      const ta = document.createElement("textarea");
+      ta.value = text;
+      ta.style.position = "fixed";
+      ta.style.left = "-9999px";
+      document.body.appendChild(ta);
+      ta.focus();
+      ta.select();
+      document.execCommand("copy");
+      ta.remove();
+    } catch (e) {}
+  };
+  if (navigator.clipboard && navigator.clipboard.writeText) {
+    navigator.clipboard.writeText(text).catch(fallback);
+  } else {
+    fallback();
+  }
+}
+
+function quickCopy(text, msg) {
+  writeClipboardSyncOrAsync(text);
+  showToast(msg || "Copied to Clipboard!");
+}
+
+function openPositionedJobWindow(targetUrl) {
+  const mode = (document.getElementById("winMode") || {}).value || "split";
+  const sw = window.screen.availWidth || 1440;
+  const sh = window.screen.availHeight || 900;
+  const sLeft = window.screen.availLeft || 0;
+  const sTop = window.screen.availTop || 0;
+
+  if (mode === "tab") {
+    jobWindowRef = window.open(targetUrl, "_blank");
+    return;
+  }
+
+  let w, h, left, top;
+  if (mode === "split") {
+    // Job site takes Left 64% of screen; Helper stays visible on the Right 36%!
+    w = Math.max(720, Math.floor(sw * 0.64));
+    h = Math.max(640, sh - 20);
+    left = sLeft;
+    top = sTop;
+  } else {
+    // Large separate window behind / offset from Helper
+    w = Math.max(860, Math.floor(sw * 0.80));
+    h = Math.max(660, Math.floor(sh * 0.88));
+    left = sLeft + 36;
+    top = sTop + 28;
+  }
+
+  const features = `popup=yes,width=${w},height=${h},left=${left},top=${top},resizable=yes,scrollbars=yes`;
+  jobWindowRef = window.open(targetUrl, "BenRoyalJobWindow", features);
+  if (jobWindowRef && typeof jobWindowRef.focus === "function") {
+    jobWindowRef.focus();
+  }
+}
+
+function popOutSidePanel() {
+  const sw = window.screen.availWidth || 1440;
+  const sh = window.screen.availHeight || 900;
+  const sLeft = window.screen.availLeft || 0;
+  const sTop = window.screen.availTop || 0;
+  const panelW = Math.max(460, Math.floor(sw * 0.35));
+  const panelLeft = sLeft + sw - panelW;
+  const features = `popup=yes,width=${panelW},height=${sh - 20},left=${panelLeft},top=${sTop},resizable=yes,scrollbars=yes`;
+  const docked = window.open(window.location.href, "BenRoyalCommandDock", features);
+  if (docked) {
+    docked.focus();
+    showToast("Docked Side-by-Side Command Panel on Right!");
+  }
+}
+
+function launchBoard(boardId, useLoginPage) {
+  const board = BOARDS.find(b => b.id === boardId);
+  if (!board) return;
+
+  activeBoardId = board.id;
+  activeTemplateId = board.defaultTemplate;
+  const tpl = TEMPLATES.find(t => t.id === activeTemplateId) || TEMPLATES[0];
+  const pitchText = tpl.body();
+  const targetUrl = useLoginPage ? board.loginUrl : board.url;
+
+  // 1. Open separate positioned window FIRST synchronously inside click gesture (prevents popup blocking & shares Chrome login cookies!)
+  openPositionedJobWindow(targetUrl);
+
+  // 2. Copy matching personalized pitch straight to OS clipboard
+  writeClipboardSyncOrAsync(pitchText);
+
+  // 3. Pre-fill tracker platform & rate + open UGC Command Center Software-style Quick-Paste & Log Modal
+  document.getElementById("trPlatform").value = board.name;
+  document.getElementById("trStatus").value = board.defaultStatus;
+  if (!document.getElementById("trRate").value.trim()) {
+    document.getElementById("trRate").value = board.defaultRate;
+  }
+
+  renderBoards();
+  openOpenerModal(board, tpl, pitchText, useLoginPage);
+  showToast(useLoginPage
+    ? `Opened ${board.name} Sign-In & Copied Pitch!`
+    : `Opened ${board.name} & Copied ${tpl.shortLabel}!`);
+}
+
+function openOpenerModal(board, tpl, pitchText, isLogin) {
+  document.getElementById("modalBoardTitle").textContent = `🚀 ${board.name} — Open & Ready (Ctrl+V)`;
+  document.getElementById("modalStatusBanner").innerHTML = isLogin
+    ? `🔑 Opened <strong>${esc(board.name)} Sign-In</strong> in your Chrome window! Sign in once with &ldquo;Keep me signed in&rdquo; / Google SSO so Chrome logs you in automatically every time. Your <strong>${esc(tpl.shortLabel)}</strong> is already on your clipboard.`
+    : `✅ Opened <strong>${esc(board.name)}</strong> in your separate job window &amp; copied <strong>${esc(tpl.shortLabel)}</strong> to your clipboard! Click the job box and press <strong>Ctrl+V</strong>.`;
+
+  document.getElementById("modalClipboardBox").value = pitchText;
+  const coVal = (document.getElementById("coName").value || "").trim();
+  const roleVal = (document.getElementById("roleFocus").value || "").trim();
+  document.getElementById("modalLogCo").value = [coVal, roleVal].filter(Boolean).join(" — ");
+  document.getElementById("modalLogRate").value = board.defaultRate;
+
+  renderModalSwitchPills();
+  document.getElementById("openerModal").classList.add("open");
+}
+
+function renderModalSwitchPills() {
+  const row = document.getElementById("modalSwitchRow");
+  row.innerHTML = TEMPLATES.map(t => `
+    <button class="switch-pill ${t.id === activeTemplateId ? "active" : ""}" onclick="switchModalTemplate('${t.id}')">
+      📋 ${esc(t.shortLabel)}
+    </button>
+  `).join("");
+}
+
+function switchModalTemplate(tplId) {
+  const tpl = TEMPLATES.find(t => t.id === tplId);
+  if (!tpl) return;
+  activeTemplateId = tpl.id;
+  const txt = tpl.body();
+  document.getElementById("modalClipboardBox").value = txt;
+  writeClipboardSyncOrAsync(txt);
+  renderModalSwitchPills();
+  showToast(`Switched & Copied: ${tpl.shortLabel}!`);
+}
+
+function syncModalIfOpen() {
+  if (!document.getElementById("openerModal").classList.contains("open")) return;
+  const tpl = TEMPLATES.find(t => t.id === activeTemplateId);
+  if (tpl) {
+    document.getElementById("modalClipboardBox").value = tpl.body();
+  }
+}
+
+function copyFromModal() {
+  const txt = document.getElementById("modalClipboardBox").value;
+  writeClipboardSyncOrAsync(txt);
+  showToast("Copied Edited Pitch to Clipboard!");
+}
+
+function reopenActiveBoard(useLogin) {
+  if (!activeBoardId) return;
+  launchBoard(activeBoardId, !!useLogin);
+}
+
+function closeOpenerModal() {
+  document.getElementById("openerModal").classList.remove("open");
+}
+
+function confirmModalSubmission() {
+  const board = BOARDS.find(b => b.id === activeBoardId);
+  const platform = board ? board.name : (document.getElementById("trPlatform").value.trim() || "Handshake");
+  const company = document.getElementById("modalLogCo").value.trim() || getCo();
+  const rate = document.getElementById("modalLogRate").value.trim() || (board ? board.defaultRate : "-");
+  const status = board ? board.defaultStatus : "Applied";
+
+  const rows = loadEntries();
+  rows.unshift({ id: Date.now(), date: todayISO(), platform, company, status, rate });
+  saveEntries(rows);
+  renderTracker();
+  closeOpenerModal();
+  showToast(`Logged ${platform} Submission to Daily Goal!`);
+}
+
+function renderBoards() {
+  const authMap = loadAuthMap();
+  const grid = document.getElementById("boardGrid");
+  grid.innerHTML = BOARDS.map(b => {
+    const isAuthed = authMap[b.id] !== false; // default ready if signed into Chrome
+    const isActive = activeBoardId === b.id;
+    return `
+      <div class="board-card ${isActive ? "active-board" : ""}">
+        <div>
+          <div class="board-top">
+            <div>
+              <div class="board-name">${esc(b.name)}</div>
+              <div class="board-sub">${esc(b.sub)}</div>
+            </div>
+            <span class="auth-pill ${isAuthed ? "ready" : ""}" onclick="toggleBoardAuth('${b.id}', event)" title="Click to toggle whether Chrome has your saved login for ${esc(b.name)}">
+              ${isAuthed ? "✓ Saved Login" : "Sign In 1x"}
+            </span>
+          </div>
+          <div class="board-pitch-tag" style="margin-top:8px;">📋 ${esc(b.pitchLabel)}</div>
+        </div>
+        <div class="board-actions">
+          <button class="btn-launch" onclick="launchBoard('${b.id}', false)">🚀 Open &amp; Copy</button>
+          <button class="btn-login" onclick="launchBoard('${b.id}', true)" title="Open ${esc(b.name)} Login Page (save password once in Chrome for automatic sign-in)">🔑 Login</button>
+        </div>
+      </div>
+    `;
+  }).join("");
+}
+
+function renderCards() {
+  const grid = document.getElementById("cardsGrid");
+  grid.innerHTML = "";
+  for (const t of TEMPLATES) {
+    const div = document.createElement("div");
+    div.className = "card" + (t.full ? " full" : "");
+    const safeId = `txt_${t.id}`;
+    div.innerHTML = `
+      <div class="card-head">
+        <div>
+          <div class="card-title">${t.title}</div>
+        </div>
+        <span class="chip ${t.badgeClass}">${t.badge}</span>
+      </div>
+      <textarea id="${safeId}"></textarea>
+      <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;">
+        <button class="btn btn-copy" onclick="copyText('${safeId}')">📋 Copy to Clipboard</button>
+        <button class="btn btn-ghost" onclick="renderCards()" title="Reset text to template">Reset</button>
+      </div>
+    `;
+    grid.appendChild(div);
+    document.getElementById(safeId).value = t.body();
+  }
+}
+
+function copyText(id) {
+  const el = document.getElementById(id);
+  writeClipboardSyncOrAsync(el.value);
+  showToast("Copied to Clipboard!");
+}
+
+function showToast(msg) {
+  const t = document.getElementById("toast");
+  t.textContent = msg;
+  t.classList.add("show");
+  clearTimeout(window._toastTimer);
+  window._toastTimer = setTimeout(() => t.classList.remove("show"), 2100);
+}
+
+const STORE_KEY = "ben_royal_career_tracker_v1";
+function loadEntries() {
+  try { return JSON.parse(localStorage.getItem(STORE_KEY) || "[]"); } catch { return []; }
+}
+function saveEntries(arr) {
+  localStorage.setItem(STORE_KEY, JSON.stringify(arr));
+}
+function todayISO() {
+  const d = new Date();
+  return d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0") + "-" + String(d.getDate()).padStart(2, "0");
+}
+function addEntry() {
+  const platform = document.getElementById("trPlatform").value.trim() || "Handshake";
+  const company = document.getElementById("trCompany").value.trim();
+  if (!company) { showToast("Enter Company / Role first"); return; }
+  const status = document.getElementById("trStatus").value;
+  const rate = document.getElementById("trRate").value.trim() || "-";
+  const rows = loadEntries();
+  rows.unshift({ id: Date.now(), date: todayISO(), platform, company, status, rate });
+  saveEntries(rows);
+  document.getElementById("trCompany").value = "";
+  document.getElementById("trRate").value = "";
+  renderTracker();
+  showToast("Logged to Tracker!");
+}
+function updateStatus(id, val) {
+  const rows = loadEntries();
+  const item = rows.find(r => r.id === id);
+  if (item) { item.status = val; saveEntries(rows); renderTracker(); }
+}
+function deleteEntry(id) {
+  const rows = loadEntries().filter(r => r.id !== id);
+  saveEntries(rows);
+  renderTracker();
+}
+function renderTracker() {
+  const rows = loadEntries();
+  const today = todayISO();
+  const countToday = rows.filter(r => r.date === today).length;
+  document.getElementById("todayCount").textContent = `${countToday} / 5 Today`;
+  const tbody = document.getElementById("trackerBody");
+  if (!rows.length) {
+    tbody.innerHTML = `<tr><td colspan="6" style="color:#94a3b8;text-align:center;padding:18px;">No entries yet &mdash; click any board above to launch, paste, and log in 1 click!</td></tr>`;
+    return;
+  }
+  tbody.innerHTML = rows.map(r => `
+    <tr>
+      <td>${r.date}</td>
+      <td>${esc(r.platform)}</td>
+      <td><strong>${esc(r.company)}</strong></td>
+      <td>${esc(r.rate)}</td>
+      <td>
+        <select onchange="updateStatus(${r.id}, this.value)" style="padding:4px 6px;width:auto;">
+          ${["Applied","Proposal Sent","Interview","Won"].map(s => `<option ${r.status===s?"selected":""}>${s}</option>`).join("")}
+        </select>
+      </td>
+      <td><button class="btn btn-del" onclick="deleteEntry(${r.id})">Delete</button></td>
+    </tr>
+  `).join("");
+}
+function esc(s) {
+  return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;");
+}
+function exportCSV() {
+  const rows = loadEntries();
+  const header = ["Date","Platform","Company / Role","Target / Rate","Status"];
+  const lines = [header.join(",")].concat(
+    rows.map(r => [r.date, r.platform, r.company, r.rate, r.status].map(v => `"${String(v).replace(/"/g,'""')}"`).join(","))
+  );
+  const blob = new Blob([lines.join("\r\n")], { type: "text/csv;charset=utf-8;" });
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement("a");
+  a.href = url;
+  a.download = `Ben_Royal_Outreach_Tracker_${todayISO()}.csv`;
+  a.click();
+  URL.revokeObjectURL(url);
+  showToast("CSV Exported!");
+}
+function copyTrackerSummary() {
+  const rows = loadEntries();
+  const today = todayISO();
+  const summary = `Ben Royal Outreach Stats (${today}): ${rows.filter(r=>r.date===today).length} today | ${rows.length} total | ${rows.filter(r=>r.status==="Interview").length} interviews | ${rows.filter(r=>r.status==="Won").length} won`;
+  writeClipboardSyncOrAsync(summary);
+  showToast("Copied Stats Summary!");
+}
+
+const DAILY_SLOTS = [
+  {
+    id: "slot1",
+    tag: "Send #1 • AI Automation Developer",
+    title: "AI Automation + Python + GCP",
+    query: '("AI Automation" OR "AI Integration" OR "AI Workflow") AND ("Python") AND ("Google Cloud" OR "GCP" OR "Gemini" OR "Vertex AI")',
+    tpl: "w2_cover",
+    mode: "boards"
+  },
+  {
+    id: "slot2",
+    tag: "Send #2 • Cloud Security & AI Specialist",
+    title: "GCP Security Posture + Automation",
+    query: '("Cloud Security" OR "Security Analyst" OR "DevSecOps" OR "CSPM") AND ("GCP" OR "Google Cloud") AND ("Python" OR "Terraform" OR "Security Command Center")',
+    tpl: "w2_cover",
+    mode: "boards"
+  },
+  {
+    id: "slot3",
+    tag: "Send #3 • Python Automation Engineer",
+    title: "Python Backend & Cloud Run (No Senior/VP)",
+    query: '("Python Developer" OR "Automation Engineer" OR "Solutions Engineer") AND ("Google Cloud" OR "GCP" OR "BigQuery" OR "Cloud Run") NOT ("Senior Staff" OR "Director" OR "VP")',
+    tpl: "w2_cover",
+    mode: "boards"
+  },
+  {
+    id: "slot4",
+    tag: "Send #4 • 1099 / Contract ($75+/hr)",
+    title: "Contract / 1099 GCP & AI Roles",
+    query: '("Contract" OR "1099" OR "C2C" OR "Consultant") AND ("Python") AND ("Google Cloud" OR "GCP" OR "AI Automation")',
+    tpl: "upwork_cloudrun",
+    mode: "boards"
+  },
+  {
+    id: "slot5a",
+    tag: "Send #5A • Google X-Ray (Startups)",
+    title: "Greenhouse & Lever Direct ATS Boards",
+    query: 'site:boards.greenhouse.io OR site:jobs.lever.co ("Google Cloud" OR "GCP") ("Python") ("AI Automation" OR "Cloud Security") "Remote"',
+    tpl: "w2_cover",
+    mode: "xray"
+  },
+  {
+    id: "slot5b",
+    tag: "Send #5B • Google X-Ray (AI-Native)",
+    title: "Ashby & Workable AI Startup Boards",
+    query: 'site:jobs.ashbyhq.com OR site:apply.workable.com ("GCP" OR "Vertex AI" OR "Gemini") ("Python") ("Automation" OR "Security")',
+    tpl: "w2_cover",
+    mode: "xray"
+  }
+];
+
+function launchSlot(slotId, target) {
+  const s = DAILY_SLOTS.find(x => x.id === slotId);
+  if (!s) return;
+  const qEnc = encodeURIComponent(s.query);
+  let url = "";
+  let label = "";
+  if (target === "linkedin") {
+    // Past week (r604800) + Remote (f_WT=2)
+    url = `https://www.linkedin.com/jobs/search/?keywords=${qEnc}&location=United%20States&f_WT=2&f_TPR=r604800`;
+    label = "LinkedIn (Past Week Remote)";
+  } else if (target === "indeed") {
+    // Past 7 days (fromage=7) + Remote
+    url = `https://www.indeed.com/jobs?q=${qEnc}&l=Remote&fromage=7`;
+    label = "Indeed (Past 7 Days Remote)";
+  } else {
+    // Google X-Ray filtered to past week (tbs=qdr:w)
+    url = `https://www.google.com/search?q=${qEnc}&tbs=qdr:w`;
+    label = "Google X-Ray (Past Week)";
+  }
+  const tpl = TEMPLATES.find(t => t.id === s.tpl) || TEMPLATES[0];
+  openPositionedJobWindow(url);
+  writeClipboardSyncOrAsync(tpl.body());
+  document.getElementById("trPlatform").value = label;
+  showToast(`Opened ${s.title} on ${label} & Copied Pitch!`);
+}
+
+function copySlotQuery(slotId) {
+  const s = DAILY_SLOTS.find(x => x.id === slotId);
+  if (!s) return;
+  writeClipboardSyncOrAsync(s.query);
+  showToast("Copied Boolean / X-Ray String!");
+}
+
+function renderSlots() {
+  const grid = document.getElementById("slotGrid");
+  if (!grid) return;
+  grid.innerHTML = DAILY_SLOTS.map(s => `
+    <div class="slot-card ${s.mode === "xray" ? "xray" : ""}">
+      <div>
+        <div class="slot-tag">${esc(s.tag)}</div>
+        <div class="slot-title">${esc(s.title)}</div>
+        <div class="slot-query">${esc(s.query)}</div>
+      </div>
+      <div class="slot-btns">
+        ${s.mode === "xray"
+          ? `<button class="sbtn-xr" onclick="launchSlot('${s.id}','xray')">🚀 Open Google X-Ray</button>`
+          : `<button class="sbtn-li" onclick="launchSlot('${s.id}','linkedin')">🚀 LinkedIn (7d)</button>
+             <button class="sbtn-in" onclick="launchSlot('${s.id}','indeed')">🚀 Indeed (7d)</button>`
+        }
+        <button class="sbtn-cp" onclick="copySlotQuery('${s.id}')" title="Copy raw search string">📋 Query</button>
+      </div>
+    </div>
+  `).join("");
+}
+
+loadWinMode();
+renderBoards();
+renderSlots();
+renderCards();
+renderTracker();
+</script>
+</body>
+</html>
