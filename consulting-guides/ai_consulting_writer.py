@@ -224,7 +224,7 @@ def rebuild_index_sitemap_rss(articles: list[dict]) -> None:
         search_blob = html.escape(f"{a['title']} {a['summary']} {a['category']}".lower())
         cards_html.append(
             f'    <a class="art-card" href="{slug}.html" data-cat="{c}" data-search="{search_blob}">\n'
-            f'      <div class="art-meta"><span class="art-pill">{c}</span><span>{d}</span></div>\n'
+            f'      <div class="art-meta"><span class="art-pill">{c}</span><span>By <strong>Ben Royal</strong> &middot; {d}</span></div>\n'
             f'      <strong>{t}</strong>\n'
             f'      <p>{s}</p>\n'
             f'    </a>'
@@ -390,14 +390,20 @@ Requirements:
 - Mention naturally how BenRoyal helps businesses worldwide with flat-fee packages ($500 Read-Only GCP Security Audit, $500/mo optional monitoring, $150 Make.com Repair Call, $750 Starter Make.com Build or Zapier-to-Make Migration, $1,500 Multi-App Make.com & Gemini AI System).
 - Never include gcloud CLI commands or remediation commands for security audits (strictly "Home Inspector" read-only diagnostic model).
 """
-    url = f"https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key={api_key}"
+    model = os.environ.get("GEMINI_MODEL", "gemini-2.5-flash").strip() or "gemini-2.5-flash"
+    url = f"https://generativelanguage.googleapis.com/v1beta/models/{model}:generateContent"
     payload = json.dumps(
         {
             "contents": [{"parts": [{"text": prompt}]}],
             "generationConfig": {"temperature": 0.7, "responseMimeType": "application/json"},
         }
     ).encode("utf-8")
-    req = urllib.request.Request(url, data=payload, headers={"Content-Type": "application/json"}, method="POST")
+    req = urllib.request.Request(
+        url,
+        data=payload,
+        headers={"Content-Type": "application/json", "x-goog-api-key": api_key},
+        method="POST",
+    )
     with urllib.request.urlopen(req, timeout=60) as resp:
         data = json.loads(resp.read().decode("utf-8"))
     raw = data["candidates"][0]["content"]["parts"][0]["text"].strip()
@@ -417,7 +423,9 @@ def main() -> int:
         print(f"Rebuilt {len(articles)} consulting articles + index/sitemap/rss.")
         return 0
 
-    api_key = os.environ.get("GEMINI_API_KEY", "").strip()
+    raw_key = os.environ.get("GEMINI_API_KEY", "")
+    match = re.search(r"AIza[0-9A-Za-z_\-]{30,}", raw_key)
+    api_key = match.group(0) if match else "".join(raw_key.split())
     if not api_key:
         print("GEMINI_API_KEY not set — rebuilding index/sitemap/rss only.")
         rebuild_index_sitemap_rss(articles)

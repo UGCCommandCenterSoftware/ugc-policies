@@ -441,7 +441,7 @@ def article_page(a, all_articles):
         "publisher": {"@type": "Organization", "name": SITE_NAME},
         "mainEntityOfPage": url}, ensure_ascii=False)
     body = f"""<h1>{html.escape(a['title'])}</h1>
-<p class="meta">Published {a['date']} &middot; {SITE_NAME}</p>
+<p class="meta">By <strong>{AUTHOR}</strong> &middot; Published {a['date']} &middot; {SITE_NAME}</p>
 {a['body'].replace('{cta}', CTA_URL)}
 <h2>More guides</h2>
 <ul>{related}</ul>
@@ -516,7 +516,7 @@ def index_page(articles):
     cards = "".join(
         f'<a class="card" href="{a["slug"]}.html" data-topics="{classify_article(a)}">'
         f'<strong>{html.escape(a["title"])}</strong>'
-        f'<span class="meta" style="display:block;margin:2px 0 6px">Published {html.escape(a["date"])}</span>'
+        f'<span class="meta" style="display:block;margin:2px 0 6px">By <strong>{AUTHOR}</strong> &middot; Published {html.escape(a["date"])}</span>'
         f'{html.escape(a["description"])}</a>'
         for a in ordered
     )
