@@ -86,6 +86,9 @@ a { color: #0369a1; }
 .toc-pill:hover, .toc-pill:focus { background: #0f2942; color: #fff; border-color: #0f2942; text-decoration: none; }
 .toc-pill.cta { background: #10b981; color: #052e23; border-color: #10b981; }
 .toc-pill.cta:hover, .toc-pill.cta:focus { background: #059669; color: #fff; border-color: #059669; }
+.back-toc { text-align: right; margin: -6px 0 18px; }
+.back-toc a { display: inline-block; font-size: 13px; font-weight: 700; color: #0369a1; background: #f0f9ff; border: 1px solid #bae6fd; border-radius: 999px; padding: 4px 12px; text-decoration: none; }
+.back-toc a:hover, .back-toc a:focus { background: #0f2942; color: #fff; border-color: #0f2942; text-decoration: none; }
 .badge { display: inline-block; background: #0f172a; color: #f8fafc; font-size: 13px; font-weight: 700; padding: 5px 12px; border-radius: 999px; }
 .badge.sky { background: #e0f2fe; color: #0369a1; border: 1px solid #7dd3fc; }
 .svc-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; margin: 18px 0 26px; }
@@ -219,7 +222,7 @@ footer { max-width: 880px; margin: 0 auto; padding: 20px; color: #64748b; font-s
   <p>Alongside building <strong>UGC Command Center Software</strong>, I take on select freelance and consulting projects helping startups, agencies, and small businesses lock down their Google Cloud environments with read-only security audits and automate repetitive workflows using <strong>Make.com, MCP (Model Context Protocol), webhooks &amp; Gemini AI</strong> (plus Zapier-to-Make.com migrations).</p>
   <p><a href="about.html"><strong>View my verified Google Certificates &amp; shipped systems &rarr;</strong></a></p>
 
-  <nav class="toc-box" aria-label="Quick Jump Table of Contents">
+  <nav class="toc-box" id="quick-jump" aria-label="Quick Jump Table of Contents">
     <div class="toc-title">&#9889; Quick Jump &mdash; Skip Straight to What You Need</div>
     <div class="toc-pills">
       <a class="toc-pill" href="#packages">&#128176; Packages &amp; Flat Pricing</a>
@@ -267,6 +270,7 @@ footer { max-width: 880px; margin: 0 auto; padding: 20px; color: #64748b; font-s
       <a href="#project-intake" style="font-weight:800;color:#0369a1;text-decoration:none;">Select Your Flat-Fee Package &darr;</a>
     </div>
   </div>
+  <div class="back-toc"><a href="#quick-jump">&uarr; Back to Quick Jump</a></div>
 
   <h2>How My Fixed-Fee GCP Health Check Compares</h2>
   <div class="cmp-wrap">
@@ -511,6 +515,7 @@ footer { max-width: 880px; margin: 0 auto; padding: 20px; color: #64748b; font-s
       <div class="faq-body">Pick your exact flat-fee package in the form below (100% written async&mdash;no calls required): <strong>$250</strong> Make.com Repair Call (fix 1 existing broken scenario, up to 2 hours), <strong>$950</strong> Starter Make.com Build OR 1 Zapier-to-Make Migration (1 Make.com scenario total, up to 10 modules/workflow steps &amp; up to 4 connected apps), or <strong>$2,250</strong> Multi-App Make.com &amp; Gemini AI System (up to 3 connected scenarios, up to 25 modules/workflow steps &amp; up to 8 connected apps &mdash; plus an optional <strong>$50/mo</strong> read-only GCP vulnerability alert perk for Google Cloud users, normally $500/mo). Every build includes a <strong>60-day workmanship guarantee</strong> (all sales final; post-60-day Make.com repairs are $250 flat up to 2 hours, and extra scenarios or major rebuilds are quoted on a contract basis).</div>
     </details>
   </div>
+  <div class="back-toc"><a href="#quick-jump">&uarr; Back to Quick Jump</a></div>
 
   <h2>Live Preview: Read-Only GCP Cybersecurity Inspector &amp; Sample Report (2 Slides)</h2>
   <p style="font-size:15.5px;margin:0 0 10px;color:#334155;">See the exact <strong>Read-Only GCP Cybersecurity Inspector</strong> (Google Cloud Platform Cybersecurity) dashboard and the CIS-mapped Diagnostic Report delivered in layman&rsquo;s terms to clients:</p>
@@ -551,6 +556,7 @@ footer { max-width: 880px; margin: 0 auto; padding: 20px; color: #64748b; font-s
       <span class="slider-counter" id="g-counter">Slide 1 of 2</span>
     </div>
   </div>
+  <div class="back-toc"><a href="#quick-jump">&uarr; Back to Quick Jump</a></div>
 
   <h2>Live Preview: AI &amp; Workflow Automation Proof &mdash; Make.com &amp; GitHub Actions (3 Slides)</h2>
   <p style="font-size:15.5px;margin:0 0 10px;color:#334155;">Live production automation runs powering automated daily SEO article publishing (GitHub Actions + Gemini API) and Make.com webhook fulfillment &amp; social distribution:</p>
@@ -594,6 +600,7 @@ footer { max-width: 880px; margin: 0 auto; padding: 20px; color: #64748b; font-s
       <span class="slider-counter" id="a-counter">Slide 1 of 3</span>
     </div>
   </div>
+  <div class="back-toc"><a href="#quick-jump">&uarr; Back to Quick Jump</a></div>
 
   <h2>Shipped Tool Showcase: 1-Click Resume &amp; Proposal Command Helper</h2>
   <p style="font-size:15.5px;margin:0 0 10px;color:#334155;">Standalone zero-server HTML/JS productivity app built for rapid multi-platform client outreach, Boolean &amp; Google X-Ray sourcing, live pitch personalization, and local CSV tracking:</p>
@@ -614,6 +621,7 @@ footer { max-width: 880px; margin: 0 auto; padding: 20px; color: #64748b; font-s
       </div>
     </div>
   </div>
+  <div class="back-toc"><a href="#quick-jump">&uarr; Back to Quick Jump</a></div>
 
   <h2>Downloadable Resume &amp; 1-Page Read-Only Client Service Agreement (2 Slides)</h2>
   <div class="slider-shell" id="portfolio-slider">
@@ -664,6 +672,7 @@ footer { max-width: 880px; margin: 0 auto; padding: 20px; color: #64748b; font-s
       <span class="slider-counter" id="p-counter">Slide 1 of 2</span>
     </div>
   </div>
+  <div class="back-toc"><a href="#quick-jump">&uarr; Back to Quick Jump</a></div>
 
   <h2>Shipped Software Showcase: Multi-Entity Business Control Panel (6 Slides)</h2>
   <p style="font-size:15.5px;margin:0 0 10px;color:#334155;">Custom-architected Windows desktop hub built with Python, Flask, and isolated Chromium containers to manage multiple businesses, local SEO, social automation, and webhooks from one dashboard:</p>
@@ -729,6 +738,7 @@ footer { max-width: 880px; margin: 0 auto; padding: 20px; color: #64748b; font-s
       <span class="slider-counter" id="b-counter">Slide 1 of 6</span>
     </div>
   </div>
+  <div class="back-toc"><a href="#quick-jump">&uarr; Back to Quick Jump</a></div>
 
   <h2>Shipped Flagship Software: UGC Command Center Software &mdash; Step-by-Step Walkthrough (11 Slides)</h2>
   <p style="font-size:15.5px;margin:0 0 10px;color:#334155;">End-to-end commercial Windows 10/11 desktop product engineered from scratch&mdash;built to help creators pitch <strong>15X faster</strong> and run their entire UGC business from one hub at <strong>$0/month forever</strong>:</p>
@@ -835,6 +845,7 @@ footer { max-width: 880px; margin: 0 auto; padding: 20px; color: #64748b; font-s
       <span class="slider-counter" id="u-counter">Slide 1 of 11</span>
     </div>
   </div>
+  <div class="back-toc"><a href="#quick-jump">&uarr; Back to Quick Jump</a></div>
 
   <h2>High-Impact Google Cloud Audits &amp; Make.com AI Automation Projects</h2>
   <ul style="margin:8px 0 22px;padding-left:22px;font-size:16px;">
@@ -911,6 +922,7 @@ footer { max-width: 880px; margin: 0 auto; padding: 20px; color: #64748b; font-s
       Contact me at <a href="mailto:benroyal.support@gmail.com" style="color:#7dd3fc;font-weight:700;">benroyal.support@gmail.com</a>
     </p>
   </section>
+  <div class="back-toc"><a href="#quick-jump">&uarr; Back to Quick Jump</a></div>
 
   <p style="margin-top:20px"><a href="about.html">&larr; Back to About Ben Royal</a> &nbsp;&middot;&nbsp; <a href="index.html">Explore UGC Command Center Software &rarr;</a></p>
 </main>
