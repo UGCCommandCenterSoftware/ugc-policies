@@ -78,7 +78,12 @@ h1 { font-size: 31px; line-height: 1.25; margin: 8px 0 6px; color: #0b0f19; }
 h2 { font-size: 22px; margin: 32px 0 12px; color: #0b0f19; border-bottom: 2px solid #0ea5e9; padding-bottom: 4px; }
 .meta { color: #475569; font-size: 16px; margin: 0 0 16px; }
 a { color: #0369a1; }
-.badges { display: flex; flex-wrap: wrap; gap: 8px; margin: 12px 0 22px; }
+.badges { display: flex; flex-wrap: wrap; gap: 8px; margin: 12px 0 18px; }
+.cert-medallions { display: flex; flex-wrap: wrap; align-items: center; justify-content: flex-start; gap: 16px; margin: 6px 0 22px; padding: 14px 18px; background: #f8fafc; border: 1px solid #cbd5e1; border-radius: 12px; }
+.cert-medallion { display: flex; flex-direction: column; align-items: center; gap: 6px; text-decoration: none; color: #0f2942; width: 128px; text-align: center; transition: transform .15s; }
+.cert-medallion:hover, .cert-medallion:focus { transform: translateY(-2px); text-decoration: none; }
+.cert-medallion img { width: 104px; height: 104px; object-fit: contain; display: block; filter: drop-shadow(0 4px 10px rgba(15,23,42,.12)); }
+.cert-medallion span { font-size: 12px; font-weight: 800; line-height: 1.25; color: #0f2942; }
 .toc-box { background: #f8fafc; border: 1px solid #cbd5e1; border-left: 4px solid #0ea5e9; border-radius: 12px; padding: 14px 16px; margin: 16px 0 24px; }
 .toc-title { font-size: 13.5px; font-weight: 800; text-transform: uppercase; letter-spacing: .5px; color: #0f2942; margin: 0 0 10px; }
 .toc-pills { display: flex; flex-wrap: wrap; gap: 8px; }
@@ -233,6 +238,21 @@ footer { max-width: 880px; margin: 0 auto; padding: 20px; color: #64748b; font-s
     <a class="badge" href="https://www.credly.com/users/master-ben-royal" target="_blank" rel="noopener noreferrer" style="background:#6d28d9;color:#fff;text-decoration:none;">Make AI Agent Builder Certified (Advanced) &#8599;</a>
     <span class="badge sky">Google Cloud Cybersecurity (In Progress)</span>
     <span class="badge sky">Gemini for Developers (In Progress)</span>
+  </div>
+
+  <div class="cert-medallions" aria-label="Official Verified Certification Badges">
+    <a class="cert-medallion" href="https://www.credly.com/users/master-ben-royal" target="_blank" rel="noopener noreferrer" title="Verify Make AI Agent Builder Badge on Credly">
+      <img src="badge-make-ai-agent-builder.png" alt="Make Academy AI Agent Builder Official Certification Badge" width="104" height="104">
+      <span>Make Academy<br>AI Agent Builder</span>
+    </a>
+    <a class="cert-medallion" href="https://coursera.org/share/b79ff9f30d8618a9b39d5dcbb1e8b0cc" target="_blank" rel="noopener noreferrer" title="Verify Google AI Professional Certificate">
+      <img src="badge-google-ai-professional.png" alt="Google AI Professional Certificate Official Badge" width="104" height="104">
+      <span>Google AI<br>Professional</span>
+    </a>
+    <a class="cert-medallion" href="https://coursera.org/share/3998c702b7f12ade93e6cba519a22727" target="_blank" rel="noopener noreferrer" title="Verify Google Cloud Digital Leader Certificate">
+      <img src="badge-google-cloud-digital-leader.png" alt="Google Cloud Digital Leader Official Badge" width="104" height="104">
+      <span>Google Cloud<br>Digital Leader</span>
+    </a>
   </div>
 
   <p>Alongside building <strong>UGC Command Center Software</strong>, I take on select freelance and consulting projects helping startups, agencies, and small businesses lock down their Google Cloud environments with read-only security audits and automate repetitive workflows using <strong>Make.com, MCP (Model Context Protocol), webhooks &amp; Gemini AI</strong> (plus Zapier-to-Make.com migrations).</p>

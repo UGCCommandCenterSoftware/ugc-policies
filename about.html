@@ -39,6 +39,11 @@ a { color: #0369a1; }
 .about-badge { display: inline-block; background: #0f172a; color: #f8fafc; font-size: 13px; font-weight: 700; padding: 5px 11px; border-radius: 999px; }
 .about-badge.in-prog { background: #e0f2fe; color: #0369a1; border: 1px solid #7dd3fc; }
 .about-card ul { margin: 12px 0 0; }
+.cert-medallions { display: flex; flex-wrap: wrap; align-items: center; justify-content: flex-start; gap: 16px; margin: 14px 0 18px; padding: 14px 16px; background: #fff; border: 1px solid #e2e8f0; border-radius: 10px; }
+.cert-medallion { display: flex; flex-direction: column; align-items: center; gap: 6px; text-decoration: none; color: #0f2942; width: 124px; text-align: center; transition: transform .15s; }
+.cert-medallion:hover, .cert-medallion:focus { transform: translateY(-2px); text-decoration: none; }
+.cert-medallion img { width: 100px; height: 100px; object-fit: contain; display: block; filter: drop-shadow(0 4px 10px rgba(15,23,42,.12)); }
+.cert-medallion span { font-size: 12px; font-weight: 800; line-height: 1.25; color: #0f2942; }
 .safety-tip { background: #f0f9ff; border: 1px solid #bae6fd; border-left: 4px solid #0ea5e9; border-radius: 8px; padding: 12px 15px; margin: 16px 0 0; font-size: 15.5px; line-height: 1.55; color: #1e293b; }
 .safety-tip small { display: block; margin-top: 4px; color: #64748b; font-size: 13.5px; }
 .shot-trigger { position: relative; display: block; width: 100%; padding: 0; border: 2px solid #cbd5e1; border-radius: 10px; overflow: hidden; background: #fff; cursor: zoom-in; text-align: left; }
@@ -110,6 +115,20 @@ footer { max-width: 860px; margin: 0 auto; padding: 20px; color: #64748b; font-s
     <span class="about-badge" style="background:#6d28d9;color:#fff;">Make AI Agent Builder Certified (Advanced)</span>
     <span class="about-badge in-prog">Google Cloud Cybersecurity (In Progress)</span>
     <span class="about-badge in-prog">Gemini for Developers (In Progress)</span>
+  </div>
+  <div class="cert-medallions" aria-label="Official Verified Certification Badges">
+    <a class="cert-medallion" href="https://www.credly.com/users/master-ben-royal" target="_blank" rel="noopener noreferrer" title="Verify Make AI Agent Builder Badge on Credly">
+      <img src="badge-make-ai-agent-builder.png" alt="Make Academy AI Agent Builder Official Certification Badge" width="100" height="100">
+      <span>Make Academy<br>AI Agent Builder</span>
+    </a>
+    <a class="cert-medallion" href="https://coursera.org/share/b79ff9f30d8618a9b39d5dcbb1e8b0cc" target="_blank" rel="noopener noreferrer" title="Verify Google AI Professional Certificate">
+      <img src="badge-google-ai-professional.png" alt="Google AI Professional Certificate Official Badge" width="100" height="100">
+      <span>Google AI<br>Professional</span>
+    </a>
+    <a class="cert-medallion" href="https://coursera.org/share/3998c702b7f12ade93e6cba519a22727" target="_blank" rel="noopener noreferrer" title="Verify Google Cloud Digital Leader Certificate">
+      <img src="badge-google-cloud-digital-leader.png" alt="Google Cloud Digital Leader Official Badge" width="100" height="100">
+      <span>Google Cloud<br>Digital Leader</span>
+    </a>
   </div>
   <p><strong>Built from real-world execution&mdash;not bloated theory.</strong> <strong>UGC Command Center Software</strong> was architected and engineered by <strong>Ben Royal</strong> to solve real creator bottlenecks with practical, lightweight, local-first software that creators actually own instead of rent.</p>
   <ul>
