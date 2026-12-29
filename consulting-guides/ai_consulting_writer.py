@@ -41,7 +41,7 @@ TOPIC_POOL = [
     ("Public Google Cloud Storage Buckets Explained: Why Read-Only Audits Catch Breaches Early", "GCP Security"),
     ("Open 0.0.0.0/0 Firewalls on GCP: What They Are and Why Bots Scan Them 24/7", "GCP Security"),
     ("Stale Google Cloud Service Account Keys (>90 Days): The Forgotten Backdoor Risk", "GCP Security"),
-    ("Preparing Your Startup for Cyber Insurance With a Fast $500 Read-Only GCP Health Check", "GCP Security"),
+    ("Preparing Your Startup for Cyber Insurance With a Fast $750 Read-Only GCP Cybersecurity Inspector Audit", "GCP Security"),
     ("Why Small Businesses Prefer a Read-Only 'Cybersecurity Inspector' Cloud Audit Over Auto-Fix Tools", "GCP Security"),
     ("How to Automate Client Onboarding From Stripe or Etsy Payment to Welcome Email in Make.com", "AI & Make.com"),
     ("Zero-Downtime Zapier to Make.com Migration Checklist for Small Businesses & Agencies", "Zapier Migration"),
@@ -55,7 +55,7 @@ TOPIC_POOL = [
     ("Automated Daily Business Reports: Let Gemini AI Summarize Your Leads & Sales Every Morning", "AI & Make.com"),
     ("Least-Privilege IAM Roles on Google Cloud: Why Owner & Editor Keys Are Dangerous", "GCP Security"),
     ("How Small Agencies Save 20+ Hours a Week Automating Social Media & Client Reporting", "Social & Webhooks"),
-    ("When to Book a $150 Make.com Repair Call Instead of Rebuilding Your Whole Workflow", "AI & Make.com"),
+    ("When to Book a $250 Make.com Repair Call Instead of Rebuilding Your Whole Workflow", "AI & Make.com"),
     ("Connecting GitHub, Webhooks & Gemini AI to Publish Daily SEO Articles Automatically", "Social & Webhooks"),
     ("Why Ongoing Monthly GCP Drift Monitoring Catches New Security Holes After Deployments", "GCP Security"),
     ("From Chaos to Autopilot: 5 Small-Business Tasks You Should Never Do By Hand Again", "AI & Make.com"),
@@ -196,7 +196,7 @@ footer {{ max-width: 860px; margin: 0 auto; padding: 20px; color: #64748b; font-
 
   <div class="cta-box">
     <h2>Ready to Lock Down Google Cloud or Automate Your Workflows?</h2>
-    <p>100% remote async delivery worldwide &mdash; transparent flat-fee packages with zero hourly surprises: <strong>$500</strong> Read-Only GCP Security Audit ($500/mo optional monitoring), <strong>$150</strong> Make.com Repair Call, <strong>$750</strong> Starter Make.com Build or Zapier-to-Make Migration, and <strong>$1,500</strong> Multi-App Make.com &amp; Gemini AI System.</p>
+    <p>100% remote async delivery worldwide &mdash; transparent flat-fee packages with zero hourly surprises: <strong>$750</strong> Read-Only GCP Cybersecurity Inspector Audit ($500/mo optional monitoring), <strong>$250</strong> Make.com Repair Call, <strong>$950</strong> Starter Make.com Build or Zapier-to-Make Migration, and <strong>$2,250</strong> Multi-App Make.com &amp; Gemini AI System.</p>
     <a class="cta-btn" href="../cloud-security-audits-and-ai-automation#project-intake">&#9889; Submit Your Project Brief to Ben Royal &rarr;</a>
   </div>
   <p style="margin-top:20px;"><a href="index.html">&larr; Browse All Consulting Articles</a> &nbsp;&middot;&nbsp; <a href="../cloud-security-audits-and-ai-automation">Back to BenRoyal Consulting Page &rarr;</a></p>
@@ -389,7 +389,7 @@ Requirements:
 - Return JSON ONLY with two keys: "summary" (1-2 crisp sentences, max 170 chars) and "body_html" (clean semantic HTML using ONLY <h2>, <h3>, <p>, <ul>, <li>, <strong>, <em> — no <h1>, no <html>, no markdown fences).
 - Length: 550-750 words, clear sections with 3-4 <h2> headings.
 - Explain technical concepts (webhooks, Make.com modules/circles, Gemini AI, read-only GCP audits) in plain layman's terms.
-- Mention naturally how BenRoyal helps businesses worldwide with flat-fee packages ($500 Read-Only GCP Security Audit, $500/mo optional monitoring, $150 Make.com Repair Call, $750 Starter Make.com Build or Zapier-to-Make Migration, $1,500 Multi-App Make.com & Gemini AI System).
+- Mention naturally how BenRoyal helps businesses worldwide with flat-fee packages ($750 Read-Only GCP Cybersecurity Inspector Audit, $500/mo optional monitoring, $250 Make.com Repair Call, $950 Starter Make.com Build or Zapier-to-Make Migration, $2,250 Multi-App Make.com & Gemini AI System).
 - Never include gcloud CLI commands or remediation commands for security audits (strictly "Cybersecurity Inspector" read-only diagnostic model).
 """
     model = os.environ.get("GEMINI_MODEL", "gemini-2.5-flash").strip() or "gemini-2.5-flash"
