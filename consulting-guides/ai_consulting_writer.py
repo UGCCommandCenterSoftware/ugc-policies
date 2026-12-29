@@ -196,7 +196,7 @@ footer {{ max-width: 860px; margin: 0 auto; padding: 20px; color: #64748b; font-
 
   <div class="cta-box">
     <h2>Ready to Lock Down Google Cloud or Automate Your Workflows?</h2>
-    <p>100% remote async delivery worldwide &mdash; transparent flat-fee packages with zero hourly surprises: <strong>$750</strong> Read-Only GCP Cybersecurity Inspector Audit ($500/mo optional monitoring), <strong>$250</strong> Make.com Repair Call, <strong>$950</strong> Starter Make.com Build or Zapier-to-Make Migration, and <strong>$2,250</strong> Multi-App Make.com &amp; Gemini AI System.</p>
+    <p>100% remote async delivery worldwide &mdash; transparent flat-fee packages with zero hourly surprises: <strong>$750</strong> Read-Only GCP Cybersecurity Inspector Audit ($500/mo optional monitoring), <strong>$250</strong> Make.com Repair Call (fix 1 broken workflow, up to 2 hrs), <strong>$950</strong> Starter Make.com Build or Zapier-to-Make Migration (<strong>1 automated blueprint/canvas</strong>, up to <strong>10 workflow steps/circles</strong> &amp; up to <strong>4 connected app logos</strong> like Gmail, Sheets, Calendar, or CRM), and <strong>$2,250</strong> Multi-App Make.com &amp; Gemini AI System (up to <strong>3 connected canvases</strong>, up to <strong>25 total workflow steps/circles</strong> &amp; up to <strong>8 connected app logos</strong>).</p>
     <a class="cta-btn" href="../cloud-security-audits-and-ai-automation#project-intake">&#9889; Submit Your Project Brief to Ben Royal &rarr;</a>
   </div>
   <p style="margin-top:20px;"><a href="index.html">&larr; Browse All Consulting Articles</a> &nbsp;&middot;&nbsp; <a href="../cloud-security-audits-and-ai-automation">Back to BenRoyal Consulting Page &rarr;</a></p>
@@ -389,7 +389,7 @@ Requirements:
 - Return JSON ONLY with two keys: "summary" (1-2 crisp sentences, max 170 chars) and "body_html" (clean semantic HTML using ONLY <h2>, <h3>, <p>, <ul>, <li>, <strong>, <em> — no <h1>, no <html>, no markdown fences).
 - Length: 550-750 words, clear sections with 3-4 <h2> headings.
 - Explain technical concepts (webhooks, Make.com modules/circles, Gemini AI, read-only GCP audits) in plain layman's terms.
-- Mention naturally how BenRoyal helps businesses worldwide with flat-fee packages ($750 Read-Only GCP Cybersecurity Inspector Audit, $500/mo optional monitoring, $250 Make.com Repair Call, $950 Starter Make.com Build or Zapier-to-Make Migration, $2,250 Multi-App Make.com & Gemini AI System).
+- Mention naturally how BenRoyal helps businesses worldwide with flat-fee packages: $750 Read-Only GCP Cybersecurity Inspector Audit ($500/mo optional monitoring), $250 Make.com Repair Call (fix 1 broken workflow, up to 2 hours), $950 Starter Make.com Build or Zapier-to-Make Migration (1 automated blueprint/canvas, up to 10 workflow steps/circles & up to 4 connected app logos like Gmail, Google Sheets, Calendar, or CRM), and $2,250 Multi-App Make.com & Gemini AI System (up to 3 connected canvases, up to 25 total workflow steps/circles & up to 8 connected app logos). ALWAYS explain in plain layman's terms that 1 Scenario = 1 canvas, 1 Module = 1 circle/step, and 1 App = 1 company logo whenever mentioning Make.com packages.
 - Never include gcloud CLI commands or remediation commands for security audits (strictly "Cybersecurity Inspector" read-only diagnostic model).
 """
     model = os.environ.get("GEMINI_MODEL", "gemini-2.5-flash").strip() or "gemini-2.5-flash"
