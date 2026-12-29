@@ -190,7 +190,7 @@ footer {{ max-width: 860px; margin: 0 auto; padding: 20px; color: #64748b; font-
   <p class="crumb"><a href="../cloud-security-audits-and-ai-automation">BenRoyal Consulting</a> &rsaquo; <a href="index.html">Articles</a> &rsaquo; {cat}</p>
   <span class="pill">{cat}</span>
   <h1>{title}</h1>
-  <p class="meta">By <strong>Ben Royal</strong> &mdash; Google Cloud Security Audits &amp; AI Automation Consultant &middot; Published {date_str}</p>
+  <p class="meta">By <strong>Ben Royal</strong> &mdash; Make AI Agent Builder (Advanced) &middot; Google AI &amp; Cloud Certified Consultant &middot; Published {date_str}</p>
 
   {body_html}
 
@@ -383,7 +383,7 @@ def call_gemini(api_key: str, topic: str, category: str) -> tuple[str, str]:
     prompt = f"""Write a helpful, authoritative, practical B2B article in layman's terms for small business owners, startups, and agencies.
 Topic: {topic}
 Category: {category}
-Author: Ben Royal (BenRoyal — Google Cloud Security Audits & AI Automation Consultant).
+Author: Ben Royal (BenRoyal — Make Academy AI Agent Builder Advanced Certified [Credly Verified], Google AI Professional Certified, Google Cloud Digital Leader Certified — Google Cloud Security Audits & AI Automation Consultant).
 
 Requirements:
 - Return JSON ONLY with two keys: "summary" (1-2 crisp sentences, max 170 chars) and "body_html" (clean semantic HTML using ONLY <h2>, <h3>, <p>, <ul>, <li>, <strong>, <em> — no <h1>, no <html>, no markdown fences).
