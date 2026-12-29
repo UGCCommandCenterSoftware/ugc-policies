@@ -28,33 +28,35 @@ GUIDES_URL = f"{SITE_ROOT}/consulting-guides"
 CONSULTING_URL = f"{SITE_ROOT}/cloud-security-audits-and-ai-automation"
 
 TOPIC_POOL = [
-    ("Social Networking Automation & Webhooks: How to Publish Across 6 Platforms Automatically", "Social & Webhooks"),
+    ("Hire a Make.com Expert: What to Look For When Automating Your Small Business", "AI & Make.com"),
+    ("Zapier Bill Too High? How to Switch From Zapier to Make.com Without Losing Leads", "Zapier Migration"),
+    ("Make.com Social Media Content Automation With Google Sheets, Webhooks & Gemini AI", "Social & Webhooks"),
+    ("Connect a Custom Webhook to Make.com for Multi-Platform Auto-Posting (IG, YouTube, FB, Threads)", "Social & Webhooks"),
+    ("Google Cloud Security Audit for Small Business: Complete CIS Benchmark Checklist", "GCP Security"),
+    ("Best AI Agents for Small Business Operations, Lead Routing & Gmail Triage in Make.com", "AI & Make.com"),
+    ("Convert Zapier Workflows to Make.com: Step-by-Step Cost Comparison & ROI Guide", "Zapier Migration"),
+    ("Make.com Error Handling Consultant Guide: How to Fix Broken Scenarios & Stop Dropping Leads", "AI & Make.com"),
     ("What Is a Webhook in Layman's Terms? The Secret Behind Instant Business Automation", "Social & Webhooks"),
-    ("Make.com vs. Zapier in 2026: Why Small Businesses Are Migrating to Cut Monthly Bills", "Zapier Migration"),
-    ("How to Connect Google Gemini AI to Make.com for 24/7 Lead Replies & Inbox Triage", "AI & Make.com"),
-    ("Automated Google Calendar Appointment Scheduling With Make.com & Webhooks", "AI & Make.com"),
-    ("5 Hidden Google Cloud Misconfigurations Every Startup Should Check Before Hiring", "GCP Security"),
+    ("How to Build AI Workflows for Lead Qualification, Gmail Replies & Google Calendar Booking", "AI & Make.com"),
     ("Public Google Cloud Storage Buckets Explained: Why Read-Only Audits Catch Breaches Early", "GCP Security"),
     ("Open 0.0.0.0/0 Firewalls on GCP: What They Are and Why Bots Scan Them 24/7", "GCP Security"),
     ("Stale Google Cloud Service Account Keys (>90 Days): The Forgotten Backdoor Risk", "GCP Security"),
+    ("Preparing Your Startup for Cyber Insurance With a Fast $500 Read-Only GCP Health Check", "GCP Security"),
     ("Why Small Businesses Prefer Read-Only 'Home Inspector' Cloud Audits Over Auto-Fix Tools", "GCP Security"),
-    ("How to Automate Client Onboarding From Payment to Welcome Email Using Make.com", "AI & Make.com"),
-    ("Zero-Downtime Zapier to Make.com Migration Checklist for Small Businesses", "Zapier Migration"),
-    ("How AI Agents Inside Make.com Use Tools & MCP to Run Multi-Step Workflows", "AI & Make.com"),
+    ("How to Automate Client Onboarding From Stripe or Etsy Payment to Welcome Email in Make.com", "AI & Make.com"),
+    ("Zero-Downtime Zapier to Make.com Migration Checklist for Small Businesses & Agencies", "Zapier Migration"),
+    ("How AI Agents Inside Make.com Use Tools & MCP to Run Multi-Step Workflows Automatically", "AI & Make.com"),
     ("Automating Daily Content Distribution: Google Drive to Instagram, YouTube, Facebook & Threads", "Social & Webhooks"),
     ("Why Flat-Fee Automation Packages Beat Hourly Agency Retainers for Small Businesses", "AI & Make.com"),
     ("Google Cloud Audit Logs (CIS 2.1): Turning On Your Cloud's Security Cameras", "GCP Security"),
     ("How Automated Order Fulfillment & License Delivery Works With Webhooks, Sheets & Gmail", "Social & Webhooks"),
     ("Replacing Manual Copy-Paste Between Forms, Google Sheets, CRM & Gmail With Make.com", "AI & Make.com"),
     ("How to Protect Client PII When Connecting Business Workflows to AI Models", "GCP Security"),
-    ("Why Routers and Error Handlers in Make.com Prevent Silent Lost Customer Leads", "AI & Make.com"),
     ("Automated Daily Business Reports: Let Gemini AI Summarize Your Leads & Sales Every Morning", "AI & Make.com"),
     ("Least-Privilege IAM Roles on Google Cloud: Why Owner & Editor Keys Are Dangerous", "GCP Security"),
     ("How Small Agencies Save 20+ Hours a Week Automating Social Media & Client Reporting", "Social & Webhooks"),
     ("When to Book a $150 Make.com Repair Call Instead of Rebuilding Your Whole Workflow", "AI & Make.com"),
-    ("Preparing Your Startup for Cyber Insurance With a Fast $500 Read-Only GCP Health Check", "GCP Security"),
     ("Connecting GitHub, Webhooks & Gemini AI to Publish Daily SEO Articles Automatically", "Social & Webhooks"),
-    ("How to Audit Your Zapier Bill and Spot Workflows That Cost 5X Too Much", "Zapier Migration"),
     ("Why Ongoing Monthly GCP Drift Monitoring Catches New Security Holes After Deployments", "GCP Security"),
     ("From Chaos to Autopilot: 5 Small-Business Tasks You Should Never Do By Hand Again", "AI & Make.com"),
     ("How BenRoyal Combines Google Cloud Security Audits & Make.com AI Automation Worldwide", "AI & Make.com"),
@@ -127,6 +129,7 @@ def render_article_html(article: dict) -> str:
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{title} | BenRoyal Cloud Security &amp; AI Automation</title>
 <meta name="description" content="{desc}">
+<meta name="keywords" content="{title}, {cat}, BenRoyal, hire Make.com expert, Make.com automation consultant, Zapier to Make migration, webhook automation, Gemini AI workflow automation, Google Cloud security audit, GCP CIS benchmark assessment">
 <link rel="canonical" href="{canonical}">
 <meta property="og:type" content="article">
 <meta property="og:url" content="{canonical}">
