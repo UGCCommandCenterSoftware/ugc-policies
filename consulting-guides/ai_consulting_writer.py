@@ -42,7 +42,7 @@ TOPIC_POOL = [
     ("Open 0.0.0.0/0 Firewalls on GCP: What They Are and Why Bots Scan Them 24/7", "GCP Security"),
     ("Stale Google Cloud Service Account Keys (>90 Days): The Forgotten Backdoor Risk", "GCP Security"),
     ("Preparing Your Startup for Cyber Insurance With a Fast $500 Read-Only GCP Health Check", "GCP Security"),
-    ("Why Small Businesses Prefer Read-Only 'Home Inspector' Cloud Audits Over Auto-Fix Tools", "GCP Security"),
+    ("Why Small Businesses Prefer a Read-Only 'Cybersecurity Inspector' Cloud Audit Over Auto-Fix Tools", "GCP Security"),
     ("How to Automate Client Onboarding From Stripe or Etsy Payment to Welcome Email in Make.com", "AI & Make.com"),
     ("Zero-Downtime Zapier to Make.com Migration Checklist for Small Businesses & Agencies", "Zapier Migration"),
     ("How AI Agents Inside Make.com Use Tools & MCP to Run Multi-Step Workflows Automatically", "AI & Make.com"),
@@ -388,7 +388,7 @@ Requirements:
 - Length: 550-750 words, clear sections with 3-4 <h2> headings.
 - Explain technical concepts (webhooks, Make.com modules/circles, Gemini AI, read-only GCP audits) in plain layman's terms.
 - Mention naturally how BenRoyal helps businesses worldwide with flat-fee packages ($500 Read-Only GCP Security Audit, $500/mo optional monitoring, $150 Make.com Repair Call, $750 Starter Make.com Build or Zapier-to-Make Migration, $1,500 Multi-App Make.com & Gemini AI System).
-- Never include gcloud CLI commands or remediation commands for security audits (strictly "Home Inspector" read-only diagnostic model).
+- Never include gcloud CLI commands or remediation commands for security audits (strictly "Cybersecurity Inspector" read-only diagnostic model).
 """
     model = os.environ.get("GEMINI_MODEL", "gemini-2.5-flash").strip() or "gemini-2.5-flash"
     url = f"https://generativelanguage.googleapis.com/v1beta/models/{model}:generateContent"
