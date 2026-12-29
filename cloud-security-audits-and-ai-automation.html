@@ -63,6 +63,7 @@
 </script>
 <style>
 :root { color-scheme: light; }
+html { scroll-behavior: smooth; }
 * { box-sizing: border-box; }
 body { margin: 0; font-family: -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; font-size: 17.5px; line-height: 1.65; color: #1e293b; background: #f8fafc; }
 header { background: #0b0f19; color: #fff; }
@@ -78,6 +79,13 @@ h2 { font-size: 22px; margin: 32px 0 12px; color: #0b0f19; border-bottom: 2px so
 .meta { color: #475569; font-size: 16px; margin: 0 0 16px; }
 a { color: #0369a1; }
 .badges { display: flex; flex-wrap: wrap; gap: 8px; margin: 12px 0 22px; }
+.toc-box { background: #f8fafc; border: 1px solid #cbd5e1; border-left: 4px solid #0ea5e9; border-radius: 12px; padding: 14px 16px; margin: 16px 0 24px; }
+.toc-title { font-size: 13.5px; font-weight: 800; text-transform: uppercase; letter-spacing: .5px; color: #0f2942; margin: 0 0 10px; }
+.toc-pills { display: flex; flex-wrap: wrap; gap: 8px; }
+.toc-pill { display: inline-flex; align-items: center; gap: 5px; background: #fff; color: #0f2942; border: 1px solid #cbd5e1; border-radius: 999px; padding: 6px 12px; font-size: 13.5px; font-weight: 700; text-decoration: none; transition: all .15s; }
+.toc-pill:hover, .toc-pill:focus { background: #0f2942; color: #fff; border-color: #0f2942; text-decoration: none; }
+.toc-pill.cta { background: #10b981; color: #052e23; border-color: #10b981; }
+.toc-pill.cta:hover, .toc-pill.cta:focus { background: #059669; color: #fff; border-color: #059669; }
 .badge { display: inline-block; background: #0f172a; color: #f8fafc; font-size: 13px; font-weight: 700; padding: 5px 12px; border-radius: 999px; }
 .badge.sky { background: #e0f2fe; color: #0369a1; border: 1px solid #7dd3fc; }
 .svc-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; margin: 18px 0 26px; }
@@ -211,7 +219,23 @@ footer { max-width: 880px; margin: 0 auto; padding: 20px; color: #64748b; font-s
   <p>Alongside building <strong>UGC Command Center Software</strong>, I take on select freelance and consulting projects helping startups, agencies, and small businesses lock down their Google Cloud environments with read-only security audits and automate repetitive workflows using <strong>Make.com, MCP (Model Context Protocol), webhooks &amp; Gemini AI</strong> (plus Zapier-to-Make.com migrations).</p>
   <p><a href="about.html"><strong>View my verified Google Certificates &amp; shipped systems &rarr;</strong></a></p>
 
-  <h2>Consulting Packages &amp; Custom Builds</h2>
+  <nav class="toc-box" aria-label="Quick Jump Table of Contents">
+    <div class="toc-title">&#9889; Quick Jump &mdash; Skip Straight to What You Need</div>
+    <div class="toc-pills">
+      <a class="toc-pill" href="#packages">&#128176; Packages &amp; Flat Pricing</a>
+      <a class="toc-pill" href="#gcp-slider">&#128737;&#65039; GCP Cybersecurity Inspector</a>
+      <a class="toc-pill" href="#auto-slider">&#9889; Make.com &amp; GitHub Proof</a>
+      <a class="toc-pill" href="#helper-showcase">&#128203; 1-Click Proposal Helper</a>
+      <a class="toc-pill" href="#portfolio-slider">&#128196; Resume &amp; Agreement PDFs</a>
+      <a class="toc-pill" href="#bcp-slider">&#127970; Business Control Panel</a>
+      <a class="toc-pill" href="#ugc-slider">&#127916; UGC Command Center</a>
+      <a class="toc-pill" href="#faqs">&#10067; FAQs (Layman&rsquo;s Terms)</a>
+      <a class="toc-pill" href="consulting-guides/index.html">&#128218; Consulting Articles</a>
+      <a class="toc-pill cta" href="#project-intake">&#9993;&#65039; Request Proposal</a>
+    </div>
+  </nav>
+
+  <h2 id="packages">Consulting Packages &amp; Custom Builds</h2>
   <div class="svc-grid">
     <div class="svc-card green">
       <div>
@@ -356,7 +380,7 @@ footer { max-width: 880px; margin: 0 auto; padding: 20px; color: #64748b; font-s
     <br><span style="font-size:13.5px;color:#475569;display:inline-block;margin-top:6px;">All GCP Security Audits are point-in-time diagnostic assessments delivered &ldquo;as-is&rdquo; under strict confidentiality with zero auto-remediation.</span>
   </div>
 
-  <h2>Frequently Asked Questions</h2>
+  <h2 id="faqs">Frequently Asked Questions</h2>
   <h3 style="margin:14px 0 10px;font-size:18px;color:#0f766e;">Ben Royal &mdash; Read-Only GCP Health Check FAQs</h3>
   <div class="faq-wrap">
     <details class="faq-item" id="faq-what-we-scan">
