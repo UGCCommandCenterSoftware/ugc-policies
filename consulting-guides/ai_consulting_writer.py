@@ -127,7 +127,7 @@ def render_article_html(article: dict) -> str:
   gtag('config', 'G-0245T4QS6Z');
 </script>
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>{title} | BenRoyal Cloud Security &amp; AI Automation</title>
+<title>{title} | BenRoyal Google Cloud Security Audits &amp; AI Automation</title>
 <meta name="description" content="{desc}">
 <meta name="keywords" content="{title}, {cat}, BenRoyal, hire Make.com expert, Make.com automation consultant, Zapier to Make migration, webhook automation, Gemini AI workflow automation, Google Cloud security audit, GCP CIS benchmark assessment">
 <link rel="canonical" href="{canonical}">
@@ -243,7 +243,7 @@ def rebuild_index_sitemap_rss(articles: list[dict]) -> None:
   gtag('config', 'G-0245T4QS6Z');
 </script>
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Google Cloud Security &amp; AI Automation Articles | BenRoyal</title>
+<title>Google Cloud Security Audits &amp; AI Automation Articles | BenRoyal</title>
 <meta name="description" content="Practical, layman's-terms articles on Google Cloud Security Audits, Make.com &amp; Gemini AI workflow automation, social media automation, webhooks, and Zapier-to-Make.com migrations by Ben Royal.">
 <link rel="canonical" href="{GUIDES_URL}/index.html">
 <meta property="og:image" content="{SITE_ROOT}/ben-royal-cloud-audits-logo.jpg">
@@ -289,7 +289,7 @@ footer {{ max-width: 880px; margin: 0 auto; padding: 20px; color: #64748b; font-
   </div>
 </header>
 <main>
-  <h1>Google Cloud Security &amp; AI Automation Articles</h1>
+  <h1>Google Cloud Security Audits &amp; AI Automation Articles</h1>
   <p style="color:#475569;margin:0 0 10px;">Plain-language guides on social networking automation, webhooks, Make.com &amp; Gemini AI workflows, Zapier-to-Make migrations, and read-only Google Cloud security audits.</p>
   <input type="search" id="guideSearch" class="search-bar" placeholder="Search articles (e.g., webhooks, social media, Zapier, Make.com, Google Cloud, audit)..." aria-label="Search consulting articles">
   <div class="cat-row" id="catRow">
@@ -369,7 +369,7 @@ footer {{ max-width: 880px; margin: 0 auto; padding: 20px; color: #64748b; font-
         '<?xml version="1.0" encoding="UTF-8"?>\n'
         '<rss version="2.0">\n'
         "  <channel>\n"
-        "    <title>BenRoyal — Google Cloud Security &amp; AI Automation Articles</title>\n"
+        "    <title>BenRoyal — Google Cloud Security Audits &amp; AI Automation Articles</title>\n"
         f"    <link>{CONSULTING_URL}</link>\n"
         "    <description>Practical B2B guides on Google Cloud Security Audits, Make.com, Gemini AI, Webhooks, Social Automation &amp; Zapier-to-Make Migrations.</description>\n"
         + "\n".join(items)
