@@ -3,3 +3,4 @@ Allow: /
 
 Sitemap: https://ugccommandcentersoftware.com/sitemap.xml
 Sitemap: https://ugccommandcentersoftware.com/UGC_Site_Builder/guides/sitemap.xml
+Sitemap: https://ugccommandcentersoftware.com/consulting-guides/sitemap.xml

@@ -1,0 +1,41 @@
+name: Auto-Publish Daily B2B Consulting Article
+
+on:
+  schedule:
+    # Runs once per day at 14:17 UTC (9:17 AM EST — offset from UGC guides workflow)
+    - cron: "17 14 * * *"
+  workflow_dispatch:
+
+permissions: {}
+
+jobs:
+  generate-consulting-article:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+
+      - name: Set up Python
+        uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065 # v5
+        with:
+          python-version: "3.12"
+
+      - name: Generate unique B2B consulting article and rebuild index/sitemap/RSS
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          ARTICLES_PER_RUN: "1"
+        run: python consulting-guides/ai_consulting_writer.py
+
+      - name: Commit and push new consulting article
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add consulting-guides/
+          if git diff --cached --quiet; then
+            echo "No new changes to commit."
+          else
+            git commit -m "Auto-publish new BenRoyal Cloud Security & AI Automation article"
+            git push
+          fi

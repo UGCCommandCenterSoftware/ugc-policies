@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0">
+  <channel>
+    <title>BenRoyal — Google Cloud Security &amp; AI Automation Articles</title>
+    <link>https://ugccommandcentersoftware.com/cloud-security-audits-and-ai-automation</link>
+    <description>Practical B2B guides on Google Cloud Security Audits, Make.com, Gemini AI, Webhooks, Social Automation &amp; Zapier-to-Make Migrations.</description>
+    <item>
+      <title>Zapier to Make.com Migration: How Small Businesses Cut Monthly Automation Bills With Zero Downtime</title>
+      <link>https://ugccommandcentersoftware.com/consulting-guides/zapier-to-make-migration-cut-automation-costs.html</link>
+      <guid>https://ugccommandcentersoftware.com/consulting-guides/zapier-to-make-migration-cut-automation-costs.html</guid>
+      <description>Paying $100 to $300+/month on Zapier? See how a zero-downtime Zapier-to-Make.com migration drops your recurring automation costs to $0–$10/month.</description>
+      <category>Zapier Migration</category>
+    </item>
+    <item>
+      <title>How Social Networking Automation &amp; Webhooks Save Small Businesses 15+ Hours a Week</title>
+      <link>https://ugccommandcentersoftware.com/consulting-guides/social-media-automation-webhooks-make-gemini-ai.html</link>
+      <guid>https://ugccommandcentersoftware.com/consulting-guides/social-media-automation-webhooks-make-gemini-ai.html</guid>
+      <description>Learn in layman&#x27;s terms how webhooks, Make.com, and Google Gemini AI automatically publish your videos and posts across social networks while you focus on customers.</description>
+      <category>Social &amp; Webhooks</category>
+    </item>
+    <item>
+      <title>Why Small Businesses Choose a $500 Read-Only Google Cloud Security Audit Over $60,000/yr Enterprise Tools</title>
+      <link>https://ugccommandcentersoftware.com/consulting-guides/read-only-google-cloud-security-audit-small-business.html</link>
+      <guid>https://ugccommandcentersoftware.com/consulting-guides/read-only-google-cloud-security-audit-small-business.html</guid>
+      <description>Enterprise cloud security tools cost $15,000 to $60,000+/year. Learn how a safe, strictly read-only $500 GCP Health Check protects startups and SMBs in 72 hours.</description>
+      <category>GCP Security</category>
+    </item>
+    <item>
+      <title>How BenRoyal Helps Small Businesses Worldwide Lock Down Google Cloud &amp; Automate Daily Operations</title>
+      <link>https://ugccommandcentersoftware.com/consulting-guides/how-benroyal-helps-secure-gcp-and-automate-workflows.html</link>
+      <guid>https://ugccommandcentersoftware.com/consulting-guides/how-benroyal-helps-secure-gcp-and-automate-workflows.html</guid>
+      <description>Meet BenRoyal — Google AI &amp; Google Cloud certified consultant delivering fixed-fee read-only GCP security audits and Make.com + Gemini AI workflow automations worldwide.</description>
+      <category>AI &amp; Make.com</category>
+    </item>
+    <item>
+      <title>How Automating Your Business With Make.com, Gemini AI &amp; Google Calendar Eliminates Busywork</title>
+      <link>https://ugccommandcentersoftware.com/consulting-guides/automating-your-business-with-make-and-gemini-ai.html</link>
+      <guid>https://ugccommandcentersoftware.com/consulting-guides/automating-your-business-with-make-and-gemini-ai.html</guid>
+      <description>See the 5 repetitive daily tasks small businesses automate first with Make.com, Google Gemini AI, Gmail, Google Sheets, and Google Calendar.</description>
+      <category>AI &amp; Make.com</category>
+    </item>
+  </channel>
+</rss>
