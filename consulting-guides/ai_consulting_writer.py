@@ -224,8 +224,8 @@ def rebuild_index_sitemap_rss(articles: list[dict]) -> None:
         search_blob = html.escape(f"{a['title']} {a['summary']} {a['category']}".lower())
         cards_html.append(
             f'    <a class="art-card" href="{slug}.html" data-cat="{c}" data-search="{search_blob}">\n'
-            f'      <div class="art-meta"><span class="art-pill">{c}</span><span>By <strong>Ben Royal</strong> &middot; {d}</span></div>\n'
-            f'      <strong>{t}</strong>\n'
+            f'      <div class="art-meta"><span class="art-pill">{c}</span><span class="art-byline">By <b>Ben Royal</b> &middot; {d}</span></div>\n'
+            f'      <strong class="art-title">{t}</strong>\n'
             f'      <p>{s}</p>\n'
             f'    </a>'
         )
@@ -268,9 +268,11 @@ h1 {{ font-size: 30px; margin: 4px 0 8px; color: #0b0f19; }}
 .art-grid {{ display: grid; gap: 14px; }}
 .art-card {{ display: block; border: 1px solid #cbd5e1; border-left: 4px solid #0ea5e9; border-radius: 10px; padding: 15px 18px; text-decoration: none; color: #1e293b; background: #f8fafc; }}
 .art-card:hover {{ border-color: #0369a1; background: #f0f9ff; }}
-.art-card strong {{ display: block; font-size: 18.5px; color: #0b0f19; margin: 4px 0 6px; }}
+.art-card .art-title {{ display: block; font-size: 18.5px; color: #0b0f19; margin: 6px 0 6px; line-height: 1.35; }}
 .art-card p {{ margin: 0; font-size: 14.5px; color: #475569; }}
-.art-meta {{ display: flex; justify-content: space-between; align-items: center; font-size: 12.5px; color: #64748b; gap: 8px; }}
+.art-meta {{ display: flex; justify-content: flex-start; align-items: center; flex-wrap: wrap; font-size: 13px; color: #64748b; gap: 8px; }}
+.art-byline {{ display: inline; font-size: 13px; color: #475569; }}
+.art-byline b {{ font-weight: 700; color: #0f172a; }}
 .art-pill {{ background: #e0f2fe; color: #0369a1; font-weight: 800; padding: 2px 9px; border-radius: 999px; }}
 footer {{ max-width: 880px; margin: 0 auto; padding: 20px; color: #64748b; font-size: 14.5px; text-align: center; }}
 </style>
