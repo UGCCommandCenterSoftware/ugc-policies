@@ -59,7 +59,7 @@
     "Custom Gemini API & AI Agent Automation",
     "Optional Google Cloud Run Always Free Tier Upgrades"
   ],
-  "priceRange": "$500 - $3500"
+  "priceRange": "$500 - $2500"
 }
 </script>
 <style>
@@ -222,7 +222,7 @@ footer { max-width: 880px; margin: 0 auto; padding: 20px; color: #64748b; font-s
           <li>Least-privilege metadata access only (<code>roles/iam.securityReviewer</code> + <code>roles/cloudasset.viewer</code>, plus optional <code>roles/securitycenter.viewer</code>)</li>
           <li><strong>CIS benchmark audit (GCP)</strong> HTML &amp; PDF Diagnostic Report written in layman&rsquo;s terms with prioritized fixes your engineer can verify and apply</li>
           <li><strong>$500 Flat One-Time Audit:</strong> Includes initial scan + <strong>1 Free Verification Re-Scan (within 30 days)</strong> after your engineer applies fixes, plus 7-day Q&amp;A</li>
-          <li><strong>Optional Monthly Drift Monitoring ($500/month, cancel anytime):</strong> Automated read-only posture scan + &ldquo;New Findings Since Last Scan&rdquo; diff report + <strong>automatic email alerts to up to 3 designated recipients</strong> (e.g., owner, engineer &amp; IT) whenever a new open hole or misconfiguration appears (read-only audit alerts only)</li>
+          <li><strong>Optional Monthly Drift Monitoring ($500/month, cancel anytime):</strong> Automated read-only posture scan + &ldquo;New Findings Since Last Scan&rdquo; difference report + <strong>automatic email alerts to up to 3 designated recipients</strong> (e.g., owner, engineer &amp; IT) whenever a new open hole or misconfiguration appears (read-only audit alerts only)</li>
         </ul>
       </div>
       <a href="#project-intake" style="font-weight:800;color:#0f766e;text-decoration:none;">Request a GCP Security Audit &darr;</a>
@@ -231,7 +231,7 @@ footer { max-width: 880px; margin: 0 auto; padding: 20px; color: #64748b; font-s
     <div class="svc-card">
       <div>
         <h3>Make.com AI Workflow Automation &amp; Zapier-to-Make Migrations</h3>
-        <div class="price">$500 &ndash; $3,500 Fixed &middot; $150 Flat Repair Service Call</div>
+        <div class="price">$500 &ndash; $2,500 Fixed &middot; $150 Flat Repair Service Call</div>
         <p style="font-size:15px;margin:0 0 8px;">Specializing in custom <strong>Make.com, MCP, webhook &amp; Gemini AI automations</strong>&mdash;plus <strong>Zapier-to-Make.com migrations</strong> to cut high per-task Zapier bills, quoted fixed upfront by scope.</p>
         <ul>
           <li><strong>Custom Make.com Builds, Fixes &amp; Zapier-to-Make Migrations:</strong> Webhooks, routers, error handlers, lead routing, order fulfillment, Google Sheets, Gmail, Slack, and CRM syncing</li>
@@ -363,7 +363,7 @@ footer { max-width: 880px; margin: 0 auto; padding: 20px; color: #64748b; font-s
     <details class="faq-item" id="faq-what-we-scan">
       <summary>What exactly does the Read-Only GCP Health Check scan (IAM, Cloud Storage, Firewalls, Stale Keys &amp; Audit Logs)?</summary>
       <div class="faq-body">
-        The scanner runs 7 CIS-mapped, strictly read-only metadata checks across 5 critical Google Cloud areas&mdash;plus automated PII sanitization and before-and-after drift diffing:
+        The scanner runs 7 CIS-mapped, strictly read-only metadata checks across 5 critical Google Cloud areas&mdash;plus automated PII sanitization and before-and-after change tracking:
         <ul style="margin:8px 0 10px 18px;padding:0;">
           <li style="margin-bottom:8px;"><strong>Cloud Storage (CIS GCP 5.1 &amp; 5.2):</strong> Flags any Cloud Storage bucket exposed to the public internet (<code>allUsers</code> / <code>allAuthenticatedUsers</code> &mdash; <strong>CRITICAL</strong>) or missing Uniform Bucket-Level Access (<strong>MEDIUM</strong>).<br><span style="color:#475569;"><em>In layman&rsquo;s terms:</em> Makes sure your company&rsquo;s private files, customer uploads, invoices, and backups aren&rsquo;t accidentally left unlocked on the public internet where anyone can download them.</span></li>
           <li style="margin-bottom:8px;"><strong>Firewalls (CIS GCP 3.6 &amp; 3.7):</strong> Flags any VPC firewall rule leaving SSH (Port 22 &mdash; <strong>HIGH</strong>) or Windows RDP (Port 3389 &mdash; <strong>CRITICAL</strong>) open to <code>0.0.0.0/0</code> instead of restricted IAP/VPN access.<br><span style="color:#475569;"><em>In layman&rsquo;s terms:</em> Checks that your server&rsquo;s front doors aren&rsquo;t left wide open to the entire planet&mdash;blocking automated bots that scan the internet 24/7 looking for unlocked admin ports.</span></li>
@@ -371,7 +371,7 @@ footer { max-width: 880px; margin: 0 auto; padding: 20px; color: #64748b; font-s
           <li style="margin-bottom:8px;"><strong>Stale Service Account Keys (CIS GCP 1.4):</strong> Flags user-managed Service Account JSON keys older than 90 days (<strong>HIGH</strong>).<br><span style="color:#475569;"><em>In layman&rsquo;s terms:</em> Finds old, forgotten login key files that may still be sitting on former contractors&rsquo; laptops or old folders so your team can delete or rotate them before they become a silent backdoor.</span></li>
           <li style="margin-bottom:8px;"><strong>Cloud Audit Logs (CIS GCP 2.1):</strong> Checks whether Data Access Audit Logging (<code>ADMIN_READ</code>, <code>DATA_READ</code>, <code>DATA_WRITE</code>) is enabled (<strong>MEDIUM</strong>).<br><span style="color:#475569;"><em>In layman&rsquo;s terms:</em> Confirms your cloud&rsquo;s &ldquo;security cameras&rdquo; are actually turned on and recording who accessed or copied sensitive data, so you&rsquo;re never flying blind.</span></li>
         </ul>
-        Every scan is <strong>100% read-only</strong> (never opens customer files or alters settings), runs through an <strong>automated PII/token sanitizer</strong>, and includes a <strong>before-and-after state diff engine</strong> to verify resolved items on your 30-day re-scan or monthly monitoring.
+        Every scan is <strong>100% read-only</strong> (never opens customer files or alters settings), runs through an <strong>automated PII/token sanitizer</strong>, and includes a <strong>before-and-after comparison engine</strong> to verify resolved items on your 30-day re-scan or monthly monitoring.
       </div>
     </details>
     <details class="faq-item">
@@ -388,7 +388,7 @@ footer { max-width: 880px; margin: 0 auto; padding: 20px; color: #64748b; font-s
     </details>
     <details class="faq-item">
       <summary>How does the complimentary 30-day verification re-scan work?</summary>
-      <div class="faq-body">Once you receive your initial $500 audit report, your engineer has 30 days to apply the recommended fixes. Whenever your team is ready, simply reply to confirm the changes are complete. I re-run the read-only scan, compare the before-and-after JSON diff, and send you a clean Verification Report confirming which issues are resolved. Once verified, you can revoke the temporary read-only IAM access immediately (unless you choose monthly monitoring).</div>
+      <div class="faq-body">Once you receive your initial $500 audit report, your engineer has 30 days to apply the recommended fixes. Whenever your team is ready, simply reply to confirm the changes are complete. I re-run the read-only scan, compare the before-and-after results, and send you a clean Verification Report confirming which issues are resolved. Once verified, you can revoke the temporary read-only IAM access immediately (unless you choose monthly monitoring).</div>
     </details>
     <details class="faq-item">
       <summary>How is the $500/month monitoring different from the $500 one-time audit?</summary>
@@ -420,7 +420,7 @@ footer { max-width: 880px; margin: 0 auto; padding: 20px; color: #64748b; font-s
     </details>
     <details class="faq-item">
       <summary>How do quotes, pricing, and delivery work for an automation project?</summary>
-      <div class="faq-body">Submit your workflow goals in the form below (100% written async&mdash;no calls required). I review your stack and email back a clear fixed-fee written quote (<strong>$500&ndash;$3,500</strong> based on scope, with a <strong>60-day workmanship guarantee</strong>, all sales final; post-60-day service calls are a flat <strong>$150 per fix</strong>) and exact delivery schedule before any work starts.</div>
+      <div class="faq-body">Submit your workflow goals in the form below (100% written async&mdash;no calls required). I review your stack and email back a clear fixed-fee written quote (<strong>$500&ndash;$2,500</strong> based on scope, with a <strong>60-day workmanship guarantee</strong>, all sales final; post-60-day service calls are a flat <strong>$150 per fix</strong> for Make.com or <strong>$75 flat</strong> on the $2,500 Google Cloud VIP bundle) and exact delivery schedule before any work starts.</div>
     </details>
   </div>
 
@@ -432,13 +432,13 @@ footer { max-width: 880px; margin: 0 auto; padding: 20px; color: #64748b; font-s
         <div class="slide">
           <div class="slide-title">1. Read-Only GCP Security Posture Scanner Dashboard</div>
           <img src="portfolio-gcp-scanner-ui.jpg" alt="Ben Royal Read-Only GCP Security Posture Scanner dashboard inspecting IAM, Cloud Storage, Firewalls, Service Account Keys, and Audit Logs with zero write access" loading="lazy">
-          <p style="text-align:center;font-size:14px;color:#475569;margin:9px 0 0;">&ldquo;Home Inspector&rdquo; GCP security engine&mdash;runs least-privilege read-only metadata scans (CIS GCP mapped) with automated PII sanitization and before-and-after state diffing.</p>
+          <p style="text-align:center;font-size:14px;color:#475569;margin:9px 0 0;">&ldquo;Home Inspector&rdquo; GCP security engine&mdash;runs least-privilege read-only metadata scans (CIS GCP mapped) with automated PII sanitization and before-and-after change comparison.</p>
         </div>
 
         <div class="slide">
           <div class="slide-title">2. Branded Client Diagnostic Report (Executive Score &amp; Prioritized Fix Checklist)</div>
           <img src="portfolio-gcp-diagnostic-report.jpg" alt="Sample Read-Only GCP Security Diagnostic Report showing 16/100 Security Posture Score, 2 Critical, 4 High, 2 Medium CIS-mapped findings and fix steps in layman's terms" loading="lazy">
-          <p style="text-align:center;font-size:14px;color:#475569;margin:9px 0 0;">Delivered electronically as both HTML &amp; PDF within 2&ndash;3 business days&mdash;complete with Posture Score, New vs. Prior diff counts, and What&rsquo;s Wrong / Why It Matters / General Fix Direction (CIS GCP referenced) for your developer.</p>
+          <p style="text-align:center;font-size:14px;color:#475569;margin:9px 0 0;">Delivered electronically as both HTML &amp; PDF within 2&ndash;3 business days&mdash;complete with Posture Score, New vs. Prior change counts, and What&rsquo;s Wrong / Why It Matters / General Fix Direction (CIS GCP referenced) for your developer.</p>
           <div class="dl-row">
             <a class="btn-dl green" href="Sample_Client_Diagnostic_Report.pdf" target="_blank" rel="noopener">&#128196; Open / Download Sample Diagnostic Report (PDF)</a>
           </div>
@@ -584,7 +584,7 @@ footer { max-width: 880px; margin: 0 auto; padding: 20px; color: #64748b; font-s
           <div class="doc-preview">
             <h3>BEN ROYAL</h3>
             <div class="subline">Google Cloud Security Audits &amp; AI Automation Specialist &nbsp;|&nbsp; Python &amp; GCP</div>
-            <p style="margin:0 0 8px;"><strong>Availability:</strong> 1099 Independent Contracting (W-9 Ready), Fixed-Fee Projects ($500&ndash;$3,500), or Remote W-2<br><strong>Credentials:</strong> Google AI Professional (<code>4S8SOJCQVPBB</code>) &middot; Google Cloud Digital Leader (<code>LLOXHESG0GJ9</code>) &middot; Google Cloud Cybersecurity &amp; Gemini for Developers <em>(In Progress, NYSDOL / Coursera)</em></p>
+            <p style="margin:0 0 8px;"><strong>Availability:</strong> 1099 Independent Contracting (W-9 Ready), Fixed-Fee Projects ($500&ndash;$2,500), or Remote W-2<br><strong>Credentials:</strong> Google AI Professional (<code>4S8SOJCQVPBB</code>) &middot; Google Cloud Digital Leader (<code>LLOXHESG0GJ9</code>) &middot; Google Cloud Cybersecurity &amp; Gemini for Developers <em>(In Progress, NYSDOL / Coursera)</em></p>
             <ul>
               <li><strong>Read-Only GCP Cloud Security Posture Scanner (2026):</strong> Python, Cloud Asset Inventory, optional SCC, least-privilege Terraform IAM, CIS controls, PII sanitizer, state diffing &amp; HTML/PDF diagnostic reports.</li>
               <li><strong>UGC Command Center Software &amp; GitHub Automated Daily Article Poster (2026):</strong> Bilingual EN/ES Windows desktop app, paired with a GitHub Actions + Gemini API automated article poster that publishes new SEO articles to the website daily, a separate Make.com &amp; Buffer 45-clip multi-channel perpetual social media video rotator (set-it-and-forget-it automation continuously feeding videos) &amp; GA4 tracking.</li>
@@ -808,7 +808,7 @@ footer { max-width: 880px; margin: 0 auto; padding: 20px; color: #64748b; font-s
             <option value="$500/mo Ongoing Monthly GCP Drift Monitoring">$500/mo Ongoing Monthly GCP Drift Monitoring</option>
             <option value="$500-$1,500 Starter Make.com / AI Automation Build or Zapier-to-Make Migration">$500&ndash;$1,500 Starter Make.com Build or Zapier-to-Make Migration</option>
             <option value="$2,500 Google Cloud Migration VIP Bundle (+ $50/mo GCP Scan & $75 VIP Fixes)">$2,500 Google Cloud Migration VIP Bundle (+ $50/mo GCP Scan &amp; $75 VIP Fixes)</option>
-            <option value="$1,500-$3,500 Full Multi-App Make.com / Gemini AI System">$1,500&ndash;$3,500 Full Multi-App Make.com / Gemini AI System</option>
+            <option value="$1,200-$2,000 Full Multi-App Make.com / Gemini AI System">$1,200&ndash;$2,000 Full Multi-App Make.com / Gemini AI System</option>
             <option value="$150 Flat Repair Service Call (Make.com Automation Fix)">$150 Flat Repair Service Call (Make.com Fix)</option>
           </select>
         </div>
