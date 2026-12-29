@@ -56,7 +56,11 @@ footer { max-width: 860px; margin: 0 auto; padding: 20px; color: #64748b; font-s
 @media (max-width: 600px) { body { font-size: 17px; } h1 { font-size: 27px; } .bar nav { margin-left: 0; } .bar a.brand img { height: auto; max-height: 115px; } }
 .overview-slider-section { margin: 28px 0 26px; padding: 22px 18px 20px; background: #0b0f19; border-radius: 12px; color: #f8fafc; text-align: center; }
 .overview-slider-section h2 { color: #fff; border: none; margin: 0 0 6px; padding: 0; font-size: 23px; }
-.overview-slider-sub { color: #cbd5e1; font-size: 15.5px; margin: 0 0 16px; }
+.overview-slider-sub { color: #cbd5e1; font-size: 15.5px; margin: 0 0 14px; }
+.feature-pills { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; margin: 0 0 18px; }
+.feature-pill { display: inline-flex; align-items: center; gap: 5px; background: #131c2e; border: 1px solid #38bdf8; color: #f8fafc; font-size: 13.5px; font-weight: 700; padding: 6px 12px; border-radius: 999px; line-height: 1.25; }
+.feature-pill.gold { background: #1c1917; border-color: #f59e0b; color: #fde68a; }
+.feature-pill.green { background: #052e23; border-color: #10b981; color: #6ee7b7; }
 .slider-shell { position: relative; max-width: 480px; margin: 0 auto; }
 .slider-viewport { overflow: hidden; border-radius: 12px; border: 2px solid #1e293b; box-shadow: 0 14px 36px rgba(0,0,0,0.45); background: #f6f4ee; touch-action: pan-y; }
 .slider-track { display: flex; transition: transform 0.32s cubic-bezier(0.22, 1, 0.36, 1); will-change: transform; }
@@ -115,6 +119,16 @@ footer { max-width: 860px; margin: 0 auto; padding: 20px; color: #64748b; font-s
 <section class="overview-slider-section" aria-labelledby="quick-overview">
   <h2 id="quick-overview">Quick Visual Overview (5 Slides)</h2>
   <p class="overview-slider-sub">Short on time? Click through how <strong>UGC Command Center Software</strong> works from deal alert to paid invoice in under 30 seconds.</p>
+  <div class="feature-pills" aria-label="Top UGC Command Center Software features">
+    <span class="feature-pill gold">&#9889; 15X Faster 1-Click Pitching</span>
+    <span class="feature-pill">&#127919; 34 Pre-Loaded UGC Platforms + Pay Ranges</span>
+    <span class="feature-pill">&#127916; Local $0/mo Video Drop Folder</span>
+    <span class="feature-pill">&#128202; 1-Click CSV Export (Excel / Sheets / QuickBooks)</span>
+    <span class="feature-pill">&#128276; 24/7 Gmail, Telegram &amp; Windows Alerts</span>
+    <span class="feature-pill">&#128220; Offline Contracts, Red-Flag Scanner &amp; Invoices</span>
+    <span class="feature-pill">&#128197; 1-Click Google Calendar Sync</span>
+    <span class="feature-pill green">&#127760; Bilingual EN/ES &middot; $0/mo Forever</span>
+  </div>
   <div class="slider-shell" id="overview-slider" tabindex="0" aria-roledescription="carousel" aria-label="UGC Command Center Software 5-slide quick overview">
     <div class="slider-viewport" id="slider-viewport">
       <div class="slider-track" id="slider-track">
