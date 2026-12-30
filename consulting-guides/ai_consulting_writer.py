@@ -29,12 +29,12 @@ CONSULTING_URL = f"{SITE_ROOT}/cloud-security-audits-and-ai-automation"
 
 TOPIC_POOL = [
     ("Hire a Make.com Expert: What to Look For When Automating Your Small Business", "AI & Make.com"),
-    ("Zapier Bill Too High? How to Switch From Zapier to Make.com Without Losing Leads", "Zapier Migration"),
+    ("Perpetual Autopilot Content & Social Engine: Replace $3,000/mo Agencies With Owned Make.com + GitHub Automation", "Social & Webhooks"),
     ("Make.com Social Media Content Automation With Google Sheets, Webhooks & Gemini AI", "Social & Webhooks"),
     ("Connect a Custom Webhook to Make.com for Multi-Platform Auto-Posting (IG, YouTube, FB, Threads)", "Social & Webhooks"),
     ("Google Cloud Security Audit for Small Business: Complete CIS Benchmark Checklist", "GCP Security"),
     ("Best AI Agents for Small Business Operations, Lead Routing & Gmail Triage in Make.com", "AI & Make.com"),
-    ("Convert Zapier Workflows to Make.com: Step-by-Step Cost Comparison & ROI Guide", "Zapier Migration"),
+    ("Make.com Scenario Design Blueprint: How 10 Modules Replace Hours of Manual Admin Every Week", "AI & Make.com"),
     ("Make.com Error Handling Consultant Guide: How to Fix Broken Scenarios & Stop Dropping Leads", "AI & Make.com"),
     ("What Is a Webhook in Layman's Terms? The Secret Behind Instant Business Automation", "Social & Webhooks"),
     ("How to Build AI Workflows for Lead Qualification, Gmail Replies & Google Calendar Booking", "AI & Make.com"),
@@ -44,7 +44,7 @@ TOPIC_POOL = [
     ("Preparing Your Startup for Cyber Insurance With a Fast $750 Read-Only GCP Cybersecurity Inspector Audit", "GCP Security"),
     ("Why Small Businesses Prefer a Read-Only 'Cybersecurity Inspector' Cloud Audit Over Auto-Fix Tools", "GCP Security"),
     ("How to Automate Client Onboarding From Stripe or Etsy Payment to Welcome Email in Make.com", "AI & Make.com"),
-    ("Zero-Downtime Zapier to Make.com Migration Checklist for Small Businesses & Agencies", "Zapier Migration"),
+    ("Zero-Downtime Make.com Error Handlers: How to Stop Broken Webhooks From Dropping Leads", "AI & Make.com"),
     ("How AI Agents Inside Make.com Use Tools & MCP to Run Multi-Step Workflows Automatically", "AI & Make.com"),
     ("Automating Daily Content Distribution: Google Drive to Instagram, YouTube, Facebook & Threads", "Social & Webhooks"),
     ("Why Flat-Fee Automation Packages Beat Hourly Agency Retainers for Small Businesses", "AI & Make.com"),
@@ -129,7 +129,7 @@ def render_article_html(article: dict) -> str:
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{title} | BenRoyal Google Cloud Security Audits &amp; AI Automation</title>
 <meta name="description" content="{desc}">
-<meta name="keywords" content="{title}, {cat}, BenRoyal, hire Make.com expert, Make.com automation consultant, Zapier to Make migration, webhook automation, Gemini AI workflow automation, Google Cloud security audit, GCP CIS benchmark assessment">
+<meta name="keywords" content="{title}, {cat}, BenRoyal, hire Make.com expert, Make.com automation consultant, perpetual autopilot content engine, webhook automation, Gemini AI workflow automation, Google Cloud security audit, GCP CIS benchmark assessment">
 <link rel="canonical" href="{canonical}">
 <meta property="og:type" content="article">
 <meta property="og:url" content="{canonical}">
@@ -196,14 +196,14 @@ footer {{ max-width: 860px; margin: 0 auto; padding: 20px; color: #64748b; font-
 
   <div class="cta-box">
     <h2>Ready to Lock Down Google Cloud or Automate Your Workflows?</h2>
-    <p>100% remote async delivery worldwide &mdash; transparent flat-fee packages with zero hourly surprises: <strong>$750</strong> Read-Only GCP Cybersecurity Inspector Audit ($500/mo optional monitoring), <strong>$250</strong> Make.com Repair Call (fix 1 broken workflow, up to 2 hrs), <strong>$950</strong> Starter Make.com Build or Zapier-to-Make Migration (<strong>1 automated blueprint/canvas</strong>, up to <strong>10 workflow steps/circles</strong> &amp; up to <strong>4 connected app logos</strong> like Gmail, Sheets, Calendar, or CRM), and <strong>$2,250</strong> Multi-App Make.com &amp; Gemini AI System (up to <strong>3 connected canvases</strong>, up to <strong>25 total workflow steps/circles</strong> &amp; up to <strong>8 connected app logos</strong>).</p>
+    <p>100% remote async delivery worldwide &mdash; transparent flat-fee packages built exclusively in <strong>Make.com</strong> &amp; Google Cloud: <strong>$750</strong> Read-Only GCP Cybersecurity Inspector Audit ($500/mo optional monitoring; drops to $50/mo for $2,250/$5,000 automation clients), <strong>$250</strong> Make.com Repair Call (fix 1 broken workflow, up to 2 hrs &mdash; credits toward a $950 Starter Build if a full rebuild is needed), <strong>$950</strong> Starter Make.com Build (<strong>1 brand-new automated blueprint/canvas</strong>, up to <strong>10 workflow steps/circles</strong> &amp; up to <strong>4 connected app logos</strong> like Gmail, Sheets, Calendar, or CRM), <strong>$2,250</strong> Multi-App Make.com &amp; Gemini AI System (up to <strong>3 connected canvases</strong>, up to <strong>25 total workflow steps/circles</strong> &amp; up to <strong>8 connected app logos</strong>), and the <strong>$5,000 Flagship Perpetual Autopilot Content &amp; Social Engine</strong> (turnkey Daily Gemini AI SEO Publisher + Make.com Multi-Channel Social Rotator at $0/mo on free tiers).</p>
     <a class="cta-btn" href="../cloud-security-audits-and-ai-automation#project-intake">&#9889; Submit Your Project Brief to Ben Royal &rarr;</a>
     <p style="margin:12px 0 0;font-size:14px;color:#cbd5e1;">Need a Make.com account first? <a href="https://www.make.com/en/register?pc=benroyal" target="_blank" rel="noopener noreferrer" style="color:#7dd3fc;font-weight:700;">Open a free Make.com account here &#8599;</a> <em>(affiliate link)</em>.</p>
   </div>
   <p style="margin-top:20px;"><a href="index.html">&larr; Browse All Consulting Articles</a> &nbsp;&middot;&nbsp; <a href="../cloud-security-audits-and-ai-automation">Back to BenRoyal Consulting Page &rarr;</a></p>
 </main>
 <footer>
-  &copy; 2026 Ben Royal. All rights reserved.<br>
+  &copy; 2026&ndash;2027 Ben Royal. All rights reserved.<br>
   BenRoyal &mdash; Google Cloud Security Audits &amp; AI Automation Consultant &middot; <a href="mailto:benroyal.support@gmail.com">benroyal.support@gmail.com</a>
 </footer>
 </body>
@@ -245,7 +245,7 @@ def rebuild_index_sitemap_rss(articles: list[dict]) -> None:
 </script>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Google Cloud Security Audits &amp; AI Automation Articles | BenRoyal</title>
-<meta name="description" content="Practical, layman's-terms articles on Google Cloud Security Audits, Make.com &amp; Gemini AI workflow automation, social media automation, webhooks, and Zapier-to-Make.com migrations by Ben Royal.">
+<meta name="description" content="Practical, layman's-terms articles on Google Cloud Security Audits, Make.com &amp; Gemini AI workflow automation, perpetual autopilot content engines, social media automation, and webhooks by Ben Royal.">
 <link rel="canonical" href="{GUIDES_URL}/index.html">
 <meta property="og:image" content="{SITE_ROOT}/ben-royal-cloud-audits-logo.jpg">
 <link rel="icon" href="../logo.png">
@@ -291,22 +291,21 @@ footer {{ max-width: 880px; margin: 0 auto; padding: 20px; color: #64748b; font-
 </header>
 <main>
   <h1>Google Cloud Security Audits &amp; AI Automation Articles</h1>
-  <p style="color:#475569;margin:0 0 10px;">Plain-language guides on social networking automation, webhooks, Make.com &amp; Gemini AI workflows, Zapier-to-Make migrations, and read-only Google Cloud security audits.</p>
-  <input type="search" id="guideSearch" class="search-bar" placeholder="Search articles (e.g., webhooks, social media, Zapier, Make.com, Google Cloud, audit)..." aria-label="Search consulting articles">
+  <p style="color:#475569;margin:0 0 10px;">Plain-language guides on social networking automation, webhooks, Make.com &amp; Gemini AI workflows, perpetual autopilot engines, and read-only Google Cloud security audits.</p>
+  <input type="search" id="guideSearch" class="search-bar" placeholder="Search articles (e.g., webhooks, social media, Make.com, Gemini AI, Google Cloud, audit)..." aria-label="Search consulting articles">
   <div class="cat-row" id="catRow">
     <button type="button" class="cat-btn active" data-cat="all">All Articles ({len(articles_sorted)})</button>
     <button type="button" class="cat-btn" data-cat="Social &amp; Webhooks">Social &amp; Webhooks</button>
     <button type="button" class="cat-btn" data-cat="AI &amp; Make.com">AI &amp; Make.com</button>
-    <button type="button" class="cat-btn" data-cat="Zapier Migration">Zapier Migration</button>
     <button type="button" class="cat-btn" data-cat="GCP Security">GCP Security</button>
   </div>
   <div class="art-grid" id="artGrid">
 {cards_joined}
   </div>
-  <p id="noMatch" style="display:none;color:#64748b;margin-top:14px;">No matching articles found. Try another keyword like <strong>Make.com</strong>, <strong>webhooks</strong>, <strong>Zapier</strong>, or <strong>Google Cloud</strong>.</p>
+  <p id="noMatch" style="display:none;color:#64748b;margin-top:14px;">No matching articles found. Try another keyword like <strong>Make.com</strong>, <strong>webhooks</strong>, <strong>Gemini AI</strong>, or <strong>Google Cloud</strong>.</p>
 </main>
 <footer>
-  &copy; 2026 Ben Royal. All rights reserved. &middot; <a href="../cloud-security-audits-and-ai-automation">BenRoyal Consulting</a> &middot; <a href="mailto:benroyal.support@gmail.com">benroyal.support@gmail.com</a>
+  &copy; 2026&ndash;2027 Ben Royal. All rights reserved. &middot; <a href="../cloud-security-audits-and-ai-automation">BenRoyal Consulting</a> &middot; <a href="mailto:benroyal.support@gmail.com">benroyal.support@gmail.com</a>
 </footer>
 <script>
 (function () {{
@@ -372,7 +371,7 @@ footer {{ max-width: 880px; margin: 0 auto; padding: 20px; color: #64748b; font-
         "  <channel>\n"
         "    <title>BenRoyal — Google Cloud Security Audits &amp; AI Automation Articles</title>\n"
         f"    <link>{CONSULTING_URL}</link>\n"
-        "    <description>Practical B2B guides on Google Cloud Security Audits, Make.com, Gemini AI, Webhooks, Social Automation &amp; Zapier-to-Make Migrations.</description>\n"
+        "    <description>Practical B2B guides on Google Cloud Security Audits, Make.com, Gemini AI, Webhooks &amp; Social Automation.</description>\n"
         + "\n".join(items)
         + "\n  </channel>\n"
         "</rss>\n"
@@ -390,7 +389,7 @@ Requirements:
 - Return JSON ONLY with two keys: "summary" (1-2 crisp sentences, max 170 chars) and "body_html" (clean semantic HTML using ONLY <h2>, <h3>, <p>, <ul>, <li>, <strong>, <em> — no <h1>, no <html>, no markdown fences).
 - Length: 550-750 words, clear sections with 3-4 <h2> headings.
 - Explain technical concepts (webhooks, Make.com modules/circles, Gemini AI, read-only GCP audits) in plain layman's terms.
-- Mention naturally how BenRoyal helps businesses worldwide with flat-fee packages: $750 Read-Only GCP Cybersecurity Inspector Audit ($500/mo optional monitoring), $250 Make.com Repair Call (fix 1 broken workflow, up to 2 hours), $950 Starter Make.com Build or Zapier-to-Make Migration (1 automated blueprint/canvas, up to 10 workflow steps/circles & up to 4 connected app logos like Gmail, Google Sheets, Calendar, or CRM), and $2,250 Multi-App Make.com & Gemini AI System (up to 3 connected canvases, up to 25 total workflow steps/circles & up to 8 connected app logos). ALWAYS explain in plain layman's terms that 1 Scenario = 1 canvas, 1 Module = 1 circle/step, and 1 App = 1 company logo whenever mentioning Make.com packages.
+- Mention naturally how BenRoyal helps businesses worldwide with flat-fee packages built exclusively in Make.com & Google Cloud (do NOT offer Zapier or n8n builds/migrations): $750 Read-Only GCP Cybersecurity Inspector Audit ($500/mo optional monitoring; drops to $50/mo for $2,250/$5,000 automation clients), $250 Make.com Repair Call (fix 1 broken workflow, up to 2 hours — credits toward a $950 Starter Build if a full rebuild is needed), $950 Starter Make.com Build (1 brand-new automated blueprint/canvas, up to 10 workflow steps/circles & up to 4 connected app logos like Gmail, Google Sheets, Calendar, or CRM), $2,250 Multi-App Make.com & Gemini AI System (up to 3 connected canvases, up to 25 total workflow steps/circles & up to 8 connected app logos), and the $5,000 Flagship Perpetual Autopilot Content & Social Engine (turnkey Daily Gemini AI SEO Publisher + Make.com Multi-Channel Social Rotator running at $0/month on free tiers). ALWAYS explain in plain layman's terms that 1 Scenario = 1 canvas, 1 Module = 1 circle/step, and 1 App = 1 company logo whenever mentioning Make.com packages.
 - Never include gcloud CLI commands or remediation commands for security audits (strictly "Cybersecurity Inspector" read-only diagnostic model).
 """
     model = os.environ.get("GEMINI_MODEL", "gemini-2.5-flash").strip() or "gemini-2.5-flash"
