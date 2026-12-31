@@ -177,7 +177,7 @@ footer {{ max-width: 860px; margin: 0 auto; padding: 20px; color: #64748b; font-
 <body>
 <header>
   <div class="bar">
-    <a class="brand" href="../cloud-security-audits-and-ai-automation"><img src="../ben-royal-cloud-audits-logo.jpg" alt="BenRoyal — Google Cloud Security Audits &amp; AI Automation Consultant" width="1600" height="500"></a>
+    <a class="brand" href="https://benroyalai.com/"><img src="../ben-royal-cloud-audits-logo.jpg" alt="BenRoyal — Google Cloud Security Audits &amp; AI Automation Consultant" width="1600" height="500"></a>
     <nav>
       <a href="../cloud-security-audits-and-ai-automation">&larr; Back to Cloud Security &amp; AI Automation</a>
       <a href="index.html">All Consulting Articles</a>
@@ -187,7 +187,7 @@ footer {{ max-width: 860px; margin: 0 auto; padding: 20px; color: #64748b; font-
   </div>
 </header>
 <main>
-  <p class="crumb"><a href="../cloud-security-audits-and-ai-automation">BenRoyal Consulting</a> &rsaquo; <a href="index.html">Articles</a> &rsaquo; {cat}</p>
+  <p class="crumb"><a href="https://benroyalai.com/">BenRoyalAI.com</a> &rsaquo; <a href="index.html">Articles</a> &rsaquo; {cat}</p>
   <span class="pill">{cat}</span>
   <h1>{title}</h1>
   <p class="meta">By <strong>Ben Royal</strong> &mdash; Make AI Agent Builder (Advanced) &middot; Google AI &amp; Cloud Certified Consultant &middot; Published {date_str}</p>
@@ -197,10 +197,10 @@ footer {{ max-width: 860px; margin: 0 auto; padding: 20px; color: #64748b; font-
   <div class="cta-box">
     <h2>Ready to Lock Down Google Cloud or Automate Your Workflows?</h2>
     <p>100% remote async delivery worldwide &mdash; transparent flat-fee packages built exclusively in <strong>Make.com</strong> &amp; Google Cloud: <strong>$750</strong> Read-Only GCP Cybersecurity Inspector Audit ($500/mo optional monitoring; drops to $50/mo for $2,250/$5,000 automation clients), <strong>$250</strong> Make.com Repair Call (fix 1 broken workflow, up to 2 hrs &mdash; credits toward the matching build tier if a full rebuild is needed), <strong>$950</strong> Starter Make.com Build (<strong>1 brand-new automated blueprint/canvas</strong>, up to <strong>10 workflow steps/circles</strong> &amp; up to <strong>4 connected app logos</strong> like Gmail, Sheets, Calendar, or CRM), <strong>$2,250</strong> Multi-App Make.com &amp; Gemini AI System (up to <strong>3 connected canvases</strong>, up to <strong>25 total workflow steps/circles</strong> &amp; up to <strong>8 connected app logos</strong>), and the <strong>$5,000 BenRoyal Social Engine</strong> (Daily Website Article Publisher + Make.com 3-Network Social Poster at $0/mo on free tiers).</p>
-    <a class="cta-btn" href="../cloud-security-audits-and-ai-automation#project-intake">&#9889; Submit Your Project Brief to Ben Royal &rarr;</a>
+    <a class="cta-btn" href="https://benroyalai.com/#project-intake">&#9889; Submit Your Project Brief to Ben Royal &rarr;</a>
     <p style="margin:12px 0 0;font-size:14px;color:#cbd5e1;">Need a Make.com account first? <a href="https://www.make.com/en/register?pc=benroyal" target="_blank" rel="noopener noreferrer" style="color:#7dd3fc;font-weight:700;">Open a free Make.com account here &#8599;</a> <em>(affiliate link)</em>.</p>
   </div>
-  <p style="margin-top:20px;"><a href="index.html">&larr; Browse All Consulting Articles</a> &nbsp;&middot;&nbsp; <a href="../cloud-security-audits-and-ai-automation">Back to BenRoyal Consulting Page &rarr;</a></p>
+  <p style="margin-top:20px;"><a href="index.html">&larr; Browse All Consulting Articles</a> &nbsp;&middot;&nbsp; <a href="https://benroyalai.com/">Back to BenRoyalAI.com &rarr;</a></p>
 </main>
 <footer>
   &copy; 2026&ndash;2027 Ben Royal. All rights reserved.<br>
@@ -281,10 +281,10 @@ footer {{ max-width: 880px; margin: 0 auto; padding: 20px; color: #64748b; font-
 <body>
 <header>
   <div class="bar">
-    <a class="brand" href="../cloud-security-audits-and-ai-automation"><img src="../ben-royal-cloud-audits-logo.jpg" alt="BenRoyal — Google Cloud Security Audits &amp; AI Automation Consultant" width="1600" height="500"></a>
+    <a class="brand" href="https://benroyalai.com/"><img src="../ben-royal-cloud-audits-logo.jpg" alt="BenRoyal — Google Cloud Security Audits &amp; AI Automation Consultant" width="1600" height="500"></a>
     <nav>
-      <a href="../cloud-security-audits-and-ai-automation">&larr; Back to Cloud Security &amp; AI Automation</a>
-      <a href="../cloud-security-audits-and-ai-automation#project-intake">Request Proposal</a>
+      <a href="https://benroyalai.com/">&larr; Back to Cloud Security &amp; AI Automation</a>
+      <a href="https://benroyalai.com/#project-intake">Request Proposal</a>
       <a href="mailto:ben@benroyalai.com">Support</a>
     </nav>
   </div>
@@ -305,7 +305,7 @@ footer {{ max-width: 880px; margin: 0 auto; padding: 20px; color: #64748b; font-
   <p id="noMatch" style="display:none;color:#64748b;margin-top:14px;">No matching articles found. Try another keyword like <strong>Make.com</strong>, <strong>webhooks</strong>, <strong>Gemini AI</strong>, or <strong>Google Cloud</strong>.</p>
 </main>
 <footer>
-  &copy; 2026&ndash;2027 Ben Royal. All rights reserved. &middot; <a href="../cloud-security-audits-and-ai-automation">BenRoyalAI.com</a> &middot; <a href="mailto:ben@benroyalai.com">ben@benroyalai.com</a>
+  &copy; 2026&ndash;2027 Ben Royal. All rights reserved. &middot; <a href="https://benroyalai.com/">BenRoyalAI.com</a> &middot; <a href="mailto:ben@benroyalai.com">ben@benroyalai.com</a>
 </footer>
 <script>
 (function () {{
