@@ -379,20 +379,30 @@ footer {{ max-width: 880px; margin: 0 auto; padding: 20px; color: #64748b; font-
     RSS_XML.write_text(rss_doc, encoding="utf-8")
 
 
-def call_gemini(api_key: str, topic: str, category: str) -> tuple[str, str]:
+ANGLES = [
+    None,
+    "practical step-by-step workflow and checklist for busy owners",
+    "common mistakes small businesses make and how to avoid them",
+    "real-world cost breakdown and return-on-investment comparison",
+    "beginner-friendly action plan in plain layman's terms",
+]
+
+
+def call_gemini(api_key: str, topic: str, category: str, angle: str | None = None) -> tuple[str, str]:
+    angle_note = f'\n- Focus specifically on this fresh angle: "{angle}".' if angle else ""
     prompt = f"""Write a helpful, authoritative, practical B2B article in layman's terms for small business owners, startups, and agencies.
 Topic: {topic}
 Category: {category}
 Author: Ben Royal (BenRoyal — Make Academy AI Agent Builder Advanced Certified [Credly Verified], Google AI Professional Certified, Google Cloud Digital Leader Certified — Google Cloud Security Audits & AI Automation Consultant).
 
-Requirements:
+Requirements:{angle_note}
 - Return JSON ONLY with two keys: "summary" (1-2 crisp sentences, max 170 chars) and "body_html" (clean semantic HTML using ONLY <h2>, <h3>, <p>, <ul>, <li>, <strong>, <em> — no <h1>, no <html>, no markdown fences).
 - Length: 550-750 words, clear sections with 3-4 <h2> headings.
 - Explain technical concepts (webhooks, Make.com modules/circles, Gemini AI, read-only GCP audits) in plain layman's terms.
 - Mention naturally how BenRoyal helps businesses worldwide with flat-fee packages built exclusively in Make.com & Google Cloud (do NOT offer Zapier or n8n builds/migrations): $750 Read-Only GCP Cybersecurity Inspector Audit (per 1 GCP project; $500/mo per project optional monitoring; drops to $50/mo for $2,250/$5,000 automation clients), $250 Make.com Repair Call (fix 1 broken workflow, up to 2 hours — credits toward the matching build tier: $950 Starter, $2,250 Multi-App, or custom contract if a full rebuild is needed), $950 Starter Make.com Build (1 brand-new automated blueprint/canvas, up to 10 workflow steps/circles & up to 4 connected app logos like Gmail, Google Sheets, Calendar, or CRM), $2,250 Multi-App Make.com & Gemini AI System (up to 3 connected canvases, up to 25 total workflow steps/circles & up to 8 connected app logos), and the $5,000 BenRoyal AI Automation Engine (Daily Website Article Publisher + Make.com 3-Network Social Poster running at $0/month on free tiers). ALWAYS explain in plain layman's terms that 1 Scenario = 1 canvas, 1 Module = 1 circle/step, and 1 App = 1 company logo whenever mentioning Make.com packages.
 - Never include gcloud CLI commands or remediation commands for security audits (strictly "Cybersecurity Inspector" read-only diagnostic model).
 """
-    model = os.environ.get("GEMINI_MODEL", "gemini-2.5-flash").strip() or "gemini-2.5-flash"
+    model = os.environ.get("GEMINI_MODEL", "gemini-3.5-flash-lite").strip() or "gemini-3.5-flash-lite"
     url = f"https://generativelanguage.googleapis.com/v1beta/models/{model}:generateContent"
     payload = json.dumps(
         {
@@ -429,43 +439,59 @@ def main() -> int:
     match = re.search(r"AIza[0-9A-Za-z_\-]{30,}", raw_key)
     api_key = match.group(0) if match else "".join(raw_key.split())
     if not api_key:
-        print("GEMINI_API_KEY not set — rebuilding index/sitemap/rss only.")
-        rebuild_index_sitemap_rss(articles)
-        return 0
+        print("[-] GEMINI_API_KEY is not set. Add it in GitHub Repository Secrets.", file=sys.stderr)
+        return 1
 
     per_run = int(os.environ.get("ARTICLES_PER_RUN", "1"))
     created = 0
+    failures = 0
+    MAX_FAILURES = 3
+    cycle = 1
     today = dt.date.today().isoformat()
 
-    for topic, category in TOPIC_POOL:
-        if created >= per_run:
-            break
-        slug = slugify(topic)
-        if slug in existing_slugs:
-            continue
-        try:
-            summary, body_html = call_gemini(api_key, topic, category)
-        except Exception as exc:
-            print(f"Gemini generation failed for '{topic}': {exc}", file=sys.stderr)
-            continue
-        article = {
-            "slug": slug,
-            "title": topic,
-            "category": category,
-            "date": today,
-            "summary": summary,
-            "body_html": body_html,
-        }
-        (BASE_DIR / f"{slug}.html").write_text(render_article_html(article), encoding="utf-8")
-        articles.append(article)
-        existing_slugs.add(slug)
-        created += 1
-        print(f"Published: {slug}.html")
+    while created < per_run and failures < MAX_FAILURES and cycle <= len(ANGLES):
+        angle = ANGLES[cycle - 1]
+        for topic, category in TOPIC_POOL:
+            if created >= per_run or failures >= MAX_FAILURES:
+                break
+            base_slug = slugify(topic)
+            slug = base_slug if cycle == 1 else f"{base_slug}-v{cycle}"
+            if slug in existing_slugs:
+                continue
+            print(f"[*] Generating consulting article (cycle {cycle}): {topic}")
+            try:
+                summary, body_html = call_gemini(api_key, topic, category, angle=angle)
+            except urllib.error.HTTPError as exc:
+                detail = exc.read().decode("utf-8", "replace")[:300]
+                print(f"[!] Gemini API error on '{topic}': HTTP {exc.code} {detail}", file=sys.stderr)
+                failures += 1
+                continue
+            except Exception as exc:
+                print(f"[!] Gemini generation failed for '{topic}': {exc}", file=sys.stderr)
+                failures += 1
+                continue
+            article = {
+                "slug": slug,
+                "title": topic if cycle == 1 else f"{topic} (Part {cycle})",
+                "category": category,
+                "date": today,
+                "summary": summary,
+                "body_html": body_html,
+            }
+            (BASE_DIR / f"{slug}.html").write_text(render_article_html(article), encoding="utf-8")
+            articles.append(article)
+            existing_slugs.add(slug)
+            created += 1
+            print(f"[+] Published: {slug}.html")
+        cycle += 1
 
-    if created:
-        save_articles(articles)
+    if created == 0:
+        print("[-] No new consulting articles generated. Check the Gemini API error above (GEMINI_API_KEY secret or model name).", file=sys.stderr)
+        return 1
+
+    save_articles(articles)
     rebuild_index_sitemap_rss(articles)
-    print(f"Done. Created {created} new consulting article(s); total = {len(articles)}.")
+    print(f"[+] Done. Created {created} new consulting article(s); total = {len(articles)}.")
     return 0
 
 
