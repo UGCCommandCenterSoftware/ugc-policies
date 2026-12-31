@@ -302,14 +302,14 @@ footer { max-width: 880px; margin: 0 auto; padding: 20px; color: #64748b; font-s
       </div>
       <div style="background:#064e3b;border:1px solid #10b981;border-radius:10px;padding:11px 13px;">
         <div style="font-size:12px;color:#a7f3d0;font-weight:700;text-transform:uppercase;">Total Compounded Output</div>
-        <div id="roi-total-count" style="font-size:22px;font-weight:800;color:#fff;">3,650 pieces</div>
-        <div id="roi-cost-per-piece" style="font-size:12px;color:#6ee7b7;font-weight:700;">$1.37 per published piece</div>
+        <div id="roi-total-count" style="font-size:22px;font-weight:800;color:#fff;">3,650 posts &amp; articles</div>
+        <div style="font-size:12px;color:#6ee7b7;font-weight:700;">Set-it-and-forget-it on autopilot</div>
       </div>
     </div>
 
     <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:10px;">
       <div style="background:#450a0a;border:1px solid #ef4444;border-radius:10px;padding:11px 13px;">
-        <div style="font-size:12px;color:#fca5a5;font-weight:800;text-transform:uppercase;">Typical Marketing Agency ($3,000/mo avg)</div>
+        <div style="font-size:12px;color:#fca5a5;font-weight:800;text-transform:uppercase;">Typical Advertising / Social Agency ($3,000/mo avg)</div>
         <div id="roi-agency-cost" style="font-size:21px;font-weight:800;color:#fecaca;">$36,000</div>
         <div style="font-size:12px;color:#fca5a5;">Stops immediately the day you cancel</div>
       </div>
@@ -1176,7 +1176,6 @@ if (window.location.search.indexOf("submitted=1") !== -1) {
     var socialEl = document.getElementById("roi-social-count");
     var articleEl = document.getElementById("roi-article-count");
     var totalEl = document.getElementById("roi-total-count");
-    var cppEl = document.getElementById("roi-cost-per-piece");
     var agencyEl = document.getElementById("roi-agency-cost");
     var saveEl = document.getElementById("roi-savings");
     var yrBtns = document.querySelectorAll(".roi-yr-btn");
@@ -1188,12 +1187,10 @@ if (window.location.search.indexOf("submitted=1") !== -1) {
       var total = social + articles;
       var agency = 36000 * y;
       var savings = agency - 5000;
-      var cpp = (5000 / total).toFixed(2);
       yrLabel.textContent = "Year " + y + " (" + (y * 12) + " Months)";
       socialEl.textContent = social.toLocaleString();
       articleEl.textContent = articles.toLocaleString();
-      totalEl.textContent = total.toLocaleString() + " pieces";
-      cppEl.textContent = "$" + cpp + " per published piece";
+      totalEl.textContent = total.toLocaleString() + " posts & articles";
       agencyEl.textContent = "$" + agency.toLocaleString();
       saveEl.textContent = "You save ~$" + savings.toLocaleString() + " vs. an agency";
       yrBtns.forEach(function (btn) {
