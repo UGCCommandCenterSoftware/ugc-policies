@@ -184,7 +184,7 @@
     <a class="board-card" style="text-decoration:none;color:inherit;" href="https://app.joinhandshake.com/stu/postings?page=1&per_page=25&query=AI%20Automation" target="_blank"><div class="board-name">Handshake</div><div class="board-sub">AI Work &amp; Remote AI Roles</div><div class="btn-launch" style="text-align:center;margin-top:8px;">🚀 Open in Chrome</div></a>
     <a class="board-card" style="text-decoration:none;color:inherit;" href="https://www.upwork.com/nx/search/jobs/?q=google%20cloud%20security%20OR%20ai%20automation&sort=recency" target="_blank"><div class="board-name">Upwork</div><div class="board-sub">GCP Audits &amp; Make.com AI Builds</div><div class="btn-launch" style="text-align:center;margin-top:8px;">🚀 Open in Chrome</div></a>
     <a class="board-card" style="text-decoration:none;color:inherit;" href="https://community.make.com/c/hire-a-pro/" target="_blank"><div class="board-name">Make Hire a Pro</div><div class="board-sub">Make.com Clients (Hire &amp; Offer Help)</div><div class="btn-launch" style="text-align:center;margin-top:8px;">🚀 Open in Chrome</div></a>
-    <a class="board-card" style="text-decoration:none;color:inherit;" href="https://www.fiverr.com/seller_dashboard" target="_blank"><div class="board-name">Fiverr Seller</div><div class="board-sub">$750 Scan &amp; Make.com Gigs</div><div class="btn-launch" style="text-align:center;margin-top:8px;">🚀 Open in Chrome</div></a>
+    <a class="board-card" style="text-decoration:none;color:inherit;" href="https://www.fiverr.com/seller_dashboard" target="_blank"><div class="board-name">Fiverr Seller</div><div class="board-sub">GCP Monitoring &amp; Make.com Services</div><div class="btn-launch" style="text-align:center;margin-top:8px;">🚀 Open in Chrome</div></a>
     <a class="board-card" style="text-decoration:none;color:inherit;" href="https://www.linkedin.com/jobs/search/?keywords=%22AI%20Automation%22%20OR%20%22Cloud%20Security%22&location=United%20States&f_WT=2" target="_blank"><div class="board-name">LinkedIn Jobs</div><div class="board-sub">Westchester / NY &amp; Remote</div><div class="btn-launch" style="text-align:center;margin-top:8px;">🚀 Open in Chrome</div></a>
     <a class="board-card" style="text-decoration:none;color:inherit;" href="https://www.indeed.com/jobs?q=%22AI+Automation%22+OR+%22Google+Cloud%22&l=Remote" target="_blank"><div class="board-name">Indeed</div><div class="board-sub">Westchester &amp; Remote NY</div><div class="btn-launch" style="text-align:center;margin-top:8px;">🚀 Open in Chrome</div></a>
     <a class="board-card" style="text-decoration:none;color:inherit;" href="https://wellfound.com/jobs" target="_blank"><div class="board-name">Wellfound</div><div class="board-sub">Startups (Skills &gt; Degrees)</div><div class="btn-launch" style="text-align:center;margin-top:8px;">🚀 Open in Chrome</div></a>
@@ -301,9 +301,9 @@ const BOARDS = [
     url: "https://www.upwork.com/nx/search/jobs/?q=google%20cloud%20security%20OR%20ai%20automation&sort=recency",
     loginUrl: "https://www.upwork.com/ab/account-security/login",
     defaultTemplate: "upwork_scan",
-    pitchLabel: "Auto-Copies: $750 GCP Scan Proposal",
+    pitchLabel: "Auto-Copies: $500/mo GCP Monitoring Proposal",
     defaultStatus: "Proposal Sent",
-    defaultRate: "$750 Fixed"
+    defaultRate: "$500/mo"
   },
   {
     id: "make_hire_pro",
@@ -312,20 +312,20 @@ const BOARDS = [
     url: "https://community.make.com/c/hire-a-pro/",
     loginUrl: "https://community.make.com/login",
     defaultTemplate: "upwork_cloudrun",
-    pitchLabel: "Auto-Copies: Make.com & Gemini AI Pitch",
+    pitchLabel: "Auto-Copies: Make.com & AI Engine Pitch",
     defaultStatus: "Proposal Sent",
-    defaultRate: "$250-$5,000 Flat"
+    defaultRate: "Custom Quote / $5,000"
   },
   {
     id: "fiverr",
     name: "Fiverr Seller",
-    sub: "$750 Scan & Make.com Gigs",
+    sub: "GCP Monitoring & Make.com Services",
     url: "https://www.fiverr.com/seller_dashboard",
     loginUrl: "https://www.fiverr.com/login",
     defaultTemplate: "fiverr_reply",
     pitchLabel: "Auto-Copies: Fiverr Custom Offer Reply",
     defaultStatus: "Proposal Sent",
-    defaultRate: "$750 Flat / $500/mo"
+    defaultRate: "$500/mo / $5,000"
   },
   {
     id: "linkedin",
@@ -403,7 +403,7 @@ Instead of just listing skills on a resume, I ship working systems. You can revi
 https://benroyalai.com/
 
 Flexible Engagement Options:
-I am open to joining your team full-time (W-2), or—if you need this solved immediately without waiting through a long hiring cycle—I am W-9 ready to step in right away as a 1099 independent contractor or deliver a fixed-fee $500 read-only GCP security audit or custom AI/Python automation build.
+I am open to joining your team full-time (W-2), or—if you need this solved immediately without waiting through a long hiring cycle—I am W-9 ready to step in right away as a 1099 independent contractor for Make.com fixes (custom quote after inspection), my $5,000 BenRoyal AI Automation Engine (unlocks $50/mo GCP monitoring), or $500/mo standalone Read-Only GCP Cybersecurity Inspector Monitoring.
 
 Happy to review your goals by email and send over a clear written plan (or connect briefly if you prefer).
 
@@ -424,40 +424,42 @@ ben@benroyalai.com`;
     body: () => {
       const co = getCo();
       const role = getRole("AI Automation / Google Cloud");
-      return `Hi ${co} — I saw your posting for ${role} and wanted to reach out directly. I specialize exclusively in Make.com & Gemini AI workflow automation and strictly read-only GCP security audits (Make AI Agent Builder Advanced, Google AI Professional & Google Cloud Digital Leader certified; Cybersecurity & Gemini for Developers in progress). Whether you're hiring full-time (W-2) or want a W-9 ready 1099 specialist to knock out an initial Make.com build or $750 GCP audit right away, you can view my working tools & portfolio here: https://benroyalai.com/#quick-jump — happy to review your setup by email anytime! – Ben Royal (ben@benroyalai.com)`;
+      return `Hi ${co} — I saw your posting for ${role} and wanted to reach out directly. I specialize exclusively in Make.com & Gemini AI workflow automation and strictly read-only GCP security monitoring (Make AI Agent Builder Advanced, Google AI Professional & Google Cloud Digital Leader certified; Cybersecurity & Gemini for Developers in progress). Whether you're hiring full-time (W-2) or want a W-9 ready 1099 specialist for a Make.com fix (custom quote), my $5,000 BenRoyal AI Automation Engine, or $500/mo Read-Only GCP Cybersecurity Inspector Monitoring, view my working tools & portfolio here: https://benroyalai.com/#quick-jump — happy to review your setup by email anytime! – Ben Royal (ben@benroyalai.com)`;
     }
   },
   {
     id: "upwork_scan",
-    shortLabel: "$500 GCP Scan",
-    title: "Upwork Proposal — $500 Read-Only GCP Security Health Check",
-    badge: "Freelance $500 Fixed",
+    shortLabel: "$500/mo GCP Monitor",
+    title: "Upwork Proposal — $500/mo Read-Only GCP Cybersecurity Inspector Monitoring",
+    badge: "Monthly $500/mo (or $50/mo VIP)",
     badgeClass: "chip-green",
     full: false,
     body: () => {
       const co = getCo();
       return `Hi ${co},
 
-I can run a strictly read-only Google Cloud (GCP) Security Health Check on your environment — using the safe "Home Inspector" model with zero write access and zero risk to production.
+I can set up strictly read-only monthly Google Cloud (GCP) Cybersecurity Inspector Monitoring on your environment — zero write access and zero risk to production.
 
-What you get for $500 fixed-fee:
-• Least-privilege metadata audit (roles/iam.securityReviewer + roles/cloudasset.viewer — never broad Owner/Editor/Viewer roles)
-• Checks for public Cloud Storage buckets, unrestricted SSH/RDP firewalls (0.0.0.0/0), stale service account keys (>90 days), primitive IAM roles, and missing Cloud Audit Logs
-• Plain-English CIS-mapped HTML + PDF Diagnostic Report delivered by email within 2–3 business days (72 hours) with prioritized fix steps your engineering team can execute right away
-• 1 complimentary verification re-scan (within 30 days) + 7 days of direct email Q&A for your engineer (100% written async delivery — no meetings required)
+What you get for $500/month per 1 GCP project (cancel anytime):
+• Least-privilege metadata monitoring (roles/iam.securityReviewer + roles/cloudasset.viewer + optional roles/securitycenter.viewer — never broad Owner/Editor/Viewer roles)
+• All 7 CIS checks: public Cloud Storage buckets, unrestricted SSH/RDP firewalls (0.0.0.0/0), stale service account keys (>90 days), primitive IAM roles, and missing Cloud Audit Logs
+• HTML + PDF Diagnostic Report written in layman's terms within 2–3 business days (72 hours) with prioritized fix direction for your engineer
+• Monthly before-and-after difference report + automatic email alerts to up to 3 recipients (owner, engineer, or IT) whenever a new security hole opens up
+• VIP perk: if you buy my $5,000 BenRoyal AI Automation Engine, this exact same monitoring drops to just $50/month per project.
 
-Note: Read-only diagnostic assessment only (as-is, point-in-time snapshot). Ready to start immediately upon receiving read-only access.
+Note: Read-only diagnostic monitoring only (as-is, point-in-time snapshot). Ready to start immediately upon receiving read-only access.
 
-Ben Royal — Cloud Security & AI Automation
+Ben Royal — Google Cloud Security Audits & AI Automation
 Google Cloud Digital Leader & Google AI Professional Certified
-https://ugccommandcentersoftware.com/about.html`;
+https://benroyalai.com/
+ben@benroyalai.com`;
     }
   },
   {
     id: "upwork_cloudrun",
-    shortLabel: "Make + Gemini AI",
-    title: "Upwork Proposal — Make.com & Gemini AI Workflow Automation",
-    badge: "Flat Fee $950 / $2,250 / $5,000",
+    shortLabel: "Make + AI Engine",
+    title: "Upwork Proposal — Make.com Fix Service / $5,000 BenRoyal AI Automation Engine",
+    badge: "Custom Quote / $5,000 Flat",
     badgeClass: "chip-green",
     full: false,
     body: () => {
@@ -465,17 +467,20 @@ https://ugccommandcentersoftware.com/about.html`;
       const focus = getRole("workflow automation");
       return `Hi ${co},
 
-I'd love to build your ${focus} system cleanly from scratch in Make.com powered by Google Gemini AI & webhooks so it runs 24/7 inside your own account with clean error handling and zero monthly markups.
+I'd love to help with your ${focus} project exclusively in Make.com & Google Gemini AI — built cleanly inside your own account with zero monthly markups.
 
-Recent systems I've architected and shipped:
-• Automated 24/7 multi-channel publishing & alert pipelines (Python, webhooks, Gmail/Telegram notifications, GitHub Actions, Gemini API)
-• Packaged Windows desktop workflow software with CSV exports and custom GA4 event tracking (https://ugccommandcentersoftware.com)
+I offer 2 clear options for Make.com:
+• Make.com Fix Service — Custom Quote Only (just like a mechanic: tell me what's broken, I inspect it first, then email a clear quote before any work begins — quick fix or full rebuild).
+• BenRoyal AI Automation Engine — $5,000 Flat One-Time (50% deposit / 50% when live, 60-day workmanship guarantee): turnkey Daily Website Article Publisher (365 articles/yr at $0/mo hosting) + Make.com 3-Network Social Poster (3 posts/day per channel across your choice of 3 of 6 native Make.com networks). Buyers also unlock optional $50/mo Read-Only GCP Cybersecurity Inspector Monitoring (normally $500/mo standalone).
 
-I can deliver a clean, documented, least-privilege setup with handover notes so your team owns it 100%. Happy to jump on a quick call to confirm scope and timeline.
+Recent systems I've shipped:
+• Automated 24/7 multi-channel publishing & alert pipelines (GitHub Actions, Gemini API, Make.com webhooks, Gmail/Telegram notifications)
+• Packaged Windows desktop software: UGC Command Center Software (https://ugccommandcentersoftware.com)
 
 Best,
-Ben Royal — Cloud Security & AI Automation
-https://ugccommandcentersoftware.com/about.html`;
+Ben Royal — Google Cloud Security Audits & AI Automation
+https://benroyalai.com/
+ben@benroyalai.com`;
     }
   },
   {
@@ -487,24 +492,25 @@ https://ugccommandcentersoftware.com/about.html`;
     full: false,
     body: () => {
       const co = getCo();
-      const focus = getRole("GCP security scan / Cloud automation");
+      const focus = getRole("Make.com / GCP security monitoring");
       return `Hi ${co}! Thanks for reaching out.
 
-I can definitely help with ${focus}. I'm Google AI Professional & Google Cloud Digital Leader certified (currently completing Google Cloud Cybersecurity) and deliver clean, documented, strictly least-privilege solutions.
+I can definitely help with ${focus}. I'm Make AI Agent Builder (Advanced), Google AI Professional & Google Cloud Digital Leader certified (currently completing Google Cloud Cybersecurity & Gemini for Developers).
 
-Quick options:
-• Read-Only GCP Security Audit: $500 Flat (plain-English CIS-mapped HTML + PDF report + 1 verification re-scan within 30 days; optional $500/mo ongoing monthly monitoring)
-• Serverless Google Cloud / AI Workflow Automation: $500 Starter / $1,200 Multi-Channel Pipeline
+My 3 simple services:
+• Make.com Fix Service — Custom Quote (tell me what's broken, I inspect it first, then send a custom quote)
+• BenRoyal AI Automation Engine — $5,000 Flat (Daily Website Articles + 3-Network Social Poster; 60-day workmanship guarantee; unlocks $50/mo GCP monitoring)
+• Read-Only GCP Cybersecurity Inspector Monitoring (Standalone) — $500/mo per 1 GCP project (monthly 7-check CIS scan, layman's-terms HTML/PDF report, before-and-after difference report & up to 3 email alert recipients; cancel anytime)
 
-Share your target scope and timeline, and I'll send over the exact custom offer right away!
+Share what you need and I'll send over the exact next steps or quote right away!
 
-— Ben Royal`;
+— Ben Royal (ben@benroyalai.com)`;
     }
   },
   {
     id: "client_intake",
     shortLabel: "Pre-Call Intake",
-    title: "Pre-Call Client Problem Intake Form (Send BEFORE Calling Back!)",
+    title: "Pre-Work Client Intake Form (Written Email First!)",
     badge: "Filter & Prep First",
     badgeClass: "chip-amber",
     full: false,
@@ -512,19 +518,20 @@ Share your target scope and timeline, and I'll send over the exact custom offer 
       const co = getCo();
       return `Hi ${co}! Thanks for reaching out — I'd love to help with your project.
 
-Before I send over your written proposal and timeline, please reply with these 5 quick details so I can review your exact setup carefully:
+Before I send over your written quote or next steps, please reply with these 5 quick details:
 
-1. Current Stack / Tools: (e.g., Google Cloud, Make.com, Python, Gmail, Sheets, Calendar, CRM, etc.)
-2. Exact Problem / Bottleneck: What's broken, slow, or costing you too much time/money right now?
-3. Goal ("What Done Looks Like"): What exact result or deliverable do you want?
-4. Service Type & Package: ($750 Flat / GCP Project Read-Only GCP Cybersecurity Inspector Audit / $500/mo / Project Ongoing Monthly Drift Monitoring / $250 Flat Make.com Repair Call / $950 Starter Make.com Build / $2,250 Multi-App Make.com & Gemini AI System / $5,000 BenRoyal AI Automation Engine)
-5. Target Timeline & Best Email Address: Please include your email address so I can send back your clear written proposal and next steps (phone number optional).
+1. Current Stack / Tools: (e.g., Google Cloud, Make.com, Gmail, Sheets, Instagram, YouTube Shorts, Facebook, LinkedIn, Pinterest, Google Business Profile)
+2. Details: What's broken (for Fix Service), which 3 social networks you want (for the $5,000 Engine), or how many GCP projects you have (for Monitoring)?
+3. Goal ("What Done Looks Like"): What exact result do you want?
+4. Which of My 3 Services: (1. Make.com Fix Service — Custom Quote / 2. BenRoyal AI Automation Engine — $5,000 Flat, unlocks $50/mo GCP monitoring / 3. Standalone Read-Only GCP Cybersecurity Inspector Monitoring — $500/mo per 1 project)
+5. Target Timeline & Best Email Address: Please include your email address so I can send back your clear written reply (phone number optional).
 
-As soon as you send this over, I'll review it carefully and follow up with a clear plan and next steps!
+As soon as you send this over, I'll review it carefully and follow up by email!
 
 — Ben Royal
-Ben Royal — Cloud Security & AI Automation
-https://ugccommandcentersoftware.com/about.html`;
+BenRoyal — Google Cloud Security Audits & AI Automation
+https://benroyalai.com/
+ben@benroyalai.com`;
     }
   },
   {
@@ -543,7 +550,7 @@ Fully Remote U.S. W-2:
 "I'm targeting $75,000 to $90,000 depending on the full compensation and benefits package."
 
 Freelance / Contract Consulting:
-"My standard rate is $50 to $100/hr depending on scope, or clean flat-fee packages built exclusively in Make.com: $750 (per 1 GCP project) for Read-Only GCP Cybersecurity Inspector Audits ($500/mo per project optional monthly monitoring), $250 Make.com Repair Calls (up to 2 hrs — credits toward the matching build tier: $950 Starter, $2,250 Multi-App, or custom contract if a full rebuild is needed), $950 Starter Make.com Builds, $2,250 Multi-App Make.com & Gemini AI Systems, and my $5,000 BenRoyal AI Automation Engine (turnkey Daily Gemini AI SEO Publisher + Make.com Multi-Channel Social Rotator, 50% deposit / 50% on live handoff). Both $2,250 and $5,000 packages also unlock optional $50/mo read-only GCP security alerts for Google Cloud users (normally $500/mo standalone)."`;
+"I keep pricing simple with only 3 offers: (1) Make.com Fix Service — custom quote only after I inspect what's broken (just like a mechanic); (2) BenRoyal AI Automation Engine — $5,000 flat one-time (50% deposit / 50% when live, 60-day workmanship guarantee), which installs my exact Daily Website Article Publisher + 3-Network Social Poster inside your accounts and unlocks Read-Only GCP Cybersecurity Inspector Monitoring for $50/month per project; and (3) Standalone Read-Only GCP Cybersecurity Inspector Monitoring — $500/month per 1 GCP project (cancel anytime, automatic email alerts to up to 3 recipients)."`;
     }
   },
   {
@@ -553,13 +560,14 @@ Freelance / Contract Consulting:
     badge: "Copy Anywhere",
     badgeClass: "",
     full: false,
-    body: () => `Ben Royal — Cloud Security & AI Automation
+    body: () => `Ben Royal — Google Cloud Security Audits & AI Automation
+• Make Academy AI Agent Builder (Advanced · Credly): https://www.credly.com/users/master-ben-royal
 • Google AI Professional Certificate (ID: 4S8SOJCQVPBB): https://coursera.org/share/b79ff9f30d8618a9b39d5dcbb1e8b0cc
 • Google Cloud Digital Leader Certificate (ID: LLOXHESG0GJ9): https://coursera.org/share/3998c702b7f12ade93e6cba519a22727
 • In Progress (Coursera / NYSDOL): Google Cloud Cybersecurity & Gemini for Developers (Google Cloud)
-• Live Portfolio & About: https://ugccommandcentersoftware.com/about.html
-• Shipped Software: https://ugccommandcentersoftware.com
-• Email: support@ugccommandcentersoftware.com`
+• Live Portfolio: https://benroyalai.com/
+• Shipped Software: UGC Command Center Software (https://ugccommandcentersoftware.com)
+• Email: ben@benroyalai.com`
   },
   {
     id: "profile_bio",
@@ -569,10 +577,10 @@ Freelance / Contract Consulting:
     badgeClass: "",
     full: true,
     body: () => `HEADLINE:
-Ben Royal — Google Cloud Security Audits & AI Automation | Google AI Professional & Google Cloud Digital Leader Certified | Read-Only GCP Security Audits ($500 Flat) & Serverless Cloud Workflow Automation ($0/mo Hosting)
+BenRoyal — Google Cloud Security Audits & AI Automation | Make AI Agent Builder (Advanced), Google AI Professional & Cloud Digital Leader Certified | Make.com Fixes (Custom Quote), $5,000 AI Automation Engine & $500/mo Read-Only GCP Monitoring
 
 BIO:
-I help startups, agencies, and small businesses automate repetitive operations on Google Cloud (Cloud Run, Cloud Scheduler, Secret Manager, Python, APIs, Gemini AI) and protect their cloud posture through strictly read-only GCP Security Health Checks ("Cybersecurity Inspector" model — zero production changes, clear CIS-mapped HTML & PDF fix roadmaps). Verified Google AI Professional & Google Cloud Digital Leader certified (Google Cloud Cybersecurity & Gemini for Developers in progress via NYSDOL/Coursera). Creator of UGC Command Center Software (https://ugccommandcentersoftware.com).`
+I help startups, agencies, and small businesses automate their daily content and social media with Make.com + GitHub + Gemini AI, and protect their Google Cloud environments with strictly read-only GCP Cybersecurity Inspector Monitoring (zero production changes, clear CIS-mapped HTML & PDF reports in layman's terms, before-and-after difference reports, and automatic email alerts to up to 3 recipients). Verified Make AI Agent Builder (Advanced), Google AI Professional & Google Cloud Digital Leader certified (Google Cloud Cybersecurity & Gemini for Developers in progress via NYSDOL/Coursera). Creator of UGC Command Center Software (https://ugccommandcentersoftware.com). Portfolio: https://benroyalai.com/`
   }
 ];
 

@@ -2,8 +2,8 @@
 """
 BenRoyal — Automated Daily B2B Consulting Article Publisher
 Generates unique, layman's-terms SEO articles on Google Cloud Security Audits,
-Make.com & Gemini AI Automation, Social Networking Automation, Webhooks, and
-Zapier-to-Make Migrations. Rebuilds articles.json, index.html, sitemap.xml, and rss.xml.
+Make.com & Gemini AI Automation, Social Networking Automation, and Webhooks.
+Rebuilds articles.json, index.html, sitemap.xml, and rss.xml.
 """
 
 from __future__ import annotations
@@ -41,7 +41,7 @@ TOPIC_POOL = [
     ("Public Google Cloud Storage Buckets Explained: Why Read-Only Audits Catch Breaches Early", "GCP Security"),
     ("Open 0.0.0.0/0 Firewalls on GCP: What They Are and Why Bots Scan Them 24/7", "GCP Security"),
     ("Stale Google Cloud Service Account Keys (>90 Days): The Forgotten Backdoor Risk", "GCP Security"),
-    ("Preparing Your Startup for Cyber Insurance With a Fast $750 Read-Only GCP Cybersecurity Inspector Audit", "GCP Security"),
+    ("Preparing Your Startup for Cyber Insurance With Monthly Read-Only GCP Cybersecurity Inspector Monitoring", "GCP Security"),
     ("Why Small Businesses Prefer a Read-Only 'Cybersecurity Inspector' Cloud Audit Over Auto-Fix Tools", "GCP Security"),
     ("How to Automate Client Onboarding From Stripe or Etsy Payment to Welcome Email in Make.com", "AI & Make.com"),
     ("Zero-Downtime Make.com Error Handlers: How to Stop Broken Webhooks From Dropping Leads", "AI & Make.com"),
@@ -55,7 +55,7 @@ TOPIC_POOL = [
     ("Automated Daily Business Reports: Let Gemini AI Summarize Your Leads & Sales Every Morning", "AI & Make.com"),
     ("Least-Privilege IAM Roles on Google Cloud: Why Owner & Editor Keys Are Dangerous", "GCP Security"),
     ("How Small Agencies Save 20+ Hours a Week Automating Social Media & Client Reporting", "Social & Webhooks"),
-    ("When to Book a $250 Make.com Repair Call Instead of Rebuilding Your Whole Workflow", "AI & Make.com"),
+    ("Broken Make.com Automation? Why a Mechanic-Style Inspection Beats Guesswork Flat Repairs", "AI & Make.com"),
     ("Connecting GitHub, Webhooks & Gemini AI to Publish Daily SEO Articles Automatically", "Social & Webhooks"),
     ("Why Ongoing Monthly GCP Drift Monitoring Catches New Security Holes After Deployments", "GCP Security"),
     ("From Chaos to Autopilot: 5 Small-Business Tasks You Should Never Do By Hand Again", "AI & Make.com"),
@@ -196,7 +196,7 @@ footer {{ max-width: 860px; margin: 0 auto; padding: 20px; color: #64748b; font-
 
   <div class="cta-box">
     <h2>Ready to Lock Down Google Cloud or Automate Your Workflows?</h2>
-    <p>100% remote async delivery worldwide &mdash; transparent flat-fee packages built exclusively in <strong>Make.com</strong> &amp; Google Cloud: <strong>$750</strong> Read-Only GCP Cybersecurity Inspector Audit (per 1 GCP project; $500/mo per project optional monitoring; drops to $50/mo for $2,250/$5,000 automation clients), <strong>$250</strong> Make.com Repair Call (fix 1 broken workflow, up to 2 hrs &mdash; credits toward the matching build tier if a full rebuild is needed), <strong>$950</strong> Starter Make.com Build (<strong>1 brand-new automated blueprint/canvas</strong>, up to <strong>10 workflow steps/circles</strong> &amp; up to <strong>4 connected app logos</strong> like Gmail, Sheets, Calendar, or CRM), <strong>$2,250</strong> Multi-App Make.com &amp; Gemini AI System (up to <strong>3 connected canvases</strong>, up to <strong>25 total workflow steps/circles</strong> &amp; up to <strong>8 connected app logos</strong>), and the <strong>$5,000 BenRoyal AI Automation Engine</strong> (Daily Website Article Publisher + Make.com 3-Network Social Poster at $0/mo on free tiers).</p>
+    <p>100% remote async delivery worldwide &mdash; <strong>only 3 simple services</strong> built exclusively in <strong>Make.com</strong> &amp; Google Cloud: <strong>1. Make.com Fix Service (Custom Quote)</strong> &mdash; tell me what&rsquo;s broken, I inspect it first, then email a clear quote (just like a mechanic); <strong>2. BenRoyal AI Automation Engine ($5,000 Flat, 50% deposit / 50% when live)</strong> &mdash; Daily Website Article Publisher + Make.com 3-Network Social Poster inside your own accounts with a 60-day workmanship guarantee, unlocking optional <strong>$50/mo</strong> Read-Only GCP Cybersecurity Inspector Monitoring; <strong>3. Read-Only GCP Cybersecurity Inspector Monitoring Standalone ($500/mo per 1 GCP project)</strong> &mdash; monthly read-only 7-check CIS scan, layman&rsquo;s-terms HTML/PDF report, before-and-after difference report &amp; automatic email alerts to up to 3 recipients (cancel anytime).</p>
     <a class="cta-btn" href="https://benroyalai.com/#project-intake">&#9889; Submit Your Project Brief to Ben Royal &rarr;</a>
     <p style="margin:12px 0 0;font-size:14px;color:#cbd5e1;">Need a Make.com account first? <a href="https://www.make.com/en/register?pc=benroyal" target="_blank" rel="noopener noreferrer" style="color:#7dd3fc;font-weight:700;">Open a free Make.com account here &#8599;</a> <em>(affiliate link)</em>.</p>
   </div>
@@ -399,7 +399,10 @@ Requirements:{angle_note}
 - Return JSON ONLY with two keys: "summary" (1-2 crisp sentences, max 170 chars) and "body_html" (clean semantic HTML using ONLY <h2>, <h3>, <p>, <ul>, <li>, <strong>, <em> — no <h1>, no <html>, no markdown fences).
 - Length: 550-750 words, clear sections with 3-4 <h2> headings.
 - Explain technical concepts (webhooks, Make.com modules/circles, Gemini AI, read-only GCP audits) in plain layman's terms.
-- Mention naturally how BenRoyal helps businesses worldwide with flat-fee packages built exclusively in Make.com & Google Cloud (do NOT offer Zapier or n8n builds/migrations): $750 Read-Only GCP Cybersecurity Inspector Audit (per 1 GCP project; $500/mo per project optional monitoring; drops to $50/mo for $2,250/$5,000 automation clients), $250 Make.com Repair Call (fix 1 broken workflow, up to 2 hours — credits toward the matching build tier: $950 Starter, $2,250 Multi-App, or custom contract if a full rebuild is needed), $950 Starter Make.com Build (1 brand-new automated blueprint/canvas, up to 10 workflow steps/circles & up to 4 connected app logos like Gmail, Google Sheets, Calendar, or CRM), $2,250 Multi-App Make.com & Gemini AI System (up to 3 connected canvases, up to 25 total workflow steps/circles & up to 8 connected app logos), and the $5,000 BenRoyal AI Automation Engine (Daily Website Article Publisher + Make.com 3-Network Social Poster running at $0/month on free tiers). ALWAYS explain in plain layman's terms that 1 Scenario = 1 canvas, 1 Module = 1 circle/step, and 1 App = 1 company logo whenever mentioning Make.com packages.
+- Mention naturally how BenRoyal helps businesses worldwide with ONLY 3 simple services built exclusively in Make.com & Google Cloud (do NOT offer Zapier or n8n builds/migrations, and do NOT invent any other price tiers or flat repair prices):
+  1. Make.com Fix Service — Custom Quote Only (mechanic model: tell Ben what's broken, he inspects it first, then emails a clear custom quote before any work begins — quick fix or full rebuild).
+  2. BenRoyal AI Automation Engine — $5,000 Flat One-Time (50% deposit / 50% when live; Daily Website Article Publisher 365 articles/yr at $0/mo hosting + Make.com 3-Network Social Media Poster 3 posts/day per channel across any 3 of 6 native Make.com networks = 3,285 social posts/yr → 3,650 total in Year 1; 100% owned inside the client's accounts; 60-day workmanship guarantee; unlocks optional $50/month Read-Only GCP Cybersecurity Inspector Monitoring per 1 GCP project with automatic email alerts to up to 3 recipients).
+  3. Read-Only GCP Cybersecurity Inspector Monitoring (Standalone) — $500/month per 1 GCP project (cancel anytime; automated monthly 100% read-only 7-check CIS scan + layman's-terms HTML/PDF Diagnostic Report + before-and-after difference report + automatic email alerts to up to 3 recipients: owner, engineer, or IT).
 - Never include gcloud CLI commands or remediation commands for security audits (strictly "Cybersecurity Inspector" read-only diagnostic model).
 """
     model = os.environ.get("GEMINI_MODEL", "gemini-3.5-flash-lite").strip() or "gemini-3.5-flash-lite"
